@@ -1,0 +1,32 @@
+# 改善計画
+
+2026-11-08。今回の作業は監査・ビルドのみ。以下は未実装。難易度: 小=局所変更、中=複数UI/状態、大=データ保全や横断設計。安全性の合格を先に確立し、その後操作・翻訳を進める。
+
+|優先|項目・完了条件|難易度|変更対象|依存|テスト方針|
+|---|---|---|---|---|---|
+|P0|commit後のrollbackが外部変更を巻き戻さない。復旧対象のidentity/content確認、保全先と中断理由を返す|大|ExplorerCore/FileOperations.swift、FileOperationTests|最初に故障注入ポイントを設計|commit後改変/削除/権限拒否、rollback失敗。全元/先/退避の内容を比較|
+|P0|コピー・移動・Undoの内容検証の保証範囲を定義。同size/mtime改変時に保護|大|Snapshot/transfer/undo|上記rollback仕様|同size/mtime改変、symlink交換、部分コピー。誤ったUndoで更新物を破棄しない|
+|P0|途中終了時のstaging/Trash復旧。journal候補と起動時回収確認|大|FileOperationEngine、新規RecoveryStore、App起動|transaction状態と所有する一時物の定義|専用一時volumeで各段階強制終了、再起動。ユーザー既存物を自動削除しない|
+|P0|エラー・上書き・部分成功表示を一貫化|中|FileOperationController、OperationReport、DragSupport|上記エラー型|4競合選択/apply-all、失敗後cut残数、復旧パス、シートキャンセル|
+|P0|実volumeの容量不足/切断/Trash不可を検証|中|FileOperationTests、検証手順|安全な専用テストvolume|コピー元維持、宛先旧内容復元、破壊的ケースはfixtureのみ|
+|P1|expandedPathsとselectedURLを独立モデル化。展開ではnavigateを呼ばない|中|FolderSidebar、WorkspaceViewController|P0基準合格|未選択枝Expand、選択子の祖先Collapse、連続選択、遅延読込逆転|
+|P1|rebuild/隠し設定/volume更新後も展開・選択を復元|中|FolderSidebar.sync/rebuild、状態モデル|上記モデル|兄弟枝保持、消失パス、切断volume、symlinkループ、大規模ツリー|
+|P1|履歴・直接入力・親移動と一覧/ツリー同期|中|Navigation、PathBar、BrowserViewController|モデル分離|無効/権限不足パス、file URL、~/相対、日本語名。移動失敗で履歴破損しない|
+|P2|command ID中心の変更可能キーマップ|大|App、BrowserViewController、Components、IconView、Settings|P1の選択/フォーカス仕様|入力中・シート中は奪わない、重複設定検出、JIS/US、Fnキー|
+|P2|Enter/F2、コピー・切り取り・貼付の統一|中|上記＋FileOperationController|キーマップ、P0|details/icons/content、複数選択、成功/失敗後cut状態|
+|P2|Mac DeleteをTrashへ、Option矢印を統一。Backspaceの旧戻る割当整理|中|FileTableView、FileCollectionView、ExplorerWindow|キーマップ|通常Delete/Forward Delete/Cmd+Deleteのイベントを独立検証。全ケース復元可能なfixture|
+|P2|ツリー上下左右/Tabフォーカスと選択を明文化|中|FolderOutlineView、FolderSidebar、Workspace|P1モデル|右=展開/子、左=折畳/親、上下=選択、入力中除外|
+|P3|英日resourcesとエラーコード、言語切替|大|Package.swift、全UI文言、Core error、Settings|安定したcommand/error ID|日本語/英語起動、再起動切替、長文、省略、VoiceOver、数/日付/パス|
+|P3|メニュー・ダイアログ・エラー翻訳を完備|中|App、FileAction、FileOperationController、PathBar等|翻訳基盤|未翻訳キー検出、競合/復旧エラーの意味が一致|
+|P4|フォルダ優先（既存）を維持、表示列カスタム|中|FileSort、BrowserPresentation、table|設定schema|昇降順/全列/グループ、日本語自然順、package扱い|
+|P4|展開状態・ペイン幅保存、既存window frame autosaveの検証|中|Sidebar状態、SessionStore、ExplorerWindow、Workspace|P1、schema移行|再起動、画面構成変更、範囲外座標、壊れた設定。window.center()と既存autosaveの相互作用も検証|
+|P4|隠し表示設定（既存）の整合改善|小|AppPreferences、FolderSidebar|P1|隠し祖先にいる時、切替で無関係の枝が閉じない|
+|P5|既存タブ/お気に入りの品質向上|中|BrowserTabs、FavoriteStore、TabDragging|P1/P4|復元、detach、複数window、消失パス|
+|P5|パス履歴UIとファイル検索拡充|中|Navigation、BrowserSearch、DirectorySearch|P1/P3|履歴上限、重複、日本語、キャンセル、権限失敗、巨大木|
+|P5|その他の利便性|未定|要求ごとに限定|上記完了と利用者評価|ユースケースを決めてから追加。二独立一覧中心へ変更しない|
+
+## 推奨する最初の変更
+
+機能を増やす前にP0のcommit後rollback競合を故障注入で固定し、更新された宛先を勝手に動かさない仕様と復旧レポートを実装する。その後P1の独立ツリー状態モデルを作る。既存機能を全面的に書き直さず、Coreの安全契約とUIの選択契約を段階的に固定する。
+
+全ファイル試験はUUID付き専用一時領域に限定。実volume試験は専用のテスト用領域を明示し、ユーザーデータは使わない。完了判定はソース確認/自動テスト/実機観測を別記する。

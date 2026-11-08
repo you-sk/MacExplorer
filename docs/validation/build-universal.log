@@ -1,0 +1,47 @@
+Building for production...
+[Planning 1 / 67]
+[Planning deferred tasks]
+[10 / 32]
+[12 / 34] ExplorerCore
+[14 / 35] ExplorerCore
+[23 / 71]
+[25 / 71]
+[27 / 71]
+[32 / 71]
+[34 / 71]
+[35 / 71]
+[38 / 71]
+[39 / 71]
+[41 / 71]
+[44 / 71]
+[47 / 71]
+[48 / 71]
+[49 / 71]
+[50 / 71]
+[51 / 71] ExplorerCore
+[55 / 71] ExplorerCore
+[65 / 73] Explorer-product
+[67 / 74] Explorer-product
+[77 / 115]
+[83 / 115]
+[87 / 115]
+[94 / 115]
+[95 / 115]
+[96 / 115]
+[100 / 115]
+[102 / 115]
+[103 / 115]
+[106 / 115]
+[108 / 115]
+[109 / 115] Explorer-product
+[111 / 115] Explorer-product
+[113 / 115] Explorer-product
+warning: The x86_64 architecture is deprecated for your deployment target (macOS 27.2). You should update your ARCHS build setting to remove the x86_64 architecture.
+Build complete! (27.64秒)
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/app-staging.HHMBvQ/Explorer.app/Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Downloader.xpc: replacing existing signature
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/app-staging.HHMBvQ/Explorer.app/Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Installer.xpc: replacing existing signature
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/app-staging.HHMBvQ/Explorer.app/Contents/Frameworks/Sparkle.framework/Versions/B/Updater.app: replacing existing signature
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/app-staging.HHMBvQ/Explorer.app/Contents/Frameworks/Sparkle.framework/Versions/B/Autoupdate: replacing existing signature
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/app-staging.HHMBvQ/Explorer.app/Contents/Frameworks/Sparkle.framework: replacing existing signature
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/app-staging.HHMBvQ/Explorer.app: replacing existing signature
+Built: /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/Explorer.app
