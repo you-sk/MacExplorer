@@ -82,3 +82,7 @@ Pythonログの「Published Explorer…」はFakeR2を使った既存unit test�
 6. 公開する内容を確認してから `git push -u origin audit/explorer-baseline`。PRの要否は別途決定する。
 
 今後の同期は `git fetch upstream` 後に差分確認、merge/rebase方針を選ぶ。上記の外部変更は本ドキュメントの手順提示だけでは実行許可とみなさない。
+
+## P0修正後の検証（2026-11-08）
+
+FileOperations.transferの外部更新保全と内部障害注入点、FileOperationTestsの4メソッドを追加。Swiftテストは94+24=118件成功。Universal.appも再生成した。初回の「ソース修正なし」「新規監査文書のみ」は初回調査時点の記録であり、現在はこのP0変更を含む。詳細はP0-RECOVERY-VALIDATION.md、ログはvalidation/p0-*.logを参照。

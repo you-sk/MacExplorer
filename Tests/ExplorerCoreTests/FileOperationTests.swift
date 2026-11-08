@@ -253,6 +253,120 @@ final class FileOperationTests: XCTestCase {
         XCTAssertNil(result.error); XCTAssertEqual(result.completed.first?.lastPathComponent, "report - Copy (2).txt")
         XCTAssertEqual(try read(root.appendingPathComponent("Destination/report.txt")), "old")
     }
+    func testRecoveryPreservesExternallyUpdatedDestination() async throws {
+        // Every destructive operation is confined to this UUID fixture, including Trash.
+        for mode in 0..<3 { // copy, same-volume move, simulated cross-volume move
+            let root = try fixture()
+            let source = try file("Source/report.txt", in: root)
+            let destination = try file("Destination/report.txt", in: root, text: "old destination")
+            let backup = root.appendingPathComponent("Trash/previous-destination")
+            let engine = FileOperationEngine(trashItem: { url in
+                try FileManager().moveItem(at: url, to: backup)
+                return backup
+            }, volumeID: { url in
+                mode == 2 && url.path.contains("/Source/") ? 1 : 2
+            }, afterTransferCommit: { url in
+                try Data("external update must stay here".utf8).write(to: url)
+                throw FileOperationError("Injected post-commit failure")
+            })
+            let operation: FileOperation = mode == 0
+                ? .copy([source], to: destination.deletingLastPathComponent())
+                : .move([source], to: destination.deletingLastPathComponent())
+            let report = await engine.perform(operation, resolve: { _ in ConflictResolution(.replace) })
+            XCTAssertNotNil(report.error)
+            XCTAssertEqual(try read(destination), "external update must stay here")
+            XCTAssertEqual(try read(backup), "old destination")
+            if mode != 1 { XCTAssertEqual(try read(source), "original") }
+            else { XCTAssertFalse(exists(source)) }
+            XCTAssertTrue(report.error?.contains(destination.path) == true)
+            XCTAssertTrue(report.error?.contains(backup.path) == true)
+            let undoTitle = await engine.undoTitle
+            XCTAssertNil(undoTitle)
+        }
+    }
+
+    func testCommitValidationDoesNotAdoptExternalChangesIntoUndo() async throws {
+        for directory in [false, true] {
+            let root = try fixture()
+            let source: URL
+            if directory {
+                source = root.appendingPathComponent("Source/folder")
+                try fm.createDirectory(at: source, withIntermediateDirectories: false)
+                try Data("original".utf8).write(to: source.appendingPathComponent("nested.txt"))
+            } else {
+                source = try file("Source/report.txt", in: root)
+            }
+            let destination = root.appendingPathComponent("Destination").appendingPathComponent(source.lastPathComponent)
+            let engine = FileOperationEngine(trashItem: { url in
+                let target = root.appendingPathComponent("Trash/removed")
+                try FileManager().moveItem(at: url, to: target)
+                return target
+            }, volumeID: { _ in 1 }, afterTransferCommit: { url in
+                if directory {
+                    try Data("external nested update".utf8).write(to: url.appendingPathComponent("nested.txt"))
+                } else {
+                    // A different file replaces our output, even with identical bytes.
+                    try Data("original".utf8).write(to: url, options: .atomic)
+                }
+                // No injected exception: the engine itself must detect the change.
+            })
+            let report = await engine.perform(.copy([source], to: destination.deletingLastPathComponent()))
+            XCTAssertTrue(report.error?.contains("Recovery also stopped") == true)
+            XCTAssertEqual(try read(directory ? destination.appendingPathComponent("nested.txt") : destination),
+                           directory ? "external nested update" : "original")
+            XCTAssertEqual(try read(directory ? source.appendingPathComponent("nested.txt") : source), "original")
+            XCTAssertEqual(try fm.contentsOfDirectory(atPath: root.appendingPathComponent("Trash").path), [])
+            let undoTitle = await engine.undoTitle
+            XCTAssertNil(undoTitle)
+        }
+    }
+
+    func testChangedReplacementBackupStopsRecoveryBeforeMovingDestination() async throws {
+        let root = try fixture()
+        let source = try file("Source/report.txt", in: root)
+        let destination = try file("Destination/report.txt", in: root, text: "old")
+        let backup = root.appendingPathComponent("Trash/previous-destination")
+        let engine = FileOperationEngine(trashItem: { url in
+            try FileManager().moveItem(at: url, to: backup)
+            return backup
+        }, volumeID: { _ in 1 }, afterTransferCommit: { _ in
+            try Data("externally edited backup".utf8).write(to: backup)
+            throw FileOperationError("Injected post-commit failure")
+        })
+        let report = await engine.perform(.move([source], to: destination.deletingLastPathComponent()),
+                                          resolve: { _ in ConflictResolution(.replace) })
+        XCTAssertTrue(report.error?.contains("Recovery also stopped") == true)
+        XCTAssertTrue(report.error?.contains(backup.path) == true)
+        XCTAssertEqual(try read(destination), "original")
+        XCTAssertEqual(try read(backup), "externally edited backup")
+        XCTAssertFalse(exists(source))
+    }
+
+    func testUnchangedCommittedDestinationStillRollsBack() async throws {
+        for copying in [true, false] {
+            let root = try fixture()
+            let source = try file("Source/report.txt", in: root)
+            let destination = try file("Destination/report.txt", in: root, text: "old destination")
+            let backup = root.appendingPathComponent("Trash/previous-destination")
+            let discarded = root.appendingPathComponent("Trash/rolled-back-copy")
+            let engine = FileOperationEngine(trashItem: { url in
+                let target = url == destination && FileManager().fileExists(atPath: backup.path) ? discarded : backup
+                try FileManager().moveItem(at: url, to: target)
+                return target
+            }, volumeID: { _ in 1 }, afterTransferCommit: { _ in
+                throw FileOperationError("Injected post-commit failure")
+            })
+            let operation: FileOperation = copying
+                ? .copy([source], to: destination.deletingLastPathComponent())
+                : .move([source], to: destination.deletingLastPathComponent())
+            let report = await engine.perform(operation, resolve: { _ in ConflictResolution(.replace) })
+            XCTAssertNotNil(report.error)
+            XCTAssertEqual(try read(source), "original")
+            XCTAssertEqual(try read(destination), "old destination")
+            XCTAssertFalse(exists(backup))
+        }
+    }
+
     func testBackupIsRestoredWhenCommitFailsAfterReplacement() async throws {
         let root = try fixture()
         let source = try file("Source/report.txt", in: root)

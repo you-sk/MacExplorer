@@ -69,12 +69,22 @@ public actor FileOperationEngine {
     private let fm = FileManager()
     private let trashItem: TrashItem
     private let volumeID: @Sendable (URL) throws -> UInt64
+    private let afterTransferCommit: @Sendable (URL) throws -> Void
     private var busy = false
     private var history: [UndoRecord] = []
 
     public init(trashItem: @escaping TrashItem = FileOperationEngine.systemTrash,
                 volumeID: @escaping @Sendable (URL) throws -> UInt64 = FileOperationEngine.fileVolume) {
         self.trashItem = trashItem; self.volumeID = volumeID
+        self.afterTransferCommit = { _ in }
+    }
+
+    // Deterministic fault injection for the commit/recovery boundary.
+    init(trashItem: @escaping TrashItem,
+         volumeID: @escaping @Sendable (URL) throws -> UInt64,
+         afterTransferCommit: @escaping @Sendable (URL) throws -> Void) {
+        self.trashItem = trashItem; self.volumeID = volumeID
+        self.afterTransferCommit = afterTransferCommit
     }
     public static func fileVolume(_ url: URL) throws -> UInt64 {
         let attributes = try FileManager().attributesOfItem(atPath: url.path)
@@ -357,6 +367,7 @@ public actor FileOperationEngine {
         var backup: URL?
         var committed = false
         var sourceBackup: URL?
+        var committedSnapshot: Snapshot?
         do {
             if needsCopy {
                 try fm.copyItem(at: source, to: staging)
@@ -365,6 +376,9 @@ public actor FileOperationEngine {
                 try requireUnchanged(source, original)
             }
             try Task.checkCancellation()
+            // Capture our output before publishing it; never adopt a later external edit
+            // as the expected state for recovery or Undo. Renaming preserves this stamp.
+            committedSnapshot = needsCopy ? try snapshot(staging) : original
             if let replacing {
                 try requireUnchanged(destination, replacing)
                 backup = try trashItem(destination)
@@ -372,21 +386,31 @@ public actor FileOperationEngine {
             if needsCopy { try exclusiveMove(staging, destination) }
             else { try exclusiveMove(source, destination) }
             committed = true
+            try afterTransferCommit(destination)
+            try requireUnchanged(destination, committedSnapshot!)
             if crossVolume && !copying {
                 // Retain the original on its own volume for an exact, recoverable undo.
                 try requireUnchanged(source, original)
                 sourceBackup = try trashItem(source)
             }
+            try requireUnchanged(destination, committedSnapshot!)
+            if let sourceBackup { try requireUnchanged(sourceBackup, original) }
+            if let backup, let replacing { try requireUnchanged(backup, replacing) }
             var steps: [UndoStep] = []
             if copying || crossVolume {
-                steps.append(.remove(destination, try snapshot(destination)))
-                if let sourceBackup { steps.append(.restore(sourceBackup, source, try snapshot(sourceBackup))) }
-            } else { steps.append(.restore(destination, source, try snapshot(destination))) }
-            if let backup { steps.append(.restore(backup, destination, try snapshot(backup))) }
+                steps.append(.remove(destination, committedSnapshot!))
+                if let sourceBackup { steps.append(.restore(sourceBackup, source, original)) }
+            } else { steps.append(.restore(destination, source, committedSnapshot!)) }
+            if let backup, let replacing { steps.append(.restore(backup, destination, replacing)) }
             return steps
         } catch {
             let failure = error
             do {
+                // Preflight every recovery item before moving any of them. If another
+                // writer changed or replaced one, preserve all recovery locations.
+                if committed { try requireUnchanged(destination, committedSnapshot!) }
+                if let sourceBackup { try requireUnchanged(sourceBackup, original) }
+                if let backup, let replacing { try requireUnchanged(backup, replacing) }
                 if committed {
                     if needsCopy { _ = try trashItem(destination) }
                     else { try exclusiveMove(destination, source) }
@@ -395,7 +419,7 @@ public actor FileOperationEngine {
                 if let backup { try exclusiveMove(backup, destination) }
             } catch {
                 // Keep all recovery locations in the error, including partial rollback.
-                throw FileOperationError("\(failure.localizedDescription) Recovery also stopped: \(error.localizedDescription)\nCheck \(destination.path)\(backup.map { "\nOriginal destination: \($0.path)" } ?? "")\(sourceBackup.map { "\nOriginal source: \($0.path)" } ?? "").")
+                throw FileOperationError("\(failure.localizedDescription) Recovery also stopped: \(error.localizedDescription)\nSource: \(source.path)\nCheck \(destination.path)\(backup.map { "\nOriginal destination: \($0.path)" } ?? "")\(sourceBackup.map { "\nOriginal source: \($0.path)" } ?? "").")
             }
             if exists(staging) { try? fm.removeItem(at: staging) } // Only our incomplete, unpublished copy.
             throw failure

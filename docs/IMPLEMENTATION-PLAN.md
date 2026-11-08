@@ -1,10 +1,10 @@
 # 改善計画
 
-2026-11-08。今回の作業は監査・ビルドのみ。以下は未実装。難易度: 小=局所変更、中=複数UI/状態、大=データ保全や横断設計。安全性の合格を先に確立し、その後操作・翻訳を進める。
+2026-11-08。初回作業は監査・ビルドのみ。続くP0作業でcommit後更新/復旧の検査と専用回帰テストを追加済み（P0-RECOVERY-VALIDATION.md）。以下は残る計画を含む。難易度: 小=局所変更、中=複数UI/状態、大=データ保全や横断設計。安全性の合格を先に確立し、その後操作・翻訳を進める。
 
 |優先|項目・完了条件|難易度|変更対象|依存|テスト方針|
 |---|---|---|---|---|---|
-|P0|commit後のrollbackが外部変更を巻き戻さない。復旧対象のidentity/content確認、保全先と中断理由を返す|大|ExplorerCore/FileOperations.swift、FileOperationTests|最初に故障注入ポイントを設計|commit後改変/削除/権限拒否、rollback失敗。全元/先/退避の内容を比較|
+|P0（一部完了）|commit後のrollbackが外部変更を巻き戻さない。復旧対象のidentity/content確認、保全先と中断理由を返す|大|ExplorerCore/FileOperations.swift、FileOperationTests|最初に故障注入ポイントを設計|commit後改変/削除/権限拒否、rollback失敗。全元/先/退避の内容を比較|
 |P0|コピー・移動・Undoの内容検証の保証範囲を定義。同size/mtime改変時に保護|大|Snapshot/transfer/undo|上記rollback仕様|同size/mtime改変、symlink交換、部分コピー。誤ったUndoで更新物を破棄しない|
 |P0|途中終了時のstaging/Trash復旧。journal候補と起動時回収確認|大|FileOperationEngine、新規RecoveryStore、App起動|transaction状態と所有する一時物の定義|専用一時volumeで各段階強制終了、再起動。ユーザー既存物を自動削除しない|
 |P0|エラー・上書き・部分成功表示を一貫化|中|FileOperationController、OperationReport、DragSupport|上記エラー型|4競合選択/apply-all、失敗後cut残数、復旧パス、シートキャンセル|

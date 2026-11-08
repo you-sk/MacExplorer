@@ -39,7 +39,7 @@ FolderNode.childrenはnilが未ロード、loading Taskで非同期列挙する�
 
 FileOperationController → actor.perform → 正規化/名前検証/ルート保護 → conflict resolver → snapshot → transfer → OperationReport → UI通知。
 
-同一volume移動はrenamex_np(RENAME_EXCL)、コピー/別volume移動は宛先側stagingへcopyItem後に排他的rename。Replaceは旧宛先をTrashへ退避。別volume移動は元データを元volumeのTrashに保全する。失敗時はrollbackを試み、復旧失敗では回収先をエラーに含める。Undoは変更検知と占有先検査を行う。切り取りは成功消費されたsourceだけclipboardから除く。
+同一volume移動はrenamex_np(RENAME_EXCL)、コピー/別volume移動は宛先側stagingへcopyItem後に排他的rename。Replaceは旧宛先をTrashへ退避。別volume移動は元データを元volumeのTrashに保全する。失敗時はrollback前に公開前snapshotと宛先・元データ退避・旧宛先退避を検査する。変更を検出した場合はその場に保全し、回収先をエラーに含める。変更物を新しいUndo期待値として取り込まない。Undoは変更検知と占有先検査を行う。切り取りは成功消費されたsourceだけclipboardから除く。
 
 snapshotはinode/device/size/mtime/permission/link等であり、ハッシュや永続トランザクションログではない。プロセス終了・電源断後の自動復旧は確認できない。詳細な懸念は監査を参照。
 
