@@ -1,0 +1,17 @@
+{
+  "fixture": "/private/tmp/explorer-p0-gui-e5j5yaf4",
+  "checks": {
+    "Source/report.txt": {
+      "bytes": 10,
+      "sha256": "94e5c924e95943b5e0e9864d317ce4c60a19a7fcde49853435b7444c8920bfa7"
+    },
+    "Destination/report.txt": {
+      "bytes": 16,
+      "sha256": "8fd1cc4b98c36fc60f43c6e2353b469b4eecb26e7e58acfc1694ae43244fe620"
+    },
+    "Destination/report - Copy.txt": {
+      "bytes": 25,
+      "sha256": "25a0ab8b075e12154a620f7e2404bf92681af91006bbc4d133403cb779b3292b"
+    }
+  }
+}

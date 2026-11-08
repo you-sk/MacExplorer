@@ -86,3 +86,11 @@ Pythonログの「Published Explorer…」はFakeR2を使った既存unit test�
 ## P0修正後の検証（2026-11-08）
 
 FileOperations.transferの外部更新保全と内部障害注入点、FileOperationTestsの4メソッドを追加。Swiftテストは94+24=118件成功。Universal.appも再生成した。初回の「ソース修正なし」「新規監査文書のみ」は初回調査時点の記録であり、現在はこのP0変更を含む。詳細はP0-RECOVERY-VALIDATION.md、ログはvalidation/p0-*.logを参照。
+
+## ローカル履歴の区切りと後続準備
+
+- `7fdc72c`: 初回調査文書と基準ビルド/テストログのみ。
+- `01199ee`: P0外部更新保全のソース修正、4回帰テスト、更新文書と修正前後ログ。
+- 後続の実機確認と次P0の確定範囲はP0-GUI-VALIDATION.md / P0-NEXT-SCOPE.mdへ記録。
+
+上記はローカルcommit。初回記録の「未コミット」は調査当時の状態であり、現在は履歴を区切って保存済み。GitHubリポジトリ作成・push・PRは実行していない。

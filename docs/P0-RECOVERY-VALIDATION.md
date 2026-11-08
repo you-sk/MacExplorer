@@ -34,7 +34,7 @@ FileOperationEngine.transferはcommit後の例外で、宛先を無条件にTras
 - `zsh scripts/build.sh --universal`: 成功、ローカルad-hoc署名検証も成功。既知のSDK27.2のx86_64非推奨警告あり。
 - `git diff --check`: 成功。
 - sandbox下AppKitテストに `sandbox_extension_issue_file ... Operation not permitted` の診断が出たがテスト自体は成功。詳細ログを保存。
-- 今回はUI変更がないため実機GUI再監査は行っていない。既存エラーシートへのOperationReport.error経路を使用する。
+- 初回修正時はGUI再監査なし。後続の実機確認で通常のReplaceコピー/移動とUndo、外部更新後のUndo拒否・エラーシートを確認済み（[実機記録](P0-GUI-VALIDATION.md)）。commit直後競合は自動回帰テストと区別。
 
 ## 残る制約
 
