@@ -28,6 +28,7 @@ trap 'rm -rf "$STAGING_ROOT"' EXIT
 APP_STAGE="$STAGING_ROOT/Explorer.app"
 mkdir -p "$APP_STAGE/Contents/MacOS" "$APP_STAGE/Contents/Resources" "$APP_STAGE/Contents/Frameworks"
 cp "$BIN_PATH/Explorer" "$APP_STAGE/Contents/MacOS/Explorer"
+ditto "$BIN_PATH/Explorer_ExplorerApp.bundle" "$APP_STAGE/Contents/Resources/Explorer_ExplorerApp.bundle"
 cp Support/Info.plist "$APP_STAGE/Contents/Info.plist"
 ditto "$FRAMEWORK" "$APP_STAGE/Contents/Frameworks/Sparkle.framework"
 if [[ ! -f .build/AppIcon.icns || scripts/generate-icon.swift -nt .build/AppIcon.icns ]]; then

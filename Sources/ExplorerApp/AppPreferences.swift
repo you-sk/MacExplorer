@@ -71,6 +71,10 @@ final class AppPreferences {
         get { defaults.bool(forKey: "explorer.showHidden") }
         set { set(newValue, for: "explorer.showHidden") }
     }
+    var quitAfterLastWindow: Bool {
+        get { defaults.bool(forKey: "explorer.quitAfterLastWindow") }
+        set { set(newValue, for: "explorer.quitAfterLastWindow") }
+    }
     var terminalApplication: ApplicationChoice? {
         get { application(for: "explorer.applications.terminal") }
         set { setApplication(newValue, for: "explorer.applications.terminal") }

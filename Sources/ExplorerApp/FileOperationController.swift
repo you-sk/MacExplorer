@@ -116,16 +116,39 @@ final class FileOperationController {
     private func showProgress(_ progress: OperationProgress) {
         statusText = "\(progress.title) · \(progress.index) of \(progress.total) · \(progress.item)"; notify()
     }
+    static func resultStatus(_ report: OperationReport, title: String) -> String {
+        let outcome: String
+        if report.error != nil {
+            outcome = "\(title) failed"
+        } else if report.cancelled {
+            outcome = "\(title) cancelled"
+        } else if report.completed.isEmpty && report.skipped > 0 {
+            outcome = "\(title): no items changed"
+        } else {
+            outcome = "\(title) complete"
+        }
+        var parts = [outcome]
+        if (report.error != nil || report.cancelled), !report.completed.isEmpty {
+            parts.append("\(report.completed.count) completed before stopping")
+        }
+        if report.skipped > 0 { parts.append("\(report.skipped) skipped") }
+        return parts.joined(separator: " · ")
+    }
+
     private func finish(_ report: OperationReport, title: String, window: NSWindow) {
-        statusText = report.cancelled ? "Cancelled · completed items can be undone" : "\(title) complete"
-        if report.skipped > 0 { statusText += " · \(report.skipped) skipped" }
+        statusText = Self.resultStatus(report, title: title)
         notify()
         NotificationCenter.default.post(name: Self.finished, object: nil,
                                         userInfo: ["completed": report.completed, "metadataOnly": report.metadataOnly])
         if let error = report.error {
             let alert = NSAlert(); alert.alertStyle = .warning
             alert.messageText = "\(title) couldn’t finish"
-            alert.informativeText = error + (report.completed.isEmpty ? "" : "\n\nCompleted items are still available in Undo.")
+            alert.informativeText = error
+            if !report.completed.isEmpty {
+                alert.informativeText += title == "Undo"
+                    ? "\n\nSome steps were already undone."
+                    : "\n\nCompleted items are still available in Undo."
+            }
             alert.addButton(withTitle: "OK"); alert.beginSheetModal(for: window)
         }
     }

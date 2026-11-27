@@ -200,7 +200,7 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
         tabsScroll.contentInsets = NSEdgeInsets(top: 0, left: 0, bottom: 0, right: 0)
         tabsScroll.horizontalScrollElasticity = .allowed; tabsScroll.verticalScrollElasticity = .none
         tabsScroll.documentView = tabsDocument
-        let add = ActionButton(symbol: "plus", tooltip: "New tab (⌘T)") { [weak self] in self?.newTab() }
+        let add = ActionButton(symbol: "plus", tooltip: L10n.text("New tab (⌘T)")) { [weak self] in self?.newTab() }
         paneBadge.font = .systemFont(ofSize: 11, weight: .semibold)
         paneBadgeWidth = paneBadge.widthAnchor.constraint(equalToConstant: 0); paneBadgeWidth?.isActive = true
         for child in [paneBadge, tabsScroll, add] { bar.addSubview(child); child.translatesAutoresizingMaskIntoConstraints = false }
@@ -236,8 +236,8 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
         let trash = button(.trash, "trash", "Move to Trash (Delete or ⌘Backspace)")
         let undo = button(.undo, "arrow.uturn.backward", "Undo (⌘Z or Ctrl+Z)")
         let cancel = button(.cancel, "xmark.circle", "Cancel operation or pending cut (Escape)")
-        hiddenButton = ActionButton(symbol: "eye.slash", tooltip: "Show hidden files (⇧⌘.)") { [weak self] in self?.toggleHidden() }
-        previewButton = ActionButton(symbol: "eye", tooltip: "Quick Look (Space)") { [weak self] in self?.toggleQuickLook() }
+        hiddenButton = ActionButton(symbol: "eye.slash", tooltip: L10n.text("Show hidden files (⇧⌘.)")) { [weak self] in self?.toggleHidden() }
+        previewButton = ActionButton(symbol: "eye", tooltip: L10n.text("Quick Look (Space)")) { [weak self] in self?.toggleQuickLook() }
         viewPicker.menu = presentationMenu(); viewPicker.font = .systemFont(ofSize: 12)
         viewPicker.setAccessibilityLabel("View options"); viewPicker.widthAnchor.constraint(equalToConstant: 86).isActive = true
         viewPicker.menu?.items.first?.image = Palette.buttonSymbol("list.bullet", size: 14, canvas: 18)
@@ -247,7 +247,7 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
         searchOptions.menu = searchOptionsMenu(); searchOptions.setAccessibilityLabel("Search options")
         searchOptions.toolTip = "Search options: current folder, subfolders, and stop search"
         searchOptionsWidth = searchOptions.widthAnchor.constraint(equalToConstant: 132); searchOptionsWidth?.isActive = true
-        closeSearchButton = ActionButton(symbol: "xmark", tooltip: "Close search") { [weak self] in self?.closeSearch() }
+        closeSearchButton = ActionButton(symbol: "xmark", tooltip: L10n.text("Close search")) { [weak self] in self?.closeSearch() }
         closeSearchButton.contentTintColor = .systemBlue
         closeSearchWidth = closeSearchButton.constraints.first { $0.firstAttribute == .width }
         let left = NSStackView(views: [new, separator(), cut, copy, paste, rename, move, trash, separator(), undo, cancel, separator(), sortPicker, viewPicker, searchOptions, closeSearchButton!]); left.spacing = 4
@@ -274,10 +274,10 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
     }
     func buildNavigationBar() -> NSView {
         let bar = Surface(); bar.color = Palette.navigation; bar.border = true
-        backButton = ActionButton(symbol: "arrow.left", tooltip: "Back (⌘[ or ⌥←)") { [weak self] in self?.goBack() }
-        forwardButton = ActionButton(symbol: "arrow.right", tooltip: "Forward (⌘] or ⌥→)") { [weak self] in self?.goForward() }
-        upButton = ActionButton(symbol: "arrow.up", tooltip: "Parent folder (⌘↑ or ⌥↑)") { [weak self] in self?.goUp() }
-        let refresh = ActionButton(symbol: "arrow.clockwise", tooltip: "Refresh (⌘R or F5)") { [weak self] in self?.refresh() }
+        backButton = ActionButton(symbol: "arrow.left", tooltip: L10n.text("Back (⌘[ or ⌥←)")) { [weak self] in self?.goBack() }
+        forwardButton = ActionButton(symbol: "arrow.right", tooltip: L10n.text("Forward (⌘] or ⌥→)")) { [weak self] in self?.goForward() }
+        upButton = ActionButton(symbol: "arrow.up", tooltip: L10n.text("Parent folder (⌘↑ or ⌥↑)")) { [weak self] in self?.goUp() }
+        let refresh = ActionButton(symbol: "arrow.clockwise", tooltip: L10n.text("Refresh (⌘R or F5)")) { [weak self] in self?.refresh() }
         let buttons = NSStackView(views: [backButton, forwardButton, upButton, refresh]); buttons.spacing = 2
         search.onChange = { [weak self] in self?.searchQueryChanged() }
         search.onSubmit = { [weak self] in self?.submitSearch() }
@@ -362,7 +362,7 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
         let image = NSImageView(image: Palette.symbol("folder", size: 34) ?? NSImage()); image.contentTintColor = .tertiaryLabelColor
         emptyTitle.font = .systemFont(ofSize: 18, weight: .medium); emptyTitle.alignment = .center
         emptyDescription.font = .systemFont(ofSize: 12); emptyDescription.textColor = .secondaryLabelColor; emptyDescription.alignment = .center
-        let open = ActionButton("Choose a folder…", symbol: "folder", tooltip: "Choose a folder") { [weak self] in self?.chooseFolder() }
+        let open = ActionButton(L10n.text("Choose a folder…"), symbol: "folder", tooltip: L10n.text("Choose a folder")) { [weak self] in self?.chooseFolder() }
         emptyStack.orientation = .vertical; emptyStack.spacing = 13
         [image, emptyTitle, emptyDescription, open].forEach { emptyStack.addArrangedSubview($0) }
         emptyStack.translatesAutoresizingMaskIntoConstraints = false; area.addSubview(emptyStack)
@@ -624,7 +624,7 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
             }
             if tab.error != nil { status.stringValue = "Folder unavailable" }
         }
-        detail.stringValue = operations.statusText.isEmpty ? (viewMode.title + (showHidden ? " · Hidden files" : "")) : operations.statusText
+        detail.stringValue = operations.statusText.isEmpty ? (L10n.text(viewMode.title) + (showHidden ? L10n.text(" · Hidden files") : "")) : operations.statusText
     }
     func updateEmptyState() {
         if tab.isThisMac { emptyStack.isHidden = true; return }

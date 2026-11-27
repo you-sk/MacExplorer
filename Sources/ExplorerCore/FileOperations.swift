@@ -1,5 +1,6 @@
 import Foundation
 import Darwin
+import CryptoKit
 
 public enum FileOperation: Sendable {
     case copy([URL], to: URL)
@@ -405,6 +406,7 @@ public actor FileOperationEngine {
             return steps
         } catch {
             let failure = error
+            var rolledBackOutput: URL?
             do {
                 // Preflight every recovery item before moving any of them. If another
                 // writer changed or replaced one, preserve all recovery locations.
@@ -412,14 +414,19 @@ public actor FileOperationEngine {
                 if let sourceBackup { try requireUnchanged(sourceBackup, original) }
                 if let backup, let replacing { try requireUnchanged(backup, replacing) }
                 if committed {
-                    if needsCopy { _ = try trashItem(destination) }
+                    if needsCopy { rolledBackOutput = try trashItem(destination) }
                     else { try exclusiveMove(destination, source) }
                 }
                 if let sourceBackup { try exclusiveMove(sourceBackup, source) }
                 if let backup { try exclusiveMove(backup, destination) }
             } catch {
                 // Keep all recovery locations in the error, including partial rollback.
-                throw FileOperationError("\(failure.localizedDescription) Recovery also stopped: \(error.localizedDescription)\nSource: \(source.path)\nCheck \(destination.path)\(backup.map { "\nOriginal destination: \($0.path)" } ?? "")\(sourceBackup.map { "\nOriginal source: \($0.path)" } ?? "").")
+                var locations = ["Source: \(source.path)", "Destination: \(destination.path)"]
+                if let backup { locations.append("Original destination: \(backup.path)") }
+                if let sourceBackup { locations.append("Original source: \(sourceBackup.path)") }
+                if let rolledBackOutput { locations.append("Transferred copy: \(rolledBackOutput.path)") }
+                if exists(staging) { locations.append("Unpublished copy: \(staging.path)") }
+                throw FileOperationError("\(failure.localizedDescription) Recovery also stopped: \(error.localizedDescription)\n" + locations.joined(separator: "\n"))
             }
             if exists(staging) { try? fm.removeItem(at: staging) } // Only our incomplete, unpublished copy.
             throw failure
@@ -502,6 +509,7 @@ public actor FileOperationEngine {
         let modified: Date?
         let permissions: UInt16
         let link: String?
+        var contentDigest: SHA256.Digest? = nil
     }
     private struct Snapshot: Equatable, Sendable {
         let nodes: [String: NodeStamp]
@@ -521,7 +529,11 @@ public actor FileOperationEngine {
     private func snapshot(_ url: URL) throws -> Snapshot {
         var nodes: [String: NodeStamp] = [:]
         func visit(_ item: URL, relative: String) throws {
-            let stamp = try snapshotNode(item); nodes[relative] = stamp
+            var stamp = try snapshotNode(item)
+            if stamp.type == FileAttributeType.typeRegular.rawValue {
+                stamp.contentDigest = try digest(of: item, matching: stamp)
+            }
+            nodes[relative] = stamp
             if stamp.type == FileAttributeType.typeDirectory.rawValue {
                 for child in try fm.contentsOfDirectory(at: item, includingPropertiesForKeys: nil) {
                     try visit(child, relative: relative + "/" + child.lastPathComponent)
@@ -530,6 +542,33 @@ public actor FileOperationEngine {
         }
         try visit(url, relative: "")
         return Snapshot(nodes: nodes)
+    }
+    private func digest(of url: URL, matching stamp: NodeStamp) throws -> SHA256.Digest {
+        let fd = url.withUnsafeFileSystemRepresentation { path in
+            Darwin.open(path!, O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC)
+        }
+        guard fd >= 0 else {
+            throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno), userInfo: [NSFilePathErrorKey: url.path])
+        }
+        let file = FileHandle(fileDescriptor: fd, closeOnDealloc: true)
+        defer { try? file.close() }
+        var before = stat()
+        guard fstat(fd, &before) == 0, before.st_mode & S_IFMT == S_IFREG,
+              before.st_ino == stamp.inode, UInt64(truncatingIfNeeded: before.st_dev) == stamp.device else {
+            throw changedError(url)
+        }
+        var hash = SHA256()
+        while let chunk = try file.read(upToCount: 1024 * 1024), !chunk.isEmpty {
+            hash.update(data: chunk)
+        }
+        var after = stat()
+        guard fstat(fd, &after) == 0,
+              before.st_ctimespec.tv_sec == after.st_ctimespec.tv_sec,
+              before.st_ctimespec.tv_nsec == after.st_ctimespec.tv_nsec,
+              try snapshotNode(url) == stamp else {
+            throw changedError(url)
+        }
+        return hash.finalize()
     }
     private func requireUnchanged(_ url: URL, _ expected: Snapshot) throws {
         guard try snapshot(url) == expected else {

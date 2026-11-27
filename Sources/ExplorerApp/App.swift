@@ -70,7 +70,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         else if !flag { showExplorer(forceExisting: true) }
         return true
     }
-    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+        AppPreferences.shared.quitAfterLastWindow && !FileOperationController.shared.busy
+    }
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         if FileOperationController.shared.busy {
             let alert = NSAlert(); alert.messageText = "A file operation is still running"
@@ -216,12 +218,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     private func buildMenu() {
         let main = NSMenu()
         func submenu(_ title: String) -> NSMenu {
-            let item = NSMenuItem(title: title, action: nil, keyEquivalent: "")
-            let menu = NSMenu(title: title); item.submenu = menu; main.addItem(item); return menu
+            let item = NSMenuItem(title: L10n.text(title), action: nil, keyEquivalent: "")
+            let menu = NSMenu(title: L10n.text(title)); item.submenu = menu; main.addItem(item); return menu
         }
         func add(_ menu: NSMenu, _ title: String, _ action: Selector?, _ key: String = "",
                  _ modifiers: NSEvent.ModifierFlags = [.command], target: AnyObject? = nil) {
-            let item = NSMenuItem(title: title, action: action, keyEquivalent: key)
+            let item = NSMenuItem(title: L10n.text(title), action: action, keyEquivalent: key)
             item.keyEquivalentModifierMask = modifiers
             item.target = target ?? self
             menu.addItem(item)
@@ -247,7 +249,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
                                          (.trash, String(UnicodeScalar(NSDeleteCharacter)!), [.command]),
                                          (.compress, "", []), (.extract, "", []),
                                          (.properties, "i", [.command])] {
-            let item = NSMenuItem(title: action.title, action: #selector(fileOperation), keyEquivalent: key)
+            let item = NSMenuItem(title: L10n.text(action.title), action: #selector(fileOperation), keyEquivalent: key)
             item.target = self; item.representedObject = action.rawValue; item.keyEquivalentModifierMask = modifiers; file.addItem(item)
         }
         file.addItem(.separator())
@@ -261,14 +263,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         }
         let edit = submenu("Edit")
         for (title, selector, key) in [("Undo", "undo:", "z"), ("Cut", "cut:", "x"), ("Copy", "copy:", "c"), ("Paste", "paste:", "v"), ("Select All", "selectAll:", "a")] {
-            let item = NSMenuItem(title: title, action: Selector(selector), keyEquivalent: key)
+            let item = NSMenuItem(title: L10n.text(title), action: Selector(selector), keyEquivalent: key)
             edit.addItem(item)
         }
         edit.addItem(.separator())
         add(edit, "Copy Path", #selector(copyPath), "c", [.command, .shift])
         let view = submenu("View")
         for mode in FileViewMode.allCases {
-            let item = NSMenuItem(title: mode.title, action: #selector(viewMode), keyEquivalent: "")
+            let item = NSMenuItem(title: L10n.text(mode.title), action: #selector(viewMode), keyEquivalent: "")
             item.target = self; item.representedObject = mode.rawValue; view.addItem(item)
         }
         view.addItem(.separator())
@@ -283,7 +285,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         add(view, "Focus Other Pane", #selector(otherPane), String(UnicodeScalar(NSF6FunctionKey)!), [])
         add(view, "Pin Current Folder", #selector(pinFolder), "d")
         view.addItem(.separator())
-        let fullScreen = NSMenuItem(title: "Enter Full Screen", action: #selector(NSWindow.toggleFullScreen(_:)), keyEquivalent: "f")
+        let fullScreen = NSMenuItem(title: L10n.text("Enter Full Screen"), action: #selector(NSWindow.toggleFullScreen(_:)), keyEquivalent: "f")
         fullScreen.keyEquivalentModifierMask = [.command, .control]
         view.addItem(fullScreen)
         let go = submenu("Go")
@@ -299,7 +301,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         add(window, "Next Tab", #selector(nextTab), "}", [.command, .shift])
         add(window, "Previous Tab", #selector(previousTab), "{", [.command, .shift])
         window.addItem(.separator())
-        let minimize = NSMenuItem(title: "Minimize", action: #selector(NSWindow.performMiniaturize(_:)), keyEquivalent: "m")
+        let minimize = NSMenuItem(title: L10n.text("Minimize"), action: #selector(NSWindow.performMiniaturize(_:)), keyEquivalent: "m")
         window.addItem(minimize)
         NSApp.windowsMenu = window
         NSApp.mainMenu = main

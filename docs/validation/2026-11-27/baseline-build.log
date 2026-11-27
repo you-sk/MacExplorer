@@ -1,0 +1,25 @@
+Another instance of SwiftPM (PID: 8504) is already running using '/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build', waiting until that process has finished execution...Building for production...
+[Using on-disk description]
+[4 / 18] ExplorerCore
+[20 / 95]
+[26 / 95]
+[33 / 95]
+[42 / 95]
+[47 / 95]
+[53 / 95]
+[57 / 95]
+[61 / 95]
+[67 / 95]
+[73 / 95]
+[77 / 95]
+[79 / 95]
+[83 / 95] ExplorerCore
+warning: The x86_64 architecture is deprecated for your deployment target (macOS 27.2). You should update your ARCHS build setting to remove the x86_64 architecture.
+Build complete! (7.44秒)
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/app-staging.jzJBUF/Explorer.app/Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Downloader.xpc: replacing existing signature
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/app-staging.jzJBUF/Explorer.app/Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Installer.xpc: replacing existing signature
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/app-staging.jzJBUF/Explorer.app/Contents/Frameworks/Sparkle.framework/Versions/B/Updater.app: replacing existing signature
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/app-staging.jzJBUF/Explorer.app/Contents/Frameworks/Sparkle.framework/Versions/B/Autoupdate: replacing existing signature
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/app-staging.jzJBUF/Explorer.app/Contents/Frameworks/Sparkle.framework: replacing existing signature
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/app-staging.jzJBUF/Explorer.app: replacing existing signature
+Built: /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/Explorer.app

@@ -12,6 +12,7 @@ struct PreferencesTests {
         defer { defaults.removePersistentDomain(forName: name) }
         let preferences = AppPreferences(defaults: defaults)
         #expect(preferences.shortcutEnabled)
+        #expect(!preferences.quitAfterLastWindow)
         #expect(preferences.shortcut == .defaultShortcut)
         #expect(preferences.searchScope == .subfolders)
         #expect(preferences.appearance == .system)
@@ -25,7 +26,9 @@ struct PreferencesTests {
         preferences.showHidden = true; preferences.shortcutEnabled = false; preferences.shortcutOpensNewWindow = true
         let binding = LaunchShortcut(keyCode: UInt32(kVK_ANSI_J), modifiers: NSEvent.ModifierFlags([.command, .option]).rawValue, character: "J")
         preferences.shortcut = binding
+        preferences.quitAfterLastWindow = true
         let reloaded = AppPreferences(defaults: defaults)
+        #expect(reloaded.quitAfterLastWindow)
         #expect(reloaded.shortcut == binding)
         #expect(!reloaded.shortcutEnabled)
         #expect(reloaded.shortcutOpensNewWindow)

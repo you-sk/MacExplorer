@@ -92,6 +92,29 @@ final class FileOperationTests: XCTestCase {
         XCTAssertEqual(try read(copy), "edited externally")
         let title = await engine.undoTitle; XCTAssertEqual(title, "Copy")
     }
+    func testUndoRefusesContentChangedWithSameSizeAndModificationDate() async throws {
+        let root = try fixture(), engine = engine(root)
+        let source = try file("Source/report.txt", in: root, text: "first")
+        try fm.setAttributes([.modificationDate: Date(timeIntervalSince1970: 1_700_000_000)], ofItemAtPath: source.path)
+        let result = await engine.perform(.copy([source], to: root.appendingPathComponent("Destination")))
+        let copy = try XCTUnwrap(result.completed.first)
+        let before = try fm.attributesOfItem(atPath: copy.path)
+        let modified = try XCTUnwrap(before[.modificationDate] as? Date)
+        let handle = try FileHandle(forWritingTo: copy)
+        try handle.write(contentsOf: Data("other".utf8))
+        try handle.close()
+        try fm.setAttributes([.modificationDate: modified], ofItemAtPath: copy.path)
+        let after = try fm.attributesOfItem(atPath: copy.path)
+        XCTAssertEqual(before[.systemFileNumber] as? NSNumber, after[.systemFileNumber] as? NSNumber)
+        XCTAssertEqual(before[.size] as? NSNumber, after[.size] as? NSNumber)
+        XCTAssertEqual(after[.modificationDate] as? Date, modified)
+
+        let undo = await engine.undo()
+        XCTAssertNotNil(undo.error)
+        XCTAssertEqual(try read(copy), "other")
+        XCTAssertEqual(try read(source), "first")
+    }
+
     func testUndoRefusesOccupiedOriginalLocation() async throws {
         let root = try fixture(), engine = engine(root)
         let source = try file("Source/report.txt", in: root)
