@@ -15,8 +15,8 @@ private final class ContextMenuItem: NSMenuItem {
 @MainActor
 enum ContextMenu {
     static func item(_ title: String, symbol: String, enabled: Bool = true, action: @escaping () -> Void) -> NSMenuItem {
-        let item = ContextMenuItem(title: title, handler: action)
-        item.image = NSImage(systemSymbolName: symbol, accessibilityDescription: title)
+        let item = ContextMenuItem(title: L10n.text(title), handler: action)
+        item.image = NSImage(systemSymbolName: symbol, accessibilityDescription: L10n.text(title))
         item.isEnabled = enabled
         return item
     }
@@ -30,10 +30,10 @@ enum ContextMenu {
         let palette = NSMenu(); palette.autoenablesItems = false; palette.presentationStyle = .palette
         for action in [FileAction.cut, .copy, .paste, .rename, .trash] {
             let item = item(action == .rename ? "Rename" : action.title, symbol: action.menuSymbol, enabled: enabled(action)) { perform(action) }
-            item.toolTip = action.title
+            item.toolTip = L10n.text(action.title)
             palette.addItem(item)
         }
-        let row = NSMenuItem(title: "File Actions", action: nil, keyEquivalent: ""); row.submenu = palette
+        let row = NSMenuItem(title: L10n.text("File Actions"), action: nil, keyEquivalent: ""); row.submenu = palette
         menu.addItem(row); menu.addItem(.separator())
     }
 }

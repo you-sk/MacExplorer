@@ -1,7 +1,7 @@
 import Foundation
 
 enum L10n {
-    private static let bundle: Bundle = {
+    static let bundle: Bundle = {
         if let url = Bundle.main.url(forResource: "Explorer_ExplorerApp", withExtension: "bundle"),
            let packagedResources = Bundle(url: url) {
             return packagedResources

@@ -59,7 +59,7 @@ struct ExternalApplicationsTests {
         #expect(palette.presentationStyle == .palette)
         #expect(palette.items.count == 5)
         #expect(palette.items.filter(\.isEnabled).map(\.title) == ["Copy"])
-        let copy = try #require(palette.items.first { $0.title == "Copy" })
+        let copy = try #require(palette.items.first { $0.title == L10n.text("Copy") })
         #expect(NSApp.sendAction(try #require(copy.action), to: copy.target, from: copy))
         #expect(performed == [.copy])
         #expect(palette.items.allSatisfy { $0.image != nil && $0.toolTip != nil })

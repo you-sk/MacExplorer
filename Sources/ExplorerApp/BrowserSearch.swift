@@ -25,14 +25,14 @@ extension BrowserViewController {
 
     func searchOptionsMenu() -> NSMenu {
         let menu = NSMenu(); menu.autoenablesItems = false
-        let title = NSMenuItem(title: "Search options", action: nil, keyEquivalent: "")
+        let title = NSMenuItem(title: L10n.text("Search options"), action: nil, keyEquivalent: "")
         title.image = Palette.buttonSymbol("doc.text.magnifyingglass", size: 14, canvas: 18); menu.addItem(title)
         for (label, tag, action) in [("Current folder", 1, #selector(changeSearchScope(_:))),
                                     ("All subfolders", 2, #selector(changeSearchScope(_:))),
                                     ("Stop search", 3, #selector(stopSearch)),
                                     ("Search again", 4, #selector(submitSearch))] {
             if tag == 3 { menu.addItem(.separator()) }
-            let item = NSMenuItem(title: label, action: action, keyEquivalent: "")
+            let item = NSMenuItem(title: L10n.text(label), action: action, keyEquivalent: "")
             item.tag = tag; item.target = self; menu.addItem(item)
         }
         return menu
@@ -50,12 +50,12 @@ extension BrowserViewController {
     }
     func layoutSearchTools(width: CGFloat) {
         let compact = width < 1040
-        let title = compact ? "Search" : "Search options"
+        let title = L10n.text(compact ? "Search" : "Search options")
         if searchOptions.menu?.items.first?.title != title { searchOptions.menu?.items.first?.title = title }
         let optionsWidth: CGFloat = compact ? 86 : 132, closeWidth: CGFloat = compact ? 32 : 110
         if searchOptionsWidth?.constant != optionsWidth { searchOptionsWidth?.constant = optionsWidth }
         if closeSearchWidth?.constant != closeWidth { closeSearchWidth?.constant = closeWidth }
-        let closeTitle = compact ? "" : "Close search"
+        let closeTitle = compact ? "" : L10n.text("Close search")
         if closeSearchButton?.title != closeTitle {
             closeSearchButton?.title = closeTitle
             closeSearchButton?.imagePosition = compact ? .imageOnly : .imageLeading
@@ -166,8 +166,8 @@ extension BrowserViewController {
         let pinned = FavoriteStore.shared.favorites.contains(tab.history.current)
         pinButton?.isEnabled = !tab.isThisMac
         pinButton?.active = pinned
-        pinButton?.toolTip = pinned ? "Unpin current folder (⌘D)" : "Pin current folder (⌘D)"
-        pinButton?.setAccessibilityLabel(pinned ? "Unpin current folder from Favorites" : "Pin current folder to Favorites")
+        pinButton?.toolTip = L10n.text(pinned ? "Unpin current folder (⌘D)" : "Pin current folder (⌘D)")
+        pinButton?.setAccessibilityLabel(L10n.text(pinned ? "Unpin current folder from Favorites" : "Pin current folder to Favorites"))
     }
     func togglePin() { if !tab.isThisMac { FavoriteStore.shared.toggle(tab.history.current) } }
     @objc func pinSelectedFolder() {

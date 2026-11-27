@@ -75,7 +75,7 @@ enum ExternalApplications {
         !items.isEmpty && items.allSatisfy { !$0.isDirectory && !$0.isPackage && $0.url.isFileURL }
     }
     static func editorTitle(for urls: [URL]) -> String {
-        "Open \(urls.allSatisfy(TextFileTypes.recognizes) ? "with" : "as Text with") \(name(for: .editor))"
+        L10n.format(urls.allSatisfy(TextFileTypes.recognizes) ? "Open with %@" : "Open as Text with %@", name(for: .editor))
     }
     static func openTerminal(at folder: URL, window: NSWindow?) {
         do { try FileSystem.validateDirectory(folder) }
@@ -106,7 +106,7 @@ enum ExternalApplications {
         else { alert.runModal() }
     }
     static func terminalItem(folder: URL, window: NSWindow?, containing: Bool = false) -> NSMenuItem {
-        ContextMenu.item("Open \(containing ? "Containing Folder " : "")in \(name(for: .terminal))", symbol: "terminal") { [weak window] in
+        ContextMenu.item(L10n.format(containing ? "Open Containing Folder in %@" : "Open in %@", name(for: .terminal)), symbol: "terminal") { [weak window] in
             openTerminal(at: folder, window: window)
         }
     }

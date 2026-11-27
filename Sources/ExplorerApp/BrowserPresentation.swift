@@ -43,7 +43,7 @@ extension BrowserViewController: NSCollectionViewDataSource, NSCollectionViewDel
         collectionScroll.drawsBackground = false
     }
     func presentationMenu() -> NSMenu {
-        let menu = NSMenu(); menu.addItem(withTitle: "View", action: nil, keyEquivalent: "")
+        let menu = NSMenu(); menu.addItem(withTitle: L10n.text("View"), action: nil, keyEquivalent: "")
         for mode in FileViewMode.allCases {
             let item = NSMenuItem(title: L10n.text(mode.title), action: #selector(changePresentation(_:)), keyEquivalent: "")
             item.target = self; item.representedObject = mode.rawValue; menu.addItem(item)

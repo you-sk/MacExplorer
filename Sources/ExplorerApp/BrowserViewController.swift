@@ -224,7 +224,7 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
     func buildCommandBar() -> NSView {
         let bar = Surface(); bar.color = .controlBackgroundColor; bar.border = true
         func button(_ action: FileAction, _ symbol: String, _ tooltip: String, title: String = "") -> ActionButton {
-            let button = ActionButton(title, symbol: symbol, tooltip: tooltip) { [weak self] in self?.performFileAction(action) }
+            let button = ActionButton(L10n.text(title), symbol: symbol, tooltip: L10n.text(tooltip)) { [weak self] in self?.performFileAction(action) }
             operationButtons[action] = button; return button
         }
         let new = button(.newFolder, "folder.badge.plus", "New folder (⇧⌘N or Ctrl+Shift+N)", title: "New")
@@ -239,23 +239,23 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
         hiddenButton = ActionButton(symbol: "eye.slash", tooltip: L10n.text("Show hidden files (⇧⌘.)")) { [weak self] in self?.toggleHidden() }
         previewButton = ActionButton(symbol: "eye", tooltip: L10n.text("Quick Look (Space)")) { [weak self] in self?.toggleQuickLook() }
         viewPicker.menu = presentationMenu(); viewPicker.font = .systemFont(ofSize: 12)
-        viewPicker.setAccessibilityLabel("View options"); viewPicker.widthAnchor.constraint(equalToConstant: 86).isActive = true
+        viewPicker.setAccessibilityLabel(L10n.text("View options")); viewPicker.widthAnchor.constraint(equalToConstant: 86).isActive = true
         viewPicker.menu?.items.first?.image = Palette.buttonSymbol("list.bullet", size: 14, canvas: 18)
-        sortPicker.menu = sortingMenu(); sortPicker.setAccessibilityLabel("Sort and group options")
+        sortPicker.menu = sortingMenu(); sortPicker.setAccessibilityLabel(L10n.text("Sort and group options"))
         sortPicker.widthAnchor.constraint(equalToConstant: 88).isActive = true
         sortPicker.menu?.items.first?.image = Palette.buttonSymbol("arrow.up.arrow.down", size: 14, canvas: 18)
-        searchOptions.menu = searchOptionsMenu(); searchOptions.setAccessibilityLabel("Search options")
-        searchOptions.toolTip = "Search options: current folder, subfolders, and stop search"
+        searchOptions.menu = searchOptionsMenu(); searchOptions.setAccessibilityLabel(L10n.text("Search options"))
+        searchOptions.toolTip = L10n.text("Search options: current folder, subfolders, and stop search")
         searchOptionsWidth = searchOptions.widthAnchor.constraint(equalToConstant: 132); searchOptionsWidth?.isActive = true
         closeSearchButton = ActionButton(symbol: "xmark", tooltip: L10n.text("Close search")) { [weak self] in self?.closeSearch() }
         closeSearchButton.contentTintColor = .systemBlue
         closeSearchWidth = closeSearchButton.constraints.first { $0.firstAttribute == .width }
         let left = NSStackView(views: [new, separator(), cut, copy, paste, rename, move, trash, separator(), undo, cancel, separator(), sortPicker, viewPicker, searchOptions, closeSearchButton!]); left.spacing = 4
         bar.onLayout = { [weak self, weak bar] in self?.layoutSearchTools(width: bar?.bounds.width ?? 0) }
-        pinButton = ActionButton(symbol: "pin", tooltip: "Pin current folder (⌘D)") { [weak self] in self?.togglePin() }
-        dualButton = ActionButton(symbol: "rectangle.split.2x1", tooltip: "Toggle dual panes (⇧⌘D)") { [weak self] in self?.workspace?.toggleDualPane() }
-        copyOtherButton = ActionButton(symbol: "doc.on.doc.fill", tooltip: "Copy selection to other pane (⌃⇧C)") { [weak self] in self?.transferToOtherPane(move: false) }
-        moveOtherButton = ActionButton(symbol: "arrow.left.arrow.right", tooltip: "Move selection to other pane (⌃⇧M)") { [weak self] in self?.transferToOtherPane(move: true) }
+        pinButton = ActionButton(symbol: "pin", tooltip: L10n.text("Pin current folder (⌘D)")) { [weak self] in self?.togglePin() }
+        dualButton = ActionButton(symbol: "rectangle.split.2x1", tooltip: L10n.text("Toggle dual panes (⇧⌘D)")) { [weak self] in self?.workspace?.toggleDualPane() }
+        copyOtherButton = ActionButton(symbol: "doc.on.doc.fill", tooltip: L10n.text("Copy selection to other pane (⌃⇧C)")) { [weak self] in self?.transferToOtherPane(move: false) }
+        moveOtherButton = ActionButton(symbol: "arrow.left.arrow.right", tooltip: L10n.text("Move selection to other pane (⌃⇧M)")) { [weak self] in self?.transferToOtherPane(move: true) }
         copyOtherButton.isHidden = true; moveOtherButton.isHidden = true
         let right = NSStackView(views: [copyOtherButton!, moveOtherButton!, previewButton!, pinButton!, dualButton!, hiddenButton!]); right.spacing = 4
         for child in [left, right] { bar.addSubview(child); child.translatesAutoresizingMaskIntoConstraints = false }
@@ -323,13 +323,13 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
         table.columnAutoresizingStyle = .firstColumnOnlyAutoresizingStyle
         table.autoresizingMask = [.width]
         table.target = self; table.doubleAction = #selector(doubleClick)
-        table.setAccessibilityLabel("Files in current folder")
+        table.setAccessibilityLabel(L10n.text("Files in current folder"))
         table.registerForDraggedTypes([.fileURL])
         table.setDraggingSourceOperationMask([.copy, .move], forLocal: true)
         table.setDraggingSourceOperationMask(.copy, forLocal: false)
         for (key, title, width) in [("name", "Name", 385.0), ("modified", "Date modified", 185.0), ("kind", "Type", 140.0), ("size", "Size", 85.0), ("location", "Folder", 180.0), ("created", "Date created", 185.0)] {
             let column = NSTableColumn(identifier: NSUserInterfaceItemIdentifier(key))
-            column.title = title; column.width = width; column.minWidth = key == "name" ? 160 : 60
+            column.title = L10n.text(title); column.width = width; column.minWidth = key == "name" ? 160 : 60
             column.headerCell.font = .systemFont(ofSize: 11)
             if key != "location" { column.sortDescriptorPrototype = NSSortDescriptor(key: key, ascending: true) }
             column.isHidden = key == "location" || key == "created"
@@ -595,8 +595,8 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
         if let workspace, workspace.activeBrowser !== self { workspace.activeBrowser.updateTransferButtons() }
         previewButton?.isEnabled = canQuickLook
         for (action, button) in operationButtons { button.isEnabled = canPerformFileAction(action) }
-        operationButtons[.paste]?.toolTip = operations.cutPaths.isEmpty ? "Paste copies (⌘V or Ctrl+V)" : "Paste moves cut items (⌘V or Ctrl+V)"
-        operationButtons[.undo]?.toolTip = operations.undoTitle.map { "Undo \($0) (⌘Z or Ctrl+Z)" } ?? "Nothing to undo"
+        operationButtons[.paste]?.toolTip = operations.cutPaths.isEmpty ? L10n.text("Paste copies (⌘V or Ctrl+V)") : L10n.text("Paste moves cut items (⌘V or Ctrl+V)")
+        operationButtons[.undo]?.toolTip = operations.undoTitle.map { L10n.format("Undo %@ (⌘Z or Ctrl+Z)", L10n.text($0)) } ?? L10n.text("Nothing to undo")
         if operations.busy {
             progress.startAnimation(nil); status.stringValue = operations.statusText
             detail.stringValue = "Escape to cancel"; return
@@ -744,7 +744,7 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
                 add("Open in New Window", "macwindow.badge.plus") { (NSApp.delegate as? AppDelegate)?.newWindow(urls: [item.url]) }
                 add("Open in Other Pane", "rectangle.split.2x1") { [weak self] in self?.openSelectedInOtherPane() }
                 menu.addItem(.separator())
-                add(FavoriteStore.shared.favorites.contains(item.url) ? "Unpin from Favorites" : "Pin to Favorites", "pin") { [weak self] in self?.pinSelectedFolder() }
+                add(FavoriteStore.shared.favorites.contains(item.url) ? L10n.text("Unpin from Favorites") : L10n.text("Pin to Favorites"), "pin") { [weak self] in self?.pinSelectedFolder() }
             }
             if items.count == 1, item.isPackage { add("Show Package Contents", "shippingbox") { [weak self] in self?.contextPackage() } }
             if tab.isRecursiveSearch { add("Open Containing Folder", "folder") { [weak self] in self?.openContainingFolder() } }
@@ -758,7 +758,7 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
             menu.addItem(.separator())
         }
         for action in [FileAction.move, .newFolder, .undo] {
-            let title = action == .undo ? operations.undoTitle.map { "Undo \($0)" } ?? "Undo" : action.title
+            let title = action == .undo ? operations.undoTitle.map { L10n.format("Undo %@", L10n.text($0)) } ?? "Undo" : action.title
             menu.addItem(ContextMenu.item(title, symbol: action.menuSymbol, enabled: canPerformFileAction(action)) { [weak self] in self?.performFileAction(action) })
         }
         let terminalFolder = ExternalApplications.terminalDirectory(items: items, currentFolder: tab.history.current)

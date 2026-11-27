@@ -252,7 +252,7 @@ final class FolderSidebar: NSViewController, NSOutlineViewDataSource, NSOutlineV
         let row = outline.clickedRow >= 0 ? outline.clickedRow : outline.selectedRow
         guard let node = outline.item(atRow: row) as? FolderNode, let url = node.url else { return }
         func add(_ title: String, _ action: Selector, value: Any, enabled: Bool = true, symbol: String = "folder") {
-            let item = NSMenuItem(title: title, action: action, keyEquivalent: "")
+            let item = NSMenuItem(title: L10n.text(title), action: action, keyEquivalent: "")
             item.target = self; item.representedObject = value; item.isEnabled = enabled
             item.image = NSImage(systemSymbolName: symbol, accessibilityDescription: title); menu.addItem(item)
         }

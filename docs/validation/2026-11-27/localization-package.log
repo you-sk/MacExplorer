@@ -1,0 +1,4 @@
+x86_64 arm64
+b80801a5a8f42d42e04204fad7a578eb014368701dcc9dc4a4f7ac6a4ed7e086  build/Explorer.app/Contents/MacOS/Explorer
+codesign --verify --deep --strict passed
+Packaged Japanese catalog checked for Name, Move, Open With

@@ -95,26 +95,26 @@ extension BrowserViewController {
     func tableView(_ tableView: NSTableView, typeSelectStringFor tableColumn: NSTableColumn?, row: Int) -> String? { file(atRow: row)?.name }
 
     func sortingMenu() -> NSMenu {
-        let menu = NSMenu(); menu.addItem(withTitle: "Sort", action: nil, keyEquivalent: "")
+        let menu = NSMenu(); menu.addItem(withTitle: L10n.text("Sort"), action: nil, keyEquivalent: "")
         for (key, title) in [(FileSortKey.name, "Name"), (.modified, "Date modified"), (.kind, "Type"), (.size, "Size"), (.created, "Date created")] {
-            let item = NSMenuItem(title: title, action: #selector(changeIconSort(_:)), keyEquivalent: "")
+            let item = NSMenuItem(title: L10n.text(title), action: #selector(changeIconSort(_:)), keyEquivalent: "")
             item.target = self; item.representedObject = key.rawValue; menu.addItem(item)
         }
         menu.addItem(.separator())
         for (title, ascending) in [("Ascending", true), ("Descending", false)] {
-            let item = NSMenuItem(title: title, action: #selector(setSortDirection(_:)), keyEquivalent: "")
+            let item = NSMenuItem(title: L10n.text(title), action: #selector(setSortDirection(_:)), keyEquivalent: "")
             item.target = self; item.representedObject = ascending; menu.addItem(item)
         }
         menu.addItem(.separator())
-        let group = NSMenuItem(title: "Group by", action: nil, keyEquivalent: ""), submenu = NSMenu()
+        let group = NSMenuItem(title: L10n.text("Group by"), action: nil, keyEquivalent: ""), submenu = NSMenu()
         for key in FileGroupKey.allCases.filter({ $0 != .none }) + [.none] {
             if key == .none { submenu.addItem(.separator()) }
-            let item = NSMenuItem(title: key == .none ? "(None)" : key.title, action: #selector(changeGrouping(_:)), keyEquivalent: "")
+            let item = NSMenuItem(title: L10n.text(key == .none ? "(None)" : key.title), action: #selector(changeGrouping(_:)), keyEquivalent: "")
             item.target = self; item.representedObject = key.rawValue; submenu.addItem(item)
         }
         submenu.addItem(.separator())
         for (title, ascending) in [("Groups ascending", true), ("Groups descending", false)] {
-            let item = NSMenuItem(title: title, action: #selector(setGroupDirection(_:)), keyEquivalent: "")
+            let item = NSMenuItem(title: L10n.text(title), action: #selector(setGroupDirection(_:)), keyEquivalent: "")
             item.target = self; item.representedObject = ascending; submenu.addItem(item)
         }
         group.submenu = submenu; menu.addItem(group)

@@ -205,7 +205,7 @@ final class ThisMacView: NSView, NSCollectionViewDataSource, NSCollectionViewDel
         ContextMenu.configure(menu)
         guard let location = selectedLocation else { return }
         for (title, action, symbol) in [("Open", #selector(open), "externaldrive"), ("Open in New Tab", #selector(openInTab), "plus.square.on.square"), ("Open in Other Pane", #selector(openInOtherPane), "rectangle.split.2x1")] {
-            let item = NSMenuItem(title: title, action: action, keyEquivalent: ""); item.target = self
+            let item = NSMenuItem(title: L10n.text(title), action: action, keyEquivalent: ""); item.target = self
             item.image = NSImage(systemSymbolName: symbol, accessibilityDescription: title); menu.addItem(item)
         }
         menu.addItem(ContextMenu.item("Open in New Window", symbol: "macwindow.badge.plus") { (NSApp.delegate as? AppDelegate)?.newWindow(urls: [location.url]) })
