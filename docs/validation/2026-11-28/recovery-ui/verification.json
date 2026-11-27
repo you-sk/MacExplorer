@@ -1,0 +1,22 @@
+{
+  "export": "/private/tmp/macexplorer-recovery-ui-xllvwhpd/書き出し先/MacExplorer Recovered-7E3D53FF-49AE-41D4-BA69-D30586450FAF",
+  "files": [
+    {
+      "path": "operation.json",
+      "sha256": "a7c5aa238ced750f6a2d4dc885aec40678beb63255a19f581a9353a035e0e5a6",
+      "matches": true
+    },
+    {
+      "path": "previous-destination",
+      "sha256": "fa10b0858fda94075de724338758c0c47eeb2c5085dbd02b600791fca3c5c1a6",
+      "matches": true
+    },
+    {
+      "path": "source-0/日本語の確認.txt",
+      "sha256": "f23ed602ced0f82dd54f8890c82482755028d42b166bbe08f5a6bf941c3194dc",
+      "matches": true
+    }
+  ],
+  "externalOriginalUnchanged": true,
+  "recoveryOriginalRetained": true
+}
