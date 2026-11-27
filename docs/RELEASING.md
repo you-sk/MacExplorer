@@ -6,7 +6,7 @@ The public repository is https://github.com/you-sk/MacExplorer. The application 
 
 Run zsh scripts/release.sh on macOS. It builds an ad-hoc signed universal MacExplorer.app, creates build/releases/<version>/MacExplorer-<version>-macos-universal.zip, and writes checksums.txt. Review the archive and checksums before attaching them to a GitHub Release.
 
-The Prepare MacExplorer development artifact workflow is triggered manually. It tests and stores an Actions artifact with read-only repository permissions. Source pushes and tags do not publish a release. The former R2 transport is retired. Historical configuration examples live in upstream-release-config.
+The Prepare MacExplorer development artifact workflow is triggered manually. Uploaded ZIPs and checksums expire after one day (retention-days: 1). Only ZIPs and checksums are uploaded. It tests and stores an Actions artifact with read-only repository permissions. Source pushes and tags do not publish a release. The former R2 transport is retired. Historical configuration examples live in upstream-release-config.
 
 ## Identity and preferences
 

@@ -21,5 +21,8 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: MacExplorer-development
-          path: build/releases/
+          path: |
+            build/releases/*/MacExplorer-*-macos-universal.zip
+            build/releases/*/checksums.txt
+          retention-days: 1
           if-no-files-found: error
