@@ -26,7 +26,7 @@ final class FileOperationController {
     static let shared = FileOperationController()
     static let changed = Notification.Name("ExplorerFileOperationsChanged")
     static let finished = Notification.Name("ExplorerFileOperationsFinished")
-    private let engine = FileOperationEngine()
+    private let engine = FileOperationEngine(recoveryDirectory: RecoveryJournal.applicationDirectory)
     private var task: Task<Void, Never>?
     private var cutChangeCount: Int?
     private var cutURLs: [URL] = []

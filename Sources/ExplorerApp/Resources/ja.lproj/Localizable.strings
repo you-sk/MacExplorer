@@ -227,3 +227,13 @@
 "New Folder" = "新規フォルダ作成";
 "View MacExplorer releases on GitHub. Automatic installation is not configured." = "GitHubでMacExplorerのリリースを確認できます。自動インストールは未設定です。";
 "Signed updates are enabled for this build." = "このビルドでは署名付きアップデートが有効です。";
+"No Recovery Files" = "回収待ちのファイルはありません";
+"Saved Recovery Files" = "保全されたファイルがあります";
+"Interrupted operations may have saved safety copies. Export them to a new folder to review and restore your files." = "中断した操作の保全コピーが残っている可能性があります。新しいフォルダに書き出し、内容を確認してから元の場所へ戻せます。";
+"Export Recovery Files…" = "保全ファイルを書き出す…";
+"Show Recovery Storage" = "保全先を表示";
+"Later" = "あとで";
+"Recovery Files Need Review" = "保全ファイルを確認してください";
+"Choose where to create a new recovery folder." = "新しい回収フォルダを作成する場所を選んでください。";
+"Recovery Files…" = "保全ファイルの回収…";
+"OK" = "OK";

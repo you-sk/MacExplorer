@@ -4,6 +4,8 @@
 
 # MacExplorer
 
+[日本語](#日本語) · [English](#development-builds)
+
 This repository contains you-sk’s macOS file manager based on [binaryquest/MacExplorer](https://github.com/binaryquest/MacExplorer). It retains the upstream Git history, MIT license, and third-party notices. Local changes include Japanese interface resources, additional file-operation safety checks, and a preference to quit when the last window closes. This version is under development.
 
 A native macOS file manager for people who like Windows Explorer.
@@ -11,6 +13,59 @@ A native macOS file manager for people who like Windows Explorer.
 MacExplorer brings familiar tabs, a folder tree, drive overviews, and keyboard shortcuts to the Mac, with native Quick Look, thumbnails, and Finder color tags. Built with Swift and AppKit. Release availability is checked on this repository’s GitHub Releases page.
 
 **Early development · macOS 14+ · MIT licensed**
+
+## 日本語
+
+Windowsエクスプローラーに近い操作感を目指す、macOS用の独立したファイルマネージャーです。[binaryquest/MacExplorer](https://github.com/binaryquest/MacExplorer) を基に開発しており、元のGit履歴、MITライセンス、第三者の著作権表示を保持しています。現在は開発中です。
+
+### 主な機能
+
+- 左側のフォルダツリーと右側のファイル一覧、タブ、パンくず、アドレス入力。
+- コピー・切り取り・貼り付け・移動・名前変更・ゴミ箱への移動、新規フォルダ、ZIP圧縮・展開、取り消し。
+- ファイル名検索、Quick Look、表示形式や並べ替えの変更。
+- メニュー、設定、列見出し、ツールバー、右クリックメニューの日本語表示。すべてのシステム由来のエラーや外部ライブラリの文言が日本語になるわけではありません。
+
+macOSの言語設定に従って表示言語を選びます。アプリ単位で変更する場合は、macOSの「システム設定 → 一般 → 言語と地域 → アプリケーション」でMacExplorerを指定してから、アプリを終了して起動し直してください。
+
+### ビルド・起動
+
+**macOS 14以降、Swift 6に対応したXcodeまたはCommand Line Tools**が必要です。
+
+```sh
+git clone https://github.com/you-sk/MacExplorer.git
+cd MacExplorer
+zsh scripts/build.sh
+open build/MacExplorer.app
+```
+
+テストは `zsh scripts/test.sh` で実行できます。詳細は[ビルド手順](docs/BUILD.md)、[アーキテクチャ](docs/ARCHITECTURE.md)、[改善計画](docs/IMPLEMENTATION-PLAN.md)を参照してください。
+
+### 基本操作と設定
+
+| 操作 | キー |
+| --- | --- |
+| パスを入力 | ⌘L |
+| 検索 / サブフォルダも検索 | ⌘F / ⇧⌘F |
+| 新規タブ / タブを閉じる | ⌘T / ⌘W |
+| 名前変更 | F2 |
+| コピー / 切り取り / 貼り付け / 取り消し | ⌘C / ⌘X / ⌘V / ⌘Z |
+| 新規フォルダ | ⇧⌘N |
+| Quick Look | スペース |
+| 設定 | ⌘, |
+
+最後のウィンドウを閉じたときにアプリも終了する設定を用意しています。Dockの黒い丸は実行中を示すため、この設定でウィンドウを閉じた後の常駐をやめられます。Dockに固定されたアイコンや「最近使ったアプリ」の表示はmacOS側の設定です。
+
+### 強制終了後の回収
+
+操作前のデータを専用領域に保全し、未完了の記録があれば起動時に案内します。「ファイル → 保全ファイルの回収…」から新しいフォルダへ書き出し、内容を確認して必要なものを戻せます。現在のファイルを自動上書きしません。保全には追加の空き容量と処理時間が必要です。書き出し後も保全元は残るため、確認後に整理してください。[対象・制約・検証方法](docs/CRASH-RECOVERY.md)も参照してください。
+
+### 配布・ライセンス
+
+ローカルビルドは開発用のアドホック署名を使用します。配布版の署名・公証と自動更新は準備中です。リリースは[GitHub Releases](https://github.com/you-sk/MacExplorer/releases)で確認できます。Finderの置き換えやmacOSのセキュリティ設定の無効化は必要ありません。
+
+[MITライセンス](LICENSE)の条件に従って利用・改造・再配布できます。第三者ライブラリの表示は[ライセンス一覧](Support/Licenses)を参照してください。
+
+---
 
 ## Development builds
 
@@ -53,7 +108,7 @@ open build/MacExplorer.app
 
 The build script creates `build/MacExplorer.app`, generates its icon, embeds Sparkle, and applies a local ad-hoc signature. Automatic installation is disabled. The app identifier is `io.github.you-sk.MacExplorer`.
 
-The app appears as **Explorer** in macOS. Open **Explorer → Settings…** to change the global shortcut, appearance, startup behavior, and browsing defaults. The global shortcut works while Explorer is running, including when its last window is closed; it can be changed or disabled if it conflicts with another app.
+The app appears as **MacExplorer** in macOS. Open **MacExplorer → Settings…** to change the global shortcut, appearance, startup behavior, and browsing defaults. The global shortcut works while MacExplorer is running, including when its last window is closed; it can be changed or disabled if it conflicts with another app.
 
 In **Settings → Applications**, choose your terminal and text editor. The defaults are macOS Terminal and TextEdit; installed alternatives such as iTerm2, Warp, Visual Studio Code, Sublime Text, and Zed appear automatically. **Choose Application…** lets you select another app. A custom terminal must accept folder URLs through macOS’s standard Open mechanism.
 
@@ -63,13 +118,17 @@ Right-click a folder, sidebar location, or drive to open a terminal there; right
 
 **Compress to ZIP** creates `name.zip` for one item or `Archive.zip` for multiple items in the current folder. In recursive search, it uses the first selected item's containing folder and preserves relative paths so identically named files from different folders remain distinct. **Extract All…** lets you choose a parent folder, then unpacks into a folder named after the ZIP. Existing destinations offer Keep Both, Replace, Skip, or Cancel; Replace sends the old destination to Trash. Both operations support cancellation and Undo, which refuses to remove output edited since the operation. ZIPs contain standard file contents, folders, and symlinks; Finder tags, extended attributes, resource forks, and password-protected archives are not supported. Download quarantine is preserved on extracted contents.
 
-**Properties** (⌘I) opens Finder's native Get Info window for selected items, drives, sidebar folders, or the current folder. macOS may ask you to allow Explorer to control Finder the first time. If denied, you can enable it later in **System Settings → Privacy & Security → Automation**.
+**Properties** (⌘I) opens Finder's native Get Info window for selected items, drives, sidebar folders, or the current folder. macOS may ask you to allow MacExplorer to control Finder the first time. If denied, you can enable it later in **System Settings → Privacy & Security → Automation**.
+
+## Interrupted operations
+
+The app keeps private safety copies before supported file operations. On restart, it offers to export retained copies into a new folder; **File → Recovery Files…** opens the same review. Export never overwrites original locations. Safety copies require additional disk space and processing time and remain after failed operations until you review and remove them. This covers process termination, with limits described in the [recovery guide (Japanese)](docs/CRASH-RECOVERY.md).
 
 ## Handy shortcuts
 
 | Action | Shortcut |
 | --- | --- |
-| Bring Explorer forward | ⌘E (configurable) |
+| Bring MacExplorer forward | ⌘E (configurable) |
 | Settings | ⌘, |
 | New / close tab | ⌘T / ⌘W |
 | Go to a path | ⌘L |

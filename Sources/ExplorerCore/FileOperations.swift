@@ -71,21 +71,30 @@ public actor FileOperationEngine {
     private let trashItem: TrashItem
     private let volumeID: @Sendable (URL) throws -> UInt64
     private let afterTransferCommit: @Sendable (URL) throws -> Void
+    private let recoveryDirectory: URL?
+    private let recoveryCheckpoint: @Sendable (String) throws -> Void
     private var busy = false
     private var history: [UndoRecord] = []
 
     public init(trashItem: @escaping TrashItem = FileOperationEngine.systemTrash,
-                volumeID: @escaping @Sendable (URL) throws -> UInt64 = FileOperationEngine.fileVolume) {
+                volumeID: @escaping @Sendable (URL) throws -> UInt64 = FileOperationEngine.fileVolume,
+                recoveryDirectory: URL? = nil) {
         self.trashItem = trashItem; self.volumeID = volumeID
         self.afterTransferCommit = { _ in }
+        self.recoveryDirectory = recoveryDirectory
+        self.recoveryCheckpoint = { _ in }
     }
 
     // Deterministic fault injection for the commit/recovery boundary.
     init(trashItem: @escaping TrashItem,
          volumeID: @escaping @Sendable (URL) throws -> UInt64,
-         afterTransferCommit: @escaping @Sendable (URL) throws -> Void) {
+         afterTransferCommit: @escaping @Sendable (URL) throws -> Void,
+         recoveryDirectory: URL? = nil,
+         recoveryCheckpoint: @escaping @Sendable (String) throws -> Void = { _ in }) {
         self.trashItem = trashItem; self.volumeID = volumeID
         self.afterTransferCommit = afterTransferCommit
+        self.recoveryDirectory = recoveryDirectory
+        self.recoveryCheckpoint = recoveryCheckpoint
     }
     public static func fileVolume(_ url: URL) throws -> UInt64 {
         let attributes = try FileManager().attributesOfItem(atPath: url.path)
@@ -165,9 +174,12 @@ public actor FileOperationEngine {
                 try protectRoot(source)
                 let original = try snapshot(source)
                 if case .trash = operation {
+                    let recovery = try recovery(operation: "Trash", sources: [source], destination: nil)
                     let trashed = try trashItem(source)
                     record.steps.insert(.restore(trashed, source, try snapshot(trashed)), at: 0)
                     report.completed.append(source); report.consumedSources.append(source)
+                    try recovery?.advance("source-trashed")
+                    try recovery?.complete()
                     continue
                 }
                 var destination: URL
@@ -191,12 +203,16 @@ public actor FileOperationEngine {
                 } else if sameEntry {
                     if case .rename = operation, source.lastPathComponent.lowercased() == destination.lastPathComponent.lowercased() {
                         // A case-only rename on a case-insensitive volume needs an intermediate name.
+                        let recovery = try recovery(operation: "Rename", sources: [source], destination: destination)
                         let staging = temporarySibling(of: source)
                         try exclusiveMove(source, staging)
+                        try recovery?.advance("rename-staged")
                         do { try exclusiveMove(staging, destination) }
                         catch { try exclusiveMove(staging, source); throw error }
                         record.steps.insert(.restore(destination, source, try snapshot(destination)), at: 0)
                         report.completed.append(destination); report.consumedSources.append(source)
+                        try recovery?.advance("committed")
+                        try recovery?.complete()
                         continue
                     }
                     if copying { destination = uniqueCopy(of: destination, directory: original.isDirectory) }
@@ -260,6 +276,7 @@ public actor FileOperationEngine {
                 case .replace: replacing = existing
                 }
             }
+            let recovery = try recovery(operation: title, sources: sources, destination: destination, replacing: replacing)
             let workspace = parent.appendingPathComponent(".explorer-archive-\(UUID())")
             try fm.createDirectory(at: workspace, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o700])
             defer { try? fm.removeItem(at: workspace) } // Only our unpublished temporary output.
@@ -278,6 +295,7 @@ public actor FileOperationEngine {
                 backup = try trashItem(destination)
                 // Moving to Trash preserves the identity used by the undo preflight.
                 backupSnapshot = replacing
+                try recovery?.advance("destination-trashed")
             }
             do { try exclusiveMove(output, destination) }
             catch {
@@ -288,10 +306,12 @@ public actor FileOperationEngine {
                 }
                 throw failure
             }
+            try recovery?.advance("committed")
             var steps: [UndoStep] = [.remove(destination, created)]
             if let backup, let backupSnapshot { steps.append(.restore(backup, destination, backupSnapshot)) }
             history.append(UndoRecord(title: title, steps: steps))
             report.completed = [destination]
+            try recovery?.complete()
         } catch is CancellationError { report.cancelled = true }
         catch { report.error = error.localizedDescription }
         return report
@@ -333,6 +353,9 @@ public actor FileOperationEngine {
                 try Task.checkCancellation()
                 await progress(OperationProgress(title: "Undo \(record.title)", item: step.source.lastPathComponent, index: total - record.steps.count + 1, total: total))
                 try Task.checkCancellation()
+                let recovery = try step.colorChange == nil
+                    ? recovery(operation: "Undo " + record.title, sources: [step.source], destination: step.destination)
+                    : nil
                 if let change = step.colorChange {
                     guard try Snapshot(nodes: ["": snapshotNode(step.source)]) == step.expected else { throw changedError(step.source) }
                     try FinderColors.replace(step.source, expected: change.after, with: change.before)
@@ -351,6 +374,8 @@ public actor FileOperationEngine {
                     _ = try trashItem(step.source)
                     report.completed.append(step.source)
                 }
+                try recovery?.advance("undo-committed")
+                try recovery?.complete()
                 record.steps.removeFirst()
                 // Save after each step, so a permission failure or cancellation can be retried.
                 history[history.count - 1] = record
@@ -369,9 +394,12 @@ public actor FileOperationEngine {
         var committed = false
         var sourceBackup: URL?
         var committedSnapshot: Snapshot?
+        let recovery = try recovery(operation: copying ? "Copy" : "Move", sources: [source],
+                                    destination: destination, replacing: replacing)
         do {
             if needsCopy {
                 try fm.copyItem(at: source, to: staging)
+                try recovery?.advance("staged")
                 try Task.checkCancellation()
                 // Refuse to commit a copy if the source changed during the copy.
                 try requireUnchanged(source, original)
@@ -383,16 +411,19 @@ public actor FileOperationEngine {
             if let replacing {
                 try requireUnchanged(destination, replacing)
                 backup = try trashItem(destination)
+                try recovery?.advance("destination-trashed")
             }
             if needsCopy { try exclusiveMove(staging, destination) }
             else { try exclusiveMove(source, destination) }
             committed = true
+            try recovery?.advance("committed")
             try afterTransferCommit(destination)
             try requireUnchanged(destination, committedSnapshot!)
             if crossVolume && !copying {
                 // Retain the original on its own volume for an exact, recoverable undo.
                 try requireUnchanged(source, original)
                 sourceBackup = try trashItem(source)
+                try recovery?.advance("source-trashed")
             }
             try requireUnchanged(destination, committedSnapshot!)
             if let sourceBackup { try requireUnchanged(sourceBackup, original) }
@@ -403,6 +434,8 @@ public actor FileOperationEngine {
                 if let sourceBackup { steps.append(.restore(sourceBackup, source, original)) }
             } else { steps.append(.restore(destination, source, committedSnapshot!)) }
             if let backup, let replacing { steps.append(.restore(backup, destination, replacing)) }
+            // Persist completion only after the caller can reconstruct the resulting state.
+            try recovery?.complete()
             return steps
         } catch {
             let failure = error
@@ -426,11 +459,36 @@ public actor FileOperationEngine {
                 if let sourceBackup { locations.append("Original source: \(sourceBackup.path)") }
                 if let rolledBackOutput { locations.append("Transferred copy: \(rolledBackOutput.path)") }
                 if exists(staging) { locations.append("Unpublished copy: \(staging.path)") }
+                if let recovery { locations.append("Recovery files: \(recovery.directory.path)") }
                 throw FileOperationError("\(failure.localizedDescription) Recovery also stopped: \(error.localizedDescription)\n" + locations.joined(separator: "\n"))
             }
             if exists(staging) { try? fm.removeItem(at: staging) } // Only our incomplete, unpublished copy.
+            if let recovery {
+                throw FileOperationError("\(failure.localizedDescription)\nRecovery files: \(recovery.directory.path)")
+            }
             throw failure
         }
+    }
+
+    private func recovery(operation: String, sources: [URL], destination: URL?,
+                          replacing: Snapshot? = nil) throws -> RecoveryTransaction? {
+        guard let recoveryDirectory else { return nil }
+        let transaction = try RecoveryTransaction(root: recoveryDirectory, operation: operation,
+                                                 sources: sources, destination: destination,
+                                                 checkpoint: recoveryCheckpoint)
+        for (index, source) in sources.enumerated() {
+            let expected = try snapshot(source)
+            let copy = try transaction.preserve(source, name: "source-\(index)")
+            guard try snapshot(copy).hasSameContents(as: expected) else { throw changedError(source) }
+            try requireUnchanged(source, expected)
+        }
+        if let destination, let replacing {
+            let copy = try transaction.preserve(destination, name: "previous-destination")
+            guard try snapshot(copy).hasSameContents(as: replacing) else { throw changedError(destination) }
+            try requireUnchanged(destination, replacing)
+        }
+        try transaction.advance("protected")
+        return transaction
     }
 
     private func failed(_ message: String) -> OperationReport {
@@ -514,6 +572,15 @@ public actor FileOperationEngine {
     private struct Snapshot: Equatable, Sendable {
         let nodes: [String: NodeStamp]
         var isDirectory: Bool { nodes[""]?.type == FileAttributeType.typeDirectory.rawValue }
+        func hasSameContents(as other: Snapshot) -> Bool {
+            guard nodes.count == other.nodes.count else { return false }
+            for (path, item) in nodes {
+                guard let expected = other.nodes[path], item.type == expected.type,
+                      item.size == expected.size, item.permissions == expected.permissions,
+                      item.link == expected.link, item.contentDigest == expected.contentDigest else { return false }
+            }
+            return true
+        }
     }
     private func snapshotNode(_ url: URL) throws -> NodeStamp {
         let attributes = try fm.attributesOfItem(atPath: url.path)

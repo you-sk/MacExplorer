@@ -54,6 +54,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         }
         NSApp.activate(ignoringOtherApps: true)
         updates.start()
+        if let window = current?.window { RecoveryUI.review(in: window, onlyIfNeeded: true) }
     }
 
     func application(_ sender: NSApplication, openFiles filenames: [String]) {
@@ -113,6 +114,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     @objc func showSettings(_ sender: Any?) {
         if settings == nil { settings = SettingsWindowController(shortcutController: globalShortcut, updates: updates) }
         settings?.showWindow(nil); settings?.window?.makeKeyAndOrderFront(nil)
+    }
+    @objc func reviewRecovery(_ sender: Any?) {
+        if let window = current?.window { RecoveryUI.review(in: window) }
     }
     @objc func checkForUpdates(_ sender: Any?) { updates.checkForUpdates(sender) }
     @objc func showAbout(_ sender: Any?) {
@@ -242,6 +246,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         add(file, "New Window", #selector(newWindowAction), "n")
         add(file, "New Tab", #selector(newTab), "t")
         add(file, "Open Folder…", #selector(openFolder), "o")
+        add(file, "Recovery Files…", #selector(reviewRecovery))
         file.addItem(.separator())
         for (action, key, modifiers) in [(FileAction.newFolder, "n", NSEvent.ModifierFlags([.command, .shift])),
                                          (.rename, String(UnicodeScalar(NSF2FunctionKey)!), []),
