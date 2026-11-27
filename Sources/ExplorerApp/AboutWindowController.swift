@@ -29,7 +29,7 @@ final class AboutWindowController: NSWindowController {
         icon.setAccessibilityLabel(L10n.text("Explorer app icon"))
         NSLayoutConstraint.activate([icon.widthAnchor.constraint(equalToConstant: 80), icon.heightAnchor.constraint(equalToConstant: 80)])
         stack.addArrangedSubview(icon)
-        stack.addArrangedSubview(label("Explorer", size: 27, weight: .semibold))
+        stack.addArrangedSubview(label("MacExplorer", size: 27, weight: .semibold))
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? L10n.text("Development")
         let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String
         stack.addArrangedSubview(label(L10n.format("Version %@", version) + (build.map { " (\($0))" } ?? ""), size: 12, secondary: true))
@@ -70,7 +70,7 @@ final class AboutWindowController: NSWindowController {
     }
 
     @objc private func openWebsite() { open("https://explorer.bquick.io") }
-    @objc private func openSource() { open("https://github.com/binaryquest/MacExplorer") }
+    @objc private func openSource() { open("https://github.com/you-sk/MacExplorer") }
     @objc private func openPublisher() { open("https://www.binaryquest.com") }
     private func open(_ address: String) {
         if let url = URL(string: address) { NSWorkspace.shared.open(url) }

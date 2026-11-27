@@ -228,7 +228,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
             item.target = target ?? self
             menu.addItem(item)
         }
-        let app = submenu("Explorer")
+        let app = submenu("MacExplorer")
         add(app, "About Explorer", #selector(showAbout))
         add(app, "Settings…", #selector(showSettings), ",")
         add(app, "Check for Updates…", #selector(checkForUpdates))
@@ -405,7 +405,7 @@ final class ExplorerWindowController: NSWindowController, NSWindowDelegate {
             styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView], backing: .buffered, defer: false)
         super.init(window: window)
         window.workspace = workspace; window.browser = browser
-        window.title = "Explorer"
+        window.title = "MacExplorer"
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
         window.titlebarSeparatorStyle = .none

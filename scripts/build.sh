@@ -25,7 +25,7 @@ FRAMEWORK="$SPARKLE_ROOT/Sparkle.xcframework/macos-arm64_x86_64/Sparkle.framewor
 [[ -d "$FRAMEWORK" ]] || { print -u2 'Sparkle framework is missing'; exit 1; }
 STAGING_ROOT=$(mktemp -d "$PROJECT_ROOT/.build/app-staging.XXXXXX")
 trap 'rm -rf "$STAGING_ROOT"' EXIT
-APP_STAGE="$STAGING_ROOT/Explorer.app"
+APP_STAGE="$STAGING_ROOT/MacExplorer.app"
 mkdir -p "$APP_STAGE/Contents/MacOS" "$APP_STAGE/Contents/Resources" "$APP_STAGE/Contents/Frameworks"
 cp "$BIN_PATH/Explorer" "$APP_STAGE/Contents/MacOS/Explorer"
 ditto "$BIN_PATH/Explorer_ExplorerApp.bundle" "$APP_STAGE/Contents/Resources/Explorer_ExplorerApp.bundle"
@@ -40,10 +40,10 @@ ditto Support/Licenses "$APP_STAGE/Contents/Resources/Licenses"
 if (( RELEASE_BUILD )); then
   plutil -replace ExplorerUpdatesEnabled -bool YES "$APP_STAGE/Contents/Info.plist"
   zsh scripts/sign-app.sh "$APP_STAGE" "$DEVELOPER_ID_APPLICATION"
-  APP_PATH="$PROJECT_ROOT/build/release/Explorer.app"
+  APP_PATH="$PROJECT_ROOT/build/release/MacExplorer.app"
 else
   zsh scripts/sign-app.sh "$APP_STAGE" -
-  APP_PATH="$PROJECT_ROOT/build/Explorer.app"
+  APP_PATH="$PROJECT_ROOT/build/MacExplorer.app"
 fi
 if (( UNIVERSAL_BUILD )); then
   ARCHS=" $(lipo -archs "$APP_STAGE/Contents/MacOS/Explorer") "

@@ -1,2 +1,23 @@
 /* English text is supplied by the lookup keys. */
 "File" = "File";
+"About Explorer" = "About MacExplorer";
+"Hide Explorer" = "Hide MacExplorer";
+"Quit Explorer" = "Quit MacExplorer";
+"Open Explorer at login" = "Open MacExplorer at login";
+"Explorer Settings" = "MacExplorer Settings";
+"Make Explorer yours" = "Make MacExplorer yours";
+"Explorer, one shortcut away" = "MacExplorer, one shortcut away";
+"Open Explorer from any app, like Windows + E." = "Open MacExplorer from any app, like Windows + E.";
+"The shortcut is available while Explorer is running. In General, you can choose to quit after closing the last window or open Explorer at login." = "The shortcut is available while MacExplorer is running. In General, you can choose to quit after closing the last window or open MacExplorer at login.";
+"Keep Explorer up to date" = "Keep MacExplorer up to date";
+"Automatic installation is optional. Explorer waits for file operations to finish before restarting for an update." = "Automatic installation is optional. MacExplorer waits for file operations to finish before restarting for an update.";
+"Choose the apps used by Explorer’s right-click menu." = "Choose the apps used by MacExplorer’s right-click menu.";
+"These choices apply only to Explorer’s terminal and editor actions. Double-click and Open continue to use macOS file associations." = "These choices apply only to MacExplorer’s terminal and editor actions. Double-click and Open continue to use macOS file associations.";
+"Choose a terminal or text editor application other than Explorer." = "Choose a terminal or text editor application other than MacExplorer.";
+"Explorer will open when you sign in." = "MacExplorer will open when you sign in.";
+"Allow Explorer in macOS Login Items to finish enabling this." = "Allow MacExplorer in macOS Login Items to finish enabling this.";
+"Off. Enable to register this copy of Explorer for login." = "Off. Enable to register this copy of MacExplorer for login.";
+"Explorer app icon" = "MacExplorer app icon";
+"A native Mac file manager inspired by Windows Explorer.\nFamiliar navigation. Made for your Mac." = "A native Mac file manager inspired by Windows Explorer.\nFamiliar navigation. Made for your Mac.";
+"%@ is ready to open Explorer." = "%@ is ready to open MacExplorer.";
+"The global shortcut is available while Explorer is running." = "The global shortcut is available while MacExplorer is running.";

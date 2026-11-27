@@ -16,7 +16,7 @@ if [[ -n "${NOTARY_KEYCHAIN:-}" ]]; then NOTARY_ARGS+=(--keychain "$NOTARY_KEYCH
 # Validate access before building; does not submit anything.
 xcrun notarytool history "${NOTARY_ARGS[@]}" --output-format json > /dev/null
 zsh scripts/build.sh --release --universal
-APP_PATH="$PROJECT_ROOT/build/release/Explorer.app"
+APP_PATH="$PROJECT_ROOT/build/release/MacExplorer.app"
 WORK=$(mktemp -d "$PROJECT_ROOT/.build/release-work.XXXXXX")
 trap 'rm -rf "$WORK"' EXIT
 OUTPUT="$PROJECT_ROOT/build/releases/$RELEASE_VERSION"
@@ -30,7 +30,7 @@ notarize "$WORK/Explorer.zip"
 python3 scripts/release/stapler.py staple "$APP_PATH"
 python3 scripts/release/stapler.py validate "$APP_PATH"
 spctl --assess --type execute --verbose=2 "$APP_PATH"
-ditto "$APP_PATH" "$WORK/disk/Explorer.app"
+ditto "$APP_PATH" "$WORK/disk/MacExplorer.app"
 ln -s /Applications "$WORK/disk/Applications"
 DMG="$OUTPUT/MacExplorer-$RELEASE_VERSION.dmg"
 hdiutil create -volname Explorer -srcfolder "$WORK/disk" -format UDZO -ov "$DMG"

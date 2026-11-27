@@ -4,6 +4,8 @@
 
 # MacExplorer
 
+This repository contains you-sk’s macOS file manager based on [binaryquest/MacExplorer](https://github.com/binaryquest/MacExplorer). It retains the upstream Git history, MIT license, and third-party notices. Local changes include Japanese interface resources, additional file-operation safety checks, and a preference to quit when the last window closes. This version is under development.
+
 A native macOS file manager for people who like Windows Explorer.
 
 MacExplorer brings familiar tabs, a folder tree, drive overviews, and keyboard shortcuts to the Mac, with native Quick Look, thumbnails, and Finder color tags. Built with Swift and AppKit, with Sparkle for signed software updates.
@@ -48,7 +50,7 @@ You need **macOS 14 or later** and a **Swift 6 toolchain** from Xcode or Xcode C
 git clone https://github.com/binaryquest/MacExplorer.git
 cd MacExplorer
 zsh scripts/build.sh
-open build/Explorer.app
+open build/MacExplorer.app
 ```
 
 The build script creates `build/Explorer.app`, generates its icon, embeds Sparkle, and applies a local ad-hoc signature. Automatic updates are disabled in source builds; use the signed download above for automatic updates.

@@ -6,8 +6,8 @@ zsh scripts/build.sh
 DEMO_ROOT=$(mktemp -d /tmp/MacExplorer-Demo.XXXXXX)
 DEMO_APP="$PROJECT_ROOT/.build/Explorer Demo.app"
 mkdir -p "$DEMO_APP/Contents/MacOS" "$DEMO_APP/Contents/Resources"
-ditto build/Explorer.app "$DEMO_APP"
-cp build/Explorer.app/Contents/Resources/AppIcon.icns "$DEMO_APP/Contents/Resources/AppIcon.icns"
+ditto build/MacExplorer.app "$DEMO_APP"
+cp build/MacExplorer.app/Contents/Resources/AppIcon.icns "$DEMO_APP/Contents/Resources/AppIcon.icns"
 cp Support/Info.plist "$DEMO_APP/Contents/Info.plist"
 plutil -replace CFBundleIdentifier -string dev.local.explorer.demo "$DEMO_APP/Contents/Info.plist"
 plutil -replace CFBundleName -string 'Explorer Demo' "$DEMO_APP/Contents/Info.plist"
