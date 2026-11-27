@@ -6,7 +6,7 @@ import Testing
 struct UpdateTests {
     @Test func developmentDemoAndMalformedFeedsCannotStartUpdates() {
         let key = Data(repeating: 7, count: 32).base64EncodedString()
-        let valid: [String: Any] = ["ExplorerUpdatesEnabled": true, "SUFeedURL": "https://downloads.bquick.io/explorer/stable/appcast.xml", "SUPublicEDKey": key]
+        let valid: [String: Any] = ["ExplorerUpdatesEnabled": true, "SUFeedURL": "https://github.com/you-sk/MacExplorer/releases/latest/download/appcast.xml", "SUPublicEDKey": key]
         #expect(UpdateConfiguration(info: valid).isValid)
         for override: [String: Any] in [[:], ["ExplorerUpdatesEnabled": false], ["ExplorerDemo": true], ["SUPublicEDKey": "invalid"],
                                        ["SUFeedURL": "http://example.test/feed.xml"], ["SUFeedURL": "file:///tmp/feed.xml"],
@@ -17,6 +17,9 @@ struct UpdateTests {
     }
 
     @Test func migrationPreservesUserChoicesAndDoesNotRepeat() throws {
+        #expect(PreferenceMigration.bundleID == "io.github.you-sk.MacExplorer")
+        #expect(PreferenceMigration.legacyBundleID == "io.bquick.explorer")
+        #expect(AppUpdateController.releasesURL.absoluteString == "https://github.com/you-sk/MacExplorer/releases")
         let session = Data("saved tabs".utf8)
         let legacy: [String: Any] = ["explorer.session.v2": session, "explorer.appearance": "dark", "explorer.shortcut.enabled": false,
                                      "UnrelatedPreference": "ignore", "SUFeedURL": "https://unexpected.test"]
@@ -47,5 +50,22 @@ struct UpdateTests {
         #expect(!gate.hasPendingRelaunch)
         #expect(!gate.postpone { calls += 1 })
         #expect(calls == 1) // Sparkle handles the immediate path itself.
+    }
+}
+
+@Suite @MainActor
+struct IndependentReleaseTests {
+    @Test func sourceConfigurationUsesIndependentIdentityAndManualReleases() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let data = try Data(contentsOf: root.appendingPathComponent("Support/Info.plist"))
+        let info = try #require(PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any])
+        #expect(info["CFBundleIdentifier"] as? String == PreferenceMigration.bundleID)
+        #expect(info["MacExplorerReleasesURL"] as? String == AppUpdateController.releasesURL.absoluteString)
+        #expect(info["SUFeedURL"] == nil)
+        #expect(info["SUPublicEDKey"] == nil)
+        #expect(!UpdateConfiguration(info: info).isValid)
+        let updates = AppUpdateController()
+        #expect(updates.canCheck)
+        #expect(!updates.isAvailable)
     }
 }

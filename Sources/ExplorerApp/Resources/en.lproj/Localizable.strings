@@ -21,3 +21,5 @@
 "A native Mac file manager inspired by Windows Explorer.\nFamiliar navigation. Made for your Mac." = "A native Mac file manager inspired by Windows Explorer.\nFamiliar navigation. Made for your Mac.";
 "%@ is ready to open Explorer." = "%@ is ready to open MacExplorer.";
 "The global shortcut is available while Explorer is running." = "The global shortcut is available while MacExplorer is running.";
+"View MacExplorer releases on GitHub. Automatic installation is not configured." = "View MacExplorer releases on GitHub. Automatic installation is not configured.";
+"Signed updates are enabled for this build." = "Signed updates are enabled for this build.";

@@ -46,9 +46,10 @@ final class AppUpdateController: NSObject, SPUUpdaterDelegate {
     private let gate = UpdateRelaunchGate {
         !FileOperationController.shared.busy && NSApp.modalWindow == nil && !NSApp.windows.contains { $0.attachedSheet != nil }
     }
-    private(set) var status = L10n.text("Automatic updates are available in official releases.")
+    static let releasesURL = URL(string: "https://github.com/you-sk/MacExplorer/releases")!
+    private(set) var status = L10n.text("View MacExplorer releases on GitHub. Automatic installation is not configured.")
     var isAvailable: Bool { controller != nil }
-    var canCheck: Bool { controller?.updater.canCheckForUpdates == true }
+    var canCheck: Bool { controller?.updater.canCheckForUpdates ?? true }
     var lastCheck: Date? { controller?.updater.lastUpdateCheckDate }
     var automaticallyChecks: Bool {
         get { controller?.updater.automaticallyChecksForUpdates ?? false }
@@ -65,7 +66,7 @@ final class AppUpdateController: NSObject, SPUUpdaterDelegate {
         do {
             try value.updater.start()
             controller = value
-            status = L10n.text("Updates are downloaded securely from bquick.io.")
+            status = L10n.text("Signed updates are enabled for this build.")
             observations = [
                 value.updater.observe(\.canCheckForUpdates, options: [.new]) { [weak self] _, _ in Task { @MainActor in self?.notify() } },
                 value.updater.observe(\.lastUpdateCheckDate, options: [.new]) { [weak self] _, _ in Task { @MainActor in self?.notify() } },
@@ -75,7 +76,10 @@ final class AppUpdateController: NSObject, SPUUpdaterDelegate {
         } catch { status = L10n.format("Updates could not start: %@", error.localizedDescription) }
         notify()
     }
-    @objc func checkForUpdates(_ sender: Any?) { controller?.checkForUpdates(sender) }
+    @objc func checkForUpdates(_ sender: Any?) {
+        if let controller { controller.checkForUpdates(sender) }
+        else { NSWorkspace.shared.open(Self.releasesURL) }
+    }
     private func notify() { NotificationCenter.default.post(name: Self.changed, object: self) }
 
     func updater(_ updater: SPUUpdater, shouldPostponeRelaunchForUpdate item: SUAppcastItem,

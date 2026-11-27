@@ -94,3 +94,9 @@ FileOperations.transferの外部更新保全と内部障害注入点、FileOpera
 - 後続の実機確認と次P0の確定範囲はP0-GUI-VALIDATION.md / P0-NEXT-SCOPE.mdへ記録。
 
 上記はローカルcommit。初回記録の「未コミット」は調査当時の状態であり、現在は履歴を区切って保存済み。GitHubリポジトリ作成・push・PRは実行していない。
+
+## 独立した公開先向けの構成（2026-11-27）
+
+最新のアプリはbuild/MacExplorer.app、bundle IDはio.github.you-sk.MacExplorer。旧io.bquick.explorerのexplorer.*設定を一度だけ取り込み、新しい設定を優先する。権限とログイン項目は新しい識別子に対してmacOS側で扱われる。
+
+zsh scripts/release.shで、build/releases/<version>へUniversal開発用ZIPとchecksums.txtを作成する。更新確認はyou-sk/MacExplorerのGitHub Releasesをブラウザで開く。自動インストールの設定と本番配布署名はdocs/RELEASING.mdを参照。過去の開発記録にある上流向け配信手順は、現行の手順で置き換えている。

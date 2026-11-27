@@ -128,11 +128,18 @@ class ReleaseTests(unittest.TestCase):
         with patch.dict('os.environ', {'R2_ENDPOINT': 'https://a.r2.cloudflarestorage.com.evil.test', 'AWS_ACCESS_KEY_ID': 'fixture', 'AWS_SECRET_ACCESS_KEY': 'fixture'}):
             with self.assertRaises(ValueError): R2()
 
-    def test_production_configuration_requires_signed_feeds(self):
+    def test_legacy_r2_transport_is_retired(self):
+        with self.assertRaisesRegex(ValueError, 'retired'):
+            R2()
+
+    def test_independent_configuration_keeps_automatic_updates_disabled(self):
         info = app_info()
-        self.assertEqual(info['CFBundleIdentifier'], 'io.bquick.explorer')
+        self.assertEqual(info['CFBundleIdentifier'], 'io.github.you-sk.MacExplorer')
         self.assertTrue(info['SURequireSignedFeed'])
         self.assertFalse(info['ExplorerUpdatesEnabled'])
+        self.assertNotIn('SUFeedURL', info)
+        self.assertNotIn('SUPublicEDKey', info)
+        self.assertEqual(info['MacExplorerReleasesURL'], 'https://github.com/you-sk/MacExplorer/releases')
 
 
 if __name__ == '__main__': unittest.main()

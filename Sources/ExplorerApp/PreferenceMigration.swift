@@ -1,16 +1,17 @@
 import Foundation
 
 enum PreferenceMigration {
-    static let bundleID = "io.bquick.explorer"
-    static let legacyBundleID = "dev.local.explorer"
-    static let marker = "explorer.migration.productionIdentity.v1"
+    static let bundleID = "io.github.you-sk.MacExplorer"
+    static let legacyBundleID = "io.bquick.explorer"
+    static let marker = "explorer.migration.independentIdentity.v1"
 
     /// Copy only Explorer preferences, once, without replacing newer settings.
     static func run(defaults: UserDefaults = .standard, bundleID: String? = Bundle.main.bundleIdentifier) {
         guard bundleID == Self.bundleID else { return }
         let current = defaults.persistentDomain(forName: Self.bundleID) ?? [:]
         guard current[marker] as? Bool != true else { return }
-        let legacy = defaults.persistentDomain(forName: legacyBundleID) ?? [:]
+        let development = defaults.persistentDomain(forName: "dev.local.explorer") ?? [:]
+        let legacy = development.merging(defaults.persistentDomain(forName: legacyBundleID) ?? [:]) { _, newer in newer }
         defaults.setPersistentDomain(migratedDomain(current: current, legacy: legacy), forName: Self.bundleID)
     }
     static func migratedDomain(current: [String: Any], legacy: [String: Any]) -> [String: Any] {

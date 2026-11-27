@@ -69,7 +69,7 @@ final class AboutWindowController: NSWindowController {
         return field
     }
 
-    @objc private func openWebsite() { open("https://explorer.bquick.io") }
+    @objc private func openWebsite() { open("https://github.com/you-sk/MacExplorer") }
     @objc private func openSource() { open("https://github.com/you-sk/MacExplorer") }
     @objc private func openPublisher() { open("https://www.binaryquest.com") }
     private func open(_ address: String) {

@@ -1,0 +1,13 @@
+{
+  "bundleID": "io.github.you-sk.MacExplorer",
+  "releasesURL": "https://github.com/you-sk/MacExplorer/releases",
+  "automaticUpdates": false,
+  "architectures": [
+    "x86_64",
+    "arm64"
+  ],
+  "signature": "ad-hoc verified",
+  "archive": "build/releases/0.11.3/MacExplorer-0.11.3-macos-universal.zip",
+  "archiveSHA256": "1025b9e77f53eaee00708e87b569f9909bef268a9f00826542a6d3dd074607d3",
+  "zipIntegrity": "passed"
+}

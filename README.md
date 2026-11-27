@@ -8,15 +8,13 @@ This repository contains you-sk’s macOS file manager based on [binaryquest/Mac
 
 A native macOS file manager for people who like Windows Explorer.
 
-MacExplorer brings familiar tabs, a folder tree, drive overviews, and keyboard shortcuts to the Mac, with native Quick Look, thumbnails, and Finder color tags. Built with Swift and AppKit, with Sparkle for signed software updates.
+MacExplorer brings familiar tabs, a folder tree, drive overviews, and keyboard shortcuts to the Mac, with native Quick Look, thumbnails, and Finder color tags. Built with Swift and AppKit. Release availability is checked on this repository’s GitHub Releases page.
 
 **Early development · macOS 14+ · MIT licensed**
 
-## Download
+## Development builds
 
-[Download Explorer for Mac](https://explorer.bquick.io/#download) · [Release notes and checksums](https://github.com/binaryquest/MacExplorer/releases/latest)
-
-Open the DMG and drag **Explorer** into **Applications**. The app is Developer ID signed and notarized by Apple, with one universal download for Apple Silicon and Intel. Future updates are available through **Explorer → Check for Updates…**; automatic update preferences are in **Settings → Updates**.
+Build locally using the instructions below. Reviewed artifacts will be provided on [GitHub Releases](https://github.com/you-sk/MacExplorer/releases). Local builds use an ad-hoc signature. The **MacExplorer → View Releases…** menu opens that page. Automatic installation is disabled while independent update signing is being prepared.
 
 ![This Mac with drives, storage usage bars, and cloud locations](docs/images/this-mac.png)
 
@@ -47,13 +45,13 @@ Two panes make it easy to work across folders, with independent tabs and views.
 You need **macOS 14 or later** and a **Swift 6 toolchain** from Xcode or Xcode Command Line Tools.
 
 ```sh
-git clone https://github.com/binaryquest/MacExplorer.git
+git clone https://github.com/you-sk/MacExplorer.git
 cd MacExplorer
 zsh scripts/build.sh
 open build/MacExplorer.app
 ```
 
-The build script creates `build/Explorer.app`, generates its icon, embeds Sparkle, and applies a local ad-hoc signature. Automatic updates are disabled in source builds; use the signed download above for automatic updates.
+The build script creates `build/MacExplorer.app`, generates its icon, embeds Sparkle, and applies a local ad-hoc signature. Automatic installation is disabled. The app identifier is `io.github.you-sk.MacExplorer`.
 
 The app appears as **Explorer** in macOS. Open **Explorer → Settings…** to change the global shortcut, appearance, startup behavior, and browsing defaults. The global shortcut works while Explorer is running, including when its last window is closed; it can be changed or disabled if it conflicts with another app.
 
@@ -103,9 +101,7 @@ To create safe screenshots of your own, see [the demo guide](docs/SCREENSHOTS.md
 
 ## Releases and updates
 
-The release pipeline builds universal DMGs, signs them with Developer ID, submits them for Apple notarization, and publishes signed Sparkle updates through Cloudflare R2. Official builds include **Check for Updates…** and update preferences.
-
-Official releases are available from [GitHub Releases](https://github.com/binaryquest/MacExplorer/releases/latest) and the download link above. An end-to-end upgrade through Explorer passed before the first release. Maintainers can follow the [release setup guide](docs/RELEASING.md) and [first-release validation report](docs/RELEASE-VALIDATION-0.11.0.md).
+The manually triggered packaging workflow runs tests, produces a universal development ZIP with checksums, and stores it as a GitHub Actions artifact. Maintainers can review that artifact before publishing a GitHub Release. See [release preparation](docs/RELEASING.md).
 
 Sparkle and its bundled components retain their [third-party licenses](Support/Licenses/Sparkle.txt).
 

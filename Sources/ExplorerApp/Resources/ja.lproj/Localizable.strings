@@ -5,7 +5,7 @@
 "Window" = "ウインドウ";
 "About Explorer" = "MacExplorerについて";
 "Settings…" = "設定…";
-"Check for Updates…" = "アップデートを確認…";
+"Check for Updates…" = "リリースを見る…";
 "Hide Explorer" = "MacExplorerを隠す";
 "Hide Others" = "ほかを隠す";
 "Show All" = "すべてを表示";
@@ -130,8 +130,6 @@
 "Could not update login settings: %@" = "ログイン項目を更新できませんでした：%@";
 "Version %@" = "バージョン %@";
 "Updates could not start: %@" = "アップデートを開始できませんでした：%@";
-"Automatic updates are available in official releases." = "自動アップデートは公式リリースで利用できます。";
-"Updates are downloaded securely from bquick.io." = "アップデートは bquick.io から安全にダウンロードされます。";
 "Update ready. Waiting for file operations and dialogs to finish." = "アップデートの準備ができました。ファイル操作とダイアログが終了するまで待機しています。";
 "New tab (⌘T)" = "新規タブ（⌘T）";
 "Show hidden files (⇧⌘.)" = "隠しファイルを表示（⇧⌘.）";
@@ -227,3 +225,5 @@
 "Move" = "移動";
 "Trash" = "ゴミ箱に入れる";
 "New Folder" = "新規フォルダ作成";
+"View MacExplorer releases on GitHub. Automatic installation is not configured." = "GitHubでMacExplorerのリリースを確認できます。自動インストールは未設定です。";
+"Signed updates are enabled for this build." = "このビルドでは署名付きアップデートが有効です。";

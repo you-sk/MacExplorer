@@ -6,13 +6,12 @@
   <key>CFBundleLocalizations</key><array><string>en</string><string>ja</string></array>
   <key>CFBundleDisplayName</key><string>MacExplorer</string>
   <key>CFBundleExecutable</key><string>Explorer</string>
-  <key>CFBundleIdentifier</key><string>io.bquick.explorer</string>
+  <key>CFBundleIdentifier</key><string>io.github.you-sk.MacExplorer</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>0.11.3</string>
   <key>CFBundleVersion</key><string>28</string>
   <key>ExplorerUpdatesEnabled</key><false/>
-  <key>SUFeedURL</key><string>https://downloads.bquick.io/explorer/stable/appcast.xml</string>
-  <key>SUPublicEDKey</key><string>/Imo2wrUqWknjjzrPTy6t4QjHf3odT3NusmrfZeTH74=</string>
+  <key>MacExplorerReleasesURL</key><string>https://github.com/you-sk/MacExplorer/releases</string>
   <key>SUVerifyUpdateBeforeExtraction</key><true/>
   <key>SURequireSignedFeed</key><true/>
   <key>SUAutomaticallyUpdate</key><false/>
@@ -20,7 +19,7 @@
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>LSMinimumSystemVersion</key><string>14.0</string>
   <key>NSHighResolutionCapable</key><true/>
-  <key>NSAppleEventsUsageDescription</key><string>Explorer asks Finder to show the native Get Info window when you choose Properties.</string>
+  <key>NSAppleEventsUsageDescription</key><string>MacExplorer asks Finder to show the native Get Info window when you choose Properties.</string>
   <key>NSPrincipalClass</key><string>NSApplication</string>
   <key>CFBundleDocumentTypes</key><array><dict>
     <key>CFBundleTypeName</key><string>Folder</string>
@@ -28,9 +27,9 @@
     <key>LSHandlerRank</key><string>Alternate</string>
     <key>LSItemContentTypes</key><array><string>public.folder</string></array>
   </dict></array>
-  <key>NSDesktopFolderUsageDescription</key><string>Explorer browses and manages files on your Desktop when you choose to.</string>
-  <key>NSDocumentsFolderUsageDescription</key><string>Explorer browses and manages your Documents when you choose to.</string>
-  <key>NSDownloadsFolderUsageDescription</key><string>Explorer browses and manages your Downloads when you choose to.</string>
-  <key>NSRemovableVolumesUsageDescription</key><string>Explorer browses and manages files on external drives that you choose to open.</string>
-  <key>NSNetworkVolumesUsageDescription</key><string>Explorer browses and manages files on mounted network shares that you choose to open.</string>
+  <key>NSDesktopFolderUsageDescription</key><string>MacExplorer browses and manages files on your Desktop when you choose to.</string>
+  <key>NSDocumentsFolderUsageDescription</key><string>MacExplorer browses and manages your Documents when you choose to.</string>
+  <key>NSDownloadsFolderUsageDescription</key><string>MacExplorer browses and manages your Downloads when you choose to.</string>
+  <key>NSRemovableVolumesUsageDescription</key><string>MacExplorer browses and manages files on external drives that you choose to open.</string>
+  <key>NSNetworkVolumesUsageDescription</key><string>MacExplorer browses and manages files on mounted network shares that you choose to open.</string>
 </dict></plist>

@@ -1,0 +1,19 @@
+Building for production...
+[Using on-disk description]
+[6 / 20] ExplorerCore
+[10 / 22] ExplorerCore
+[16 / 18] Explorer-product
+[19 / 21] Explorer-product
+[20 / 21] Explorer-product
+[23 / 27] Explorer-product
+[25 / 27] Explorer-product
+warning: The x86_64 architecture is deprecated for your deployment target (macOS 27.2). You should update your ARCHS build setting to remove the x86_64 architecture.
+Build complete! (32.26秒)
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/app-staging.OOUT3O/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Downloader.xpc: replacing existing signature
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/app-staging.OOUT3O/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Installer.xpc: replacing existing signature
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/app-staging.OOUT3O/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/B/Updater.app: replacing existing signature
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/app-staging.OOUT3O/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/B/Autoupdate: replacing existing signature
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/app-staging.OOUT3O/MacExplorer.app/Contents/Frameworks/Sparkle.framework: replacing existing signature
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/app-staging.OOUT3O/MacExplorer.app: replacing existing signature
+Built: /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app
+Prepared local development archive: /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/releases/0.11.3/MacExplorer-0.11.3-macos-universal.zip

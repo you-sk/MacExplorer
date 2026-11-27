@@ -1,13 +1,11 @@
 from pathlib import Path
-import base64
 import plistlib
 import re
 
 ROOT = Path(__file__).resolve().parents[2]
-BUNDLE_ID = 'io.bquick.explorer'
-TEAM_ID = 'B5M99337GK'
-BASE_URL = 'https://downloads.bquick.io/explorer'
-BUCKET = 'macexplorer-releases'
+BUNDLE_ID = 'io.github.you-sk.MacExplorer'
+# Reserved fixture host for the retained legacy publisher regression tests.
+BASE_URL = 'https://macexplorer.invalid'
 PREFIX = 'explorer'
 
 
@@ -31,10 +29,12 @@ def app_info(path=None):
     validate_version(info['CFBundleShortVersionString'], info['CFBundleVersion'])
     if info['CFBundleIdentifier'] != BUNDLE_ID:
         raise ValueError('Unexpected application identifier')
-    if info.get('SUFeedURL') != BASE_URL + '/stable/appcast.xml':
-        raise ValueError('Unexpected update feed')
-    if len(base64.b64decode(info.get('SUPublicEDKey', ''), validate=True)) != 32:
-        raise ValueError('A valid Sparkle public key is required')
+    if info.get('ExplorerUpdatesEnabled') is not False:
+        raise ValueError('Configure independent update signing before enabling automatic updates')
+    if info.get('SUFeedURL') or info.get('SUPublicEDKey'):
+        raise ValueError('Development builds must not inherit an update feed or signing key')
+    if info.get('MacExplorerReleasesURL') != 'https://github.com/you-sk/MacExplorer/releases':
+        raise ValueError('Unexpected MacExplorer releases page')
     for key in ['SUVerifyUpdateBeforeExtraction', 'SURequireSignedFeed']:
         if info.get(key) is not True:
             raise ValueError(f'{key} must be enabled')
