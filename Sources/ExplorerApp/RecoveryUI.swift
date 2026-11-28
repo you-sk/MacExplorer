@@ -48,8 +48,12 @@ enum RecoveryUI {
             Task {
                 do {
                     let recovered = try await Task.detached { try RecoveryJournal.export(from: root, to: parent) }.value
+                    FileOperationController.shared.recoveryExportFinished(succeeded: true)
                     (NSApp.delegate as? AppDelegate)?.newWindow(urls: [recovered])
-                } catch { showError(error, root: root, window: window) }
+                } catch {
+                    FileOperationController.shared.recoveryExportFinished(succeeded: false)
+                    showError(error, root: root, window: window)
+                }
             }
         }
     }
@@ -57,7 +61,7 @@ enum RecoveryUI {
     private static func showError(_ error: Error, root: URL, window: NSWindow) {
         let alert = NSAlert()
         alert.messageText = L10n.text("Recovery Files Need Review")
-        alert.informativeText = error.localizedDescription + "\n\n" + root.path
+        alert.informativeText = OperationPresentation().error(error) + "\n\n" + L10n.text("Recovery files") + ": " + root.path
         alert.addButton(withTitle: L10n.text("Show Recovery Storage"))
         alert.addButton(withTitle: L10n.text("Later"))
         alert.beginSheetModal(for: window) { response in

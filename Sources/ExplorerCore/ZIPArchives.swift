@@ -70,7 +70,7 @@ enum ZIPArchives {
             let reader = try FileHandle(forReadingFrom: log); defer { try? reader.close() }
             let data = try reader.read(upToCount: 4096) ?? Data()
             let detail = String(decoding: data, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)
-            throw FileOperationError("The ZIP operation could not finish. Password-protected archives are not supported.\n\n\(detail)")
+            throw FileOperationError(.init("The ZIP operation could not finish. Password-protected archives are not supported.", causes: [.init("System details: %@", arguments: [detail])]))
         }
     }
 

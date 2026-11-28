@@ -24,41 +24,71 @@ public enum RecoveryJournal {
         guard fm.fileExists(atPath: root.path) else { return [] }
         return try fm.contentsOfDirectory(at: root, includingPropertiesForKeys: nil)
             .filter { UUID(uuidString: $0.lastPathComponent) != nil }
-            .compactMap { folder -> Entry? in
-                let manifest = folder.appendingPathComponent("operation.json")
-                guard fm.fileExists(atPath: manifest.path) else { return nil }
-                let entry = try JSONDecoder().decode(Entry.self, from: Data(contentsOf: manifest))
-                guard entry.id.uuidString == folder.lastPathComponent else {
-                    throw FileOperationError("A recovery record has an unexpected identity.")
+            .map { folder -> Entry in
+                do {
+                    let manifest = folder.appendingPathComponent("operation.json")
+                    guard fm.fileExists(atPath: manifest.path) else {
+                        throw FileOperationError("A recovery record is missing. Review the recovery storage.")
+                    }
+                    let entry: Entry
+                    do { entry = try JSONDecoder().decode(Entry.self, from: Data(contentsOf: manifest)) }
+                    catch let error as DecodingError {
+                        throw FileOperationError(.init("A recovery record could not be read. Saved files were kept.",
+                                                      causes: [.capture(error)]))
+                    }
+                    guard entry.id.uuidString == folder.lastPathComponent else {
+                        throw FileOperationError("A recovery record has an unexpected identity.")
+                    }
+                    return entry
+                } catch {
+                    throw FileOperationError(.init("Recovery files need review.", causes: [.capture(error)],
+                                                  locations: [.init("Recovery files", folder.path)]))
                 }
-                return entry
             }
             .sorted { $0.created < $1.created }
     }
     /// Export safety copies into a newly created folder. Original locations are never modified.
     public static func export(from root: URL, to parent: URL) throws -> URL {
         let fm = FileManager.default
-        let records = try entries(in: root)
-        guard !records.isEmpty else { throw FileOperationError("There are no recovery records.") }
-        let resolvedParent = parent.resolvingSymlinksInPath().standardizedFileURL
-        let resolvedRoot = root.resolvingSymlinksInPath().standardizedFileURL
-        guard resolvedParent.path != resolvedRoot.path,
-              !resolvedParent.path.hasPrefix(resolvedRoot.path + "/") else {
-            throw FileOperationError("Choose a folder outside the recovery storage.")
-        }
         let export = parent.appendingPathComponent("MacExplorer Recovered-\(UUID().uuidString)", isDirectory: true)
-        try fm.createDirectory(at: export, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o700])
-        for entry in records {
-            let source = root.appendingPathComponent(entry.id.uuidString)
-            let destination = export.appendingPathComponent(entry.id.uuidString)
-            try fm.createDirectory(at: destination, withIntermediateDirectories: false)
-            try fm.copyItem(at: source.appendingPathComponent("operation.json"), to: destination.appendingPathComponent("operation.json"))
-            for name in entry.savedItems {
-                guard !name.isEmpty, name != ".", name != "..", !name.contains("/"), !name.contains("\0") else {
-                    throw FileOperationError("A recovery record contains an invalid item name.")
-                }
-                try fm.copyItem(at: source.appendingPathComponent(name), to: destination.appendingPathComponent(name))
+        do {
+            let records = try entries(in: root)
+            guard !records.isEmpty else { throw FileOperationError("There are no recovery records.") }
+            let resolvedParent = parent.resolvingSymlinksInPath().standardizedFileURL
+            let resolvedRoot = root.resolvingSymlinksInPath().standardizedFileURL
+            guard resolvedParent.path != resolvedRoot.path,
+                  !resolvedParent.path.hasPrefix(resolvedRoot.path + "/") else {
+                throw FileOperationError("Choose a folder outside the recovery storage.")
             }
+            // Validate all manifests and payloads before creating any output.
+            for entry in records {
+                guard !entry.savedItems.isEmpty else {
+                    throw FileOperationError("No completed safety copies are recorded. Review the recovery storage and original locations.")
+                }
+                let source = root.appendingPathComponent(entry.id.uuidString)
+                for name in entry.savedItems {
+                    guard !name.isEmpty, name != ".", name != "..", !name.contains("/"), !name.contains("\0") else {
+                        throw FileOperationError("A recovery record contains an invalid item name.")
+                    }
+                    // attributesOfItem handles broken symbolic links without following them.
+                    do { _ = try fm.attributesOfItem(atPath: source.appendingPathComponent(name).path) }
+                    catch { throw FileOperationError(.init("A saved item is missing or cannot be read.", causes: [.capture(error)],
+                        locations: [.init("Saved item", source.appendingPathComponent(name).path)])) }
+                }
+            }
+            try fm.createDirectory(at: export, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o700])
+            for entry in records {
+                let source = root.appendingPathComponent(entry.id.uuidString)
+                let destination = export.appendingPathComponent(entry.id.uuidString)
+                try fm.createDirectory(at: destination, withIntermediateDirectories: false)
+                try fm.copyItem(at: source.appendingPathComponent("operation.json"), to: destination.appendingPathComponent("operation.json"))
+                for name in entry.savedItems {
+                    try fm.copyItem(at: source.appendingPathComponent(name), to: destination.appendingPathComponent(name))
+                }
+            }
+        } catch {
+            throw FileOperationError(.init("Recovery files could not be exported. Saved files were kept.",
+                causes: [.capture(error)], locations: [.init("Recovery files", root.path), .init("Export destination", export.path)]))
         }
         return export
     }
