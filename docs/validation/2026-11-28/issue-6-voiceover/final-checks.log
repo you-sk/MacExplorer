@@ -1,0 +1,6 @@
+Valid JSON: docs/validation/2026-11-28/issue-6-voiceover/fixture-checks.json
+Valid JSON: docs/validation/2026-11-28/issue-6-voiceover/pr-11.json
+Sources and Tests match validated PR #11 head ef0da0c.
+Diff check passed.
+VoiceOver switch final CUA observation: off. Original state restored.
+New code/test/build run: none; documentation-only follow-up.

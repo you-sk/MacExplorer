@@ -30,3 +30,7 @@
 - 全OS版、全ウインドウ幅、全設定・外部アプリの組み合わせを通し確認したわけではない。長いパスも今回の代表fixtureの結果で、任意長のダイアログを保証しない。
 
 一時fixtureは `/private/tmp/macexplorer-issue6-ui-pdumt5x2` に確認用として残した。書き込み拒否用サブフォルダのmode 0500も同fixtureだけ。検証用の保全は内容を残して同fixtureへ移し、既存のアプリ回収記録は変更していない。英語起動用コピーは`.build/localization-review`にあり、配布物には含めない。
+
+## 後続のVoiceOver検証
+
+PR #11はmainへマージ済み。実音声のユーザー聴取とVoiceOverオンのTab順の観測、および残る未確認事項は[追補](../issue-6-voiceover/README.md)を参照。この文書の上の未確認/未公開の記述は初回検証時点を示す。
