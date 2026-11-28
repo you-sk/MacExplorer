@@ -26,31 +26,49 @@
 |P5|その他の利便性|未定|要求ごとに限定|上記完了と利用者評価|ユースケースを決めてから追加。二独立一覧中心へ変更しない|
 
 
-## 現在の残件と推奨順序（2026-11-28）
+## 現在の残件と推奨順序（2026-11-28、PR #12マージ後）
 
-Issue #1・#2は専用ブランチ `codex/recovery-failures-ja` で実装・検証し、PR #7をmainへマージ済み。両Issueはクローズ済み。実ENOSPC・権限拒否・破損/欠落記録の保全と日本語エラー、再試行成功を確認した。[検証記録](validation/2026-11-28/issues-1-2/README.md)を参照。以下の順序1・2の作業結果。続いて `codex/crash-mid-operation` で[Issue #3](https://github.com/you-sk/MacExplorer/issues/3)の6シナリオを追加し、別プロセス回収までローカル検証済み（[記録](validation/2026-11-28/issue-3/README.md)）。PR #8をmainへマージし、Issue #3はクローズ済み。続いて `codex/transfer-integrity-races` でIssue #4の転送内容比較・検査直後の競合を実装し、専用fixture・実ENOSPCの回帰試験までローカル検証済み（[記録](validation/2026-11-28/issue-4/README.md)、[保証範囲](TRANSFER-INTEGRITY.md)）。PR #9をmainへマージ（`3ad57ee`）し、Issue #4はクローズ済み。続いて `codex/volume-failure-validation` でIssue #5の実異ボリューム転送・通常切断・読み取り専用/権限拒否・実OS Trash拒否と英日エラーを検証した（[記録](validation/2026-11-28/issue-5/README.md)、[仕様と制約](VOLUME-FAILURES.md)）。PR #10をmainへマージ（`d9bbf4d`）し、Issue #5はクローズ済み。続いて `codex/daily-ui-ja` でIssue #6の日常表示・入力・AX文言を実装し、英日自動テストと実画面確認を実施（[記録](validation/2026-11-28/issue-6/README.md)、[表示方針](JAPANESE-UI.md)）。PR #11をmainへマージ（`ef4c0f4`）済み。続く `codex/voiceover-validation` では、日本語音声が聞こえたとの実機ユーザー回答と、VoiceOverオン時の入力/検索/名前変更のTab順を記録した（[追補](validation/2026-11-28/issue-6-voiceover/README.md)）。発話順・VO専用カーソルの代表操作・入力エラーの手動確認手順を案内し、ユーザーから問題なく意図通りに説明されたとの回答を得た。Issue #6の対象範囲の検証は完了と判断する。GitHub上のIssueは開いたままで、追補はローカルのみ。
+PR #12をmainへマージ（`3bf8ca49ed8ef1b7104fab1b1f106a6259d9ffc7`）し、Issue #6はCLOSED。GitHubの未完了Issue・未マージPRはいずれも0件と確認した。以下の新しい候補はまだIssue化していない。この節を最新の作業順序とし、冒頭の初回計画や過去の検証記録の「未実装」「次回」を現在の残件と混同しない。
 
-この節を最新の作業順序とする。下の初回監査表や過去の検証記録の「未実装」は、各記録の作成時点を示す。内容ハッシュと永続記録を再実装する必要はない。
+### 完了済みの範囲
 
-完了済みは、外部更新検知時のrollback/Undo拒否、同size/mtime改変のSHA-256検出、専用APFSイメージの実ENOSPC、失敗時の完了表示修正、操作前保全・永続記録・新規フォルダへの回収、SIGKILLの15ケース、日本語の復旧正常画面とGUI書き出し。PR #11のActionsも成功（[実行](https://github.com/you-sk/MacExplorer/actions/runs/46127303917)）し、mainはマージ後の `ef4c0f4`。これはP0全体の完了を意味しない。
+| 対象 | 完了内容 | 記録 |
+| --- | --- | --- |
+| Issue #1・#2 / PR #7 | 保全・書き出し・転送先の容量不足/権限拒否、破損/欠落記録、部分成功/失敗表示、安全判断に使う英日文言 | [記録](validation/2026-11-28/issues-1-2/README.md) |
+| Issue #3 / PR #8 | 保全/通常コピー/ZIP途中、一括操作とUndo後続を含むSIGKILL→別プロセス回収。既存と合わせ21シナリオ | [記録](validation/2026-11-28/issue-3/README.md) |
+| Issue #4 / PR #9 | 転送内容のSHA-256照合、検査直後の外部更新、rename/Trash後の検査、上書きしないrollback/Undo | [記録](validation/2026-11-28/issue-4/README.md)、[保証範囲](TRANSFER-INTEGRITY.md) |
+| Issue #5 / PR #10 | 専用APFSで実異ボリューム転送、通常切断、使用不可/読み取り専用、OS Trash拒否。ホスト側マウント跡への誤転送を防止 | [記録](validation/2026-11-28/issue-5/README.md)、[制約](VOLUME-FAILURES.md) |
+| Issue #6 / PR #11・#12 | 日常表示・入力・種類・件数・AX文言の英日対応、実画面・長い失敗シート、VoiceOver実音声と代表手順のユーザー手動確認 | [表示検証](validation/2026-11-28/issue-6/README.md)、[VoiceOver追補](validation/2026-11-28/issue-6-voiceover/README.md) |
+| Dockでの終了動作 | 最後のウインドウを閉じたら終了する設定は実装済み。既定オフ、オンなら終了して起動中マークが消える | AppPreferences / AppDelegate |
 
-| 順序 | 分類・残件 | 完了条件・テスト方針 | 主な変更対象 |
-| --- | --- | --- | --- |
-| 1 | P0：保全を有効にした状態での障害試験 | 保全先の実ENOSPC、保全後の転送先ENOSPC、書き出し先ENOSPC/権限拒否、破損/欠落記録を専用イメージとfixtureで検証。元データ・旧宛先・保全元・外部更新を維持し、途中出力と回収先を明示。エラーシートを実画面で確認 | RecoveryJournal、RecoveryUI、FileOperations、CrashRecoveryTests、TransferVolumeTests |
-| 2 | 日本語化：安全判断に使う文言 | 同名競合の「両方残す/置換/スキップ/キャンセル」、フォルダをマージしない説明、失敗/部分成功/中断/完了/進捗、取り消し拒否・回収先案内を英日対応。日本語でもパス・件数・操作ID・安全な既定選択が変わらない。1の失敗試験と併せて目視確認 | FileOperationController、Coreのエラー表現、RecoveryUI、L10n/resources、LocalizationTests、FileOperationStatusTests |
-| 3 | P0：強制終了試験の空白 | 保全コピーの途中、通常コピーの途中、ZIP展開の途中、一括操作/Undoの後続段階で実SIGKILL→別プロセス回収。記録にまだ登録されていない部分コピーや未公開stagingを誤って成功扱い/自動削除しない | RecoveryJournal、FileOperations、ZIPArchives、CrashRecoveryTests |
-| 4 | P0：検査と実操作の間の競合・転送内容の照合 | コピー元と完成した転送出力の内容を照合する必要性・方法を検討し、元データのTrash退避前に食い違いを検出する回帰試験を追加。検査直後の差し替え/シンボリックリンク交換を決定的に再現し、保全場所を検証。非協調writerとの競合を完全排除した保証は設けない | transfer/undo/snapshot、FileOperationTests |
-| 5 | P0：実ボリュームの切断/Trash拒否 | 専用仮想ボリュームのみで、device IDを確認した異ボリューム転送・ボリューム不在/使用不可・OS Trash拒否を可能な範囲で検証。現在のSIGKILLの異ボリュームケースはID注入で、実切断試験ではない。物理ディスク強制切断はしない | FileOperations、TransferVolumeTests、検証手順 |
-| 6 | 日本語化：日常表示と入力 | 新規フォルダ/名前変更ダイアログ、検索placeholder/結果見出し/検索状態、読み込み/件数/ファイル種類、サイドバー固定見出し、アクセシビリティ文言。実ファイル名は翻訳しない。複数形・日本語名・長文・英語切替を検証 | FileOperationController、BrowserSearch/Presentation、Components、FolderSidebar、Core表示モデル、resources |
-| 7 | 日本語化：仕上げ | 設定/メニュー/右クリックの既存翻訳を各画面で通し確認し、パスが長い失敗シートとVoiceOverも確認。OS由来のエラーと外部ライブラリの文言はアプリ独自文言と区別 | 全UI、LocalizationTests、目視検証記録 |
+PR #12の[Actions](https://github.com/you-sk/MacExplorer/actions/runs/46146708968)はSwift/Pythonテスト、Universalビルド、シェル検査が成功。専用ボリューム試験はローカルのオプトイン検証であり、通常CI成功と区別する。
 
-順序1と3は主に未検証範囲であり、現時点でデータ消失が再現済みという意味ではない。順序4も保証範囲の補強・検証であり、ハッシュ検証そのものが未実装という意味ではない。
+### 次に進める順序
 
-保全データの容量表示・確認後の整理、回収記録の読みやすい表示は運用改善として別途扱う。現在はJSONで元の場所を確認し、手動で整理する。自動削除はデータ保全の検証に先行させない。大容量での追加コピー負荷も評価対象だが、安全性を削る高速化は先に行わない。
+| 順序 | 項目・優先区分 | 状態と理由 | 完了条件・検証 | 主な変更対象・依存 |
+| --- | --- | --- | --- | --- |
+| 1 | アドレス入力のフォーカス切り分け（P1、不具合候補） | VoiceOver検証中、Cmd+Lで入力欄が維持されない観測があり、オフでも同様。原因や一般ユーザー操作での再現は未確定。日常移動に直結するため最初に限定調査 | Cmd+L/編集ボタン、通常/検索表示、VOオン/オフ、実キー/ツール操作を比較。再現時は入力文字列とフォーカスを維持し、Enter/Esc、無効/日本語パスを回帰確認。ツールだけの問題ならアプリは変更せず記録 | PathBar.beginEditing/update/controlTextDidEndEditing、Browser.editPath/updateSearchControls、ExplorerWindow.makeFirstResponder、Workspace.activatePane。小〜中 |
+| 2 | 左ツリーの展開・選択状態を独立管理（P1、中心課題） | 基本の展開と選択の分離は動作確認済み。しかしrebuildはノードを作り直し、複数枝の展開状態を保存/復元するモデルがない | 未選択枝の展開で右一覧を変えない。お気に入り/隠し設定/ボリューム更新後も存続する枝を復元。非同期読込の逆転や消失項目で選択を誤らない。祖先折畳時の選択表示を仕様化 | FolderSidebar、Workspace同期、状態モデル。中。1のフォーカス問題を切り分けてから |
+| 3 | Windows風キーの統一と設定可能化（P2） | Enter/F2/Cmd+C/X/V等は既存。MacのDelete/Backspaceは現在「戻る」で、Forward DeleteがTrash。希望仕様との差が残る。キー割り当ては主にハードコード | 通常DeleteをTrashへ変更する既定/設定を決める。入力欄・シート・VOコマンドを奪わない。ツリー上下左右・Tab、一覧details/icons/content、JIS/US/Fn、部分失敗後cut/Undoをfixtureで検証 | コマンドID/キーマップ、ExplorerWindow、FileTableView、FileCollectionView、FolderOutlineView、設定。中〜大。2のフォーカス/選択仕様に依存 |
+| 4 | 保全領域の容量表示と確認付き整理（安全運用） | 保全・書き出しはあるが、失敗記録の中身はJSON中心で容量表示/整理UIがない。保全を残す設計による容量増加を扱う | 元/先/保全日時/状態/使用量を表示し、新規フォルダへの書き出しを確認できる。壊れた/オフラインの記録を誤って成功扱いしない。整理は対象・確認・失敗時の保全方針を先に決める。自動期限削除は先行させない | RecoveryJournal、RecoveryUI。中〜大。既存P0の保全条件を維持 |
+| 5 | 大量ファイル/大容量の応答性（性能・P1/P4） | SHA-256・再帰snapshot・操作前保全の追加I/Oがある。64 MiB参考測定はあるが、巨大な木の上限評価はない | 上限付きfixtureで列挙/ツリー/検索/転送の時間、メモリ、キャンセル待ちを測定。UIが応答し、途中出力の保全条件を保つ。測定前に検査を省く最適化をしない | FileOperations/snapshot、FolderSidebar、DirectorySearch、表示更新。中 |
+| 6 | 表示と保存設定（P4） | ツリー永続化、ペイン幅、列構成等の整備・検証が残る。既存のタブ/セッション/ウインドウ保存を再実装しない | 再起動、画面変更、破損設定、消失パスで安全な復元。列幅/順序/表示、サイドバー幅、隠し設定の整合を確認 | SessionStore、WorkspaceSession、Sidebarモデル、BrowserPresentation、ExplorerWindow。中。2の状態モデルを再利用 |
+| 7 | 配布準備と対応環境の実測（配布段階） | Universal生成は成功しているが、Intel実機・macOS最小対応版・ネットワーク/クラウドの障害挙動は未検証。独立したDeveloper ID署名/公証と自動更新は未設定 | 配布対象を決めて動作/権限/回収/アップグレードを確認。一般配布前に署名・公証を用意。自動更新は別の鍵/署名feedと検証後に有効化 | [RELEASING.md](RELEASING.md)、scripts/release/sign、Info.plist、Sparkle設定。所有者の認証準備が必要になる段階で調整 |
 
-電源断/ストレージ故障への耐性は現在のSIGKILL対応の保証外。P0完了を名乗る前に対応対象と制約を明示する必要があるが、実機の電源断試験や完全な故障耐性を日本語化着手の前提にはしない。
+既存タブ・お気に入り・検索は利用可能で、未実装機能として一から追加する対象ではない。パス履歴の専用UIや検索条件拡張等のP5は、上記の基本操作が安定してから個別に選定する。左ツリー＋右一覧を主軸とし、2つの独立一覧の拡張を優先しない。
 
-## 既存の方針・完了事項
+### 安全性の継続課題と対応範囲
+
+Issue #1〜#5を閉じたことは、あらゆる競合/故障に耐えるP0全体の無制限保証ではない。以下は実装済み事項のやり直しと区別して管理する。
+
+- 最終検査とI/Oの間、親ディレクトリ交換、継続書き込みの競合窓は残る。ディレクトリFD等による強化は大きい別課題で、完全排除を約束しない。
+- 照合はデータフォーク・構造・リンク・権限等。ACL、全xattr/resource fork/Finderタグ等の完全なメタデータ照合、ZIP変換の意味的同一性は保証範囲外。必要な対象を決めてfixtureで追加検証する。
+- 電源断・物理抜去・ストレージ故障、TCC/ネットワーク/提供元固有の障害は未検証。通常アンマウントやSIGKILLを代用した完全耐性とは呼ばない。
+- 開始前に切断済みのURLの過去の意図、再帰木内の別マウントの追跡は未対応。再接続でdevice IDが変わればUndoを保守的に拒否する。
+
+これらをすべて解消するまでP1を停止する計画にはしない。現在の制約を維持・明示し、対象用途を広げる際に安全性試験を追加する。データ損失に直結する新しい再現が得られた場合は、上の順序より優先してP0として扱う。
+
+## 既存の方針・完了事項（経緯）
 
 容量不足と転送・復旧失敗時の保全、および失敗後のステータス表示は検証済み。通常ファイルの内容もSHA-256で比較し、サイズと更新日時を維持した書き換えをUndo前に検出する。操作前保全・永続記録・再起動時の回収は実装済み。検査直後の競合と、保全有効時の障害試験の拡充は引き続きP0の対象。容量不足の再現手順は[P0-NEXT-SCOPE.md](P0-NEXT-SCOPE.md)を参照。
 
