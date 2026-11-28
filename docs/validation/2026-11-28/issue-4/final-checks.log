@@ -1,0 +1,18 @@
+$ git diff --check
+exit=0
+
+$ plutil -lint Sources/ExplorerApp/Resources/en.lproj/Localizable.strings Sources/ExplorerApp/Resources/ja.lproj/Localizable.strings
+Sources/ExplorerApp/Resources/en.lproj/Localizable.strings: OK
+Sources/ExplorerApp/Resources/ja.lproj/Localizable.strings: OK
+exit=0
+
+$ lipo -archs build/MacExplorer.app/Contents/MacOS/Explorer
+x86_64 arm64
+exit=0
+
+$ codesign --verify --deep --strict build/MacExplorer.app
+exit=0
+
+explorer-integrity-*: []
+explorer-mid-crash-*: []
+Dedicated test image detached: /private/tmp/explorer-p0-volume.npRzKA/mount

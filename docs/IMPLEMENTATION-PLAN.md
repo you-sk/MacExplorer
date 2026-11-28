@@ -28,7 +28,7 @@
 
 ## 現在の残件と推奨順序（2026-11-28）
 
-Issue #1・#2は専用ブランチ `codex/recovery-failures-ja` で実装・検証し、PR #7をmainへマージ済み。両Issueはクローズ済み。実ENOSPC・権限拒否・破損/欠落記録の保全と日本語エラー、再試行成功を確認した。[検証記録](validation/2026-11-28/issues-1-2/README.md)を参照。以下の順序1・2の作業結果。続いて `codex/crash-mid-operation` で[Issue #3](https://github.com/you-sk/MacExplorer/issues/3)の6シナリオを追加し、別プロセス回収までローカル検証済み（[記録](validation/2026-11-28/issue-3/README.md)）。Issue #3のpush・PR・クローズはまだ行っていない。次の中心はIssue #4の競合・転送内容照合。
+Issue #1・#2は専用ブランチ `codex/recovery-failures-ja` で実装・検証し、PR #7をmainへマージ済み。両Issueはクローズ済み。実ENOSPC・権限拒否・破損/欠落記録の保全と日本語エラー、再試行成功を確認した。[検証記録](validation/2026-11-28/issues-1-2/README.md)を参照。以下の順序1・2の作業結果。続いて `codex/crash-mid-operation` で[Issue #3](https://github.com/you-sk/MacExplorer/issues/3)の6シナリオを追加し、別プロセス回収までローカル検証済み（[記録](validation/2026-11-28/issue-3/README.md)）。PR #8をmainへマージし、Issue #3はクローズ済み。続いて `codex/transfer-integrity-races` でIssue #4の転送内容比較・検査直後の競合を実装し、専用fixture・実ENOSPCの回帰試験までローカル検証済み（[記録](validation/2026-11-28/issue-4/README.md)、[保証範囲](TRANSFER-INTEGRITY.md)）。Issue #4のpush・PR・クローズはまだ行っていない。次の中心はIssue #5の実ボリューム使用不可・OS Trash拒否。
 
 この節を最新の作業順序とする。下の初回監査表や過去の検証記録の「未実装」は、各記録の作成時点を示す。内容ハッシュと永続記録を再実装する必要はない。
 

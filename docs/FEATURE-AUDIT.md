@@ -80,3 +80,7 @@
 |戻る/進む|Alt+←/→|Option+←/→対応、Cmd+[/]も対応|
 
 F2はキーボード設定次第でFn+F2が必要。OptionはMac上のAlt相当。Control矢印はMission Control等に使われるため代替にしない。VoiceOver、テキスト入力、シート表示時の競合はフォーカス優先で扱う。キーマップはハードコードで、設定可能なのは別機能のグローバル起動キー。今後command ID単位の再割当と既定Windowsプロファイルを導入する。
+
+## 2026-11-28の現況（初回監査との差分）
+
+上記の初回監査後、通常ファイルのSHA-256検証、操作前保全・永続記録・回収UI、処理途中のSIGKILL試験を追加した。さらにIssue #4の専用ブランチで、コピー元と転送結果の照合、rename/Trash後の再検査、変更物を上書きせず戻す処理、Undo/rollbackの競合検証を追加した。現在の比較項目と限界は[TRANSFER-INTEGRITY.md](TRANSFER-INTEGRITY.md)、検証は[Issue #4記録](validation/2026-11-28/issue-4/README.md)を参照。初回の「ハッシュではない」「journalがない」という記述を現在の実装状態とはみなさない。

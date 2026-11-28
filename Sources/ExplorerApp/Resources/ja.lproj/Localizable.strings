@@ -325,3 +325,10 @@
 "Restoring the original tags also failed." = "元のタグへの復元にも失敗しました。";
 "Recovery files exported" = "保全ファイルを書き出しました";
 "Recovery export failed" = "保全ファイルの書き出しに失敗しました";
+"The transferred data does not match the source. Review the saved files." = "転送したデータがコピー元と一致しません。保全されたファイルを確認してください。";
+"An item changed while it was being moved. Review both locations." = "移動中に項目が変更されました。元の場所と移動先の両方を確認してください。";
+"An item changed while it was being sent to Trash. Review both locations." = "ゴミ箱への移動中に項目が変更されました。元の場所と保全先の両方を確認してください。";
+"Changed data was returned to its original location." = "変更されたデータを元の場所へ戻しました。";
+"Original location" = "元の場所";
+"Changed item" = "変更された項目";
+"%@ has changed since this operation was recorded. Check the reported locations before retrying." = "%@は操作を記録した後に変更されています。再試行する前に、表示された保存場所を確認してください。";

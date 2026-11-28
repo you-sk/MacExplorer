@@ -76,6 +76,8 @@ public actor FileOperationEngine {
     private let afterTransferCommit: @Sendable (URL) throws -> Void
     private let recoveryDirectory: URL?
     private let copyItem: @Sendable (URL, URL) throws -> Void
+    private let beforeMutation: @Sendable (Mutation, URL, URL?) throws -> Void
+    enum Mutation: Sendable { case move, trash }
     private let zipProcessHooks: ZIPProcessHooks?
     private let recoveryCheckpoint: @Sendable (String) throws -> Void
     private var busy = false
@@ -90,6 +92,7 @@ public actor FileOperationEngine {
         self.recoveryCheckpoint = { _ in }
         self.copyItem = { try FileManager().copyItem(at: $0, to: $1) }
         self.zipProcessHooks = nil
+        self.beforeMutation = { _, _, _ in }
     }
 
     // Deterministic fault injection for the commit/recovery boundary.
@@ -99,13 +102,15 @@ public actor FileOperationEngine {
          recoveryDirectory: URL? = nil,
          recoveryCheckpoint: @escaping @Sendable (String) throws -> Void = { _ in },
          copyItem: @escaping @Sendable (URL, URL) throws -> Void = { try FileManager().copyItem(at: $0, to: $1) },
-         zipProcessHooks: ZIPProcessHooks? = nil) {
+         zipProcessHooks: ZIPProcessHooks? = nil,
+         beforeMutation: @escaping @Sendable (Mutation, URL, URL?) throws -> Void = { _, _, _ in }) {
         self.trashItem = trashItem; self.volumeID = volumeID
         self.afterTransferCommit = afterTransferCommit
         self.recoveryDirectory = recoveryDirectory
         self.recoveryCheckpoint = recoveryCheckpoint
         self.copyItem = copyItem
         self.zipProcessHooks = zipProcessHooks
+        self.beforeMutation = beforeMutation
     }
     public static func fileVolume(_ url: URL) throws -> UInt64 {
         let attributes = try FileManager().attributesOfItem(atPath: url.path)
@@ -186,8 +191,8 @@ public actor FileOperationEngine {
                 let original = try snapshot(source)
                 if case .trash = operation {
                     let recovery = try recovery(operation: "Trash", sources: [source], destination: nil)
-                    let trashed = try trashItem(source)
-                    record.steps.insert(.restore(trashed, source, try snapshot(trashed)), at: 0)
+                    let trashed = try verifiedTrash(source, expected: original)
+                    record.steps.insert(.restore(trashed, source, original), at: 0)
                     report.completed.append(source); report.consumedSources.append(source)
                     try recovery?.advance("source-trashed")
                     try recovery?.complete()
@@ -216,11 +221,14 @@ public actor FileOperationEngine {
                         // A case-only rename on a case-insensitive volume needs an intermediate name.
                         let recovery = try recovery(operation: "Rename", sources: [source], destination: destination)
                         let staging = temporarySibling(of: source)
-                        try exclusiveMove(source, staging)
+                        try verifiedMove(source, staging, expected: original)
                         try recovery?.advance("rename-staged")
-                        do { try exclusiveMove(staging, destination) }
-                        catch { try exclusiveMove(staging, source); throw error }
-                        record.steps.insert(.restore(destination, source, try snapshot(destination)), at: 0)
+                        do { try verifiedMove(staging, destination, expected: original) }
+                        catch {
+                            if exists(staging) { try verifiedMove(staging, source, expected: original) }
+                            throw error
+                        }
+                        record.steps.insert(.restore(destination, source, original), at: 0)
                         report.completed.append(destination); report.consumedSources.append(source)
                         try recovery?.advance("committed")
                         try recovery?.complete()
@@ -303,7 +311,7 @@ public actor FileOperationEngine {
             var backupSnapshot: Snapshot?
             if let replacing {
                 try requireUnchanged(destination, replacing)
-                backup = try trashItem(destination)
+                backup = try verifiedTrash(destination, expected: replacing)
                 // Moving to Trash preserves the identity used by the undo preflight.
                 backupSnapshot = replacing
                 try recovery?.advance("destination-trashed")
@@ -375,14 +383,14 @@ public actor FileOperationEngine {
                     try requireUnchanged(step.source, step.expected)
                     if isCaseOnlyRename(step.source, target) {
                         let staging = temporarySibling(of: step.source)
-                        try exclusiveMove(step.source, staging)
-                        do { try exclusiveMove(staging, target) }
-                        catch { try exclusiveMove(staging, step.source); throw error }
-                    } else { try exclusiveMove(step.source, target) }
+                        try verifiedMove(step.source, staging, expected: step.expected)
+                        do { try verifiedMove(staging, target, expected: step.expected) }
+                        catch { if exists(staging) { try verifiedMove(staging, step.source, expected: step.expected) }; throw error }
+                    } else { try verifiedMove(step.source, target, expected: step.expected) }
                     report.completed.append(target)
                 } else {
                     try requireUnchanged(step.source, step.expected)
-                    _ = try trashItem(step.source)
+                    _ = try verifiedTrash(step.source, expected: step.expected)
                     report.completed.append(step.source)
                 }
                 try recovery?.advance("undo-committed")
@@ -405,35 +413,39 @@ public actor FileOperationEngine {
         var committed = false
         var sourceBackup: URL?
         var committedSnapshot: Snapshot?
+        var keepStaging = false
         let recovery = try recovery(operation: copying ? "Copy" : "Move", sources: [source],
                                     destination: destination, replacing: replacing)
         do {
             if needsCopy {
                 try copyItem(source, staging)
+                committedSnapshot = try snapshot(staging)
+                guard committedSnapshot!.hasSameContents(as: original) else {
+                    keepStaging = true
+                    throw FileOperationError("The transferred data does not match the source. Review the saved files.")
+                }
+                do { try requireUnchanged(source, original) }
+                catch { keepStaging = true; throw error }
                 try recovery?.advance("staged")
                 try Task.checkCancellation()
-                // Refuse to commit a copy if the source changed during the copy.
-                try requireUnchanged(source, original)
             }
             try Task.checkCancellation()
             // Capture our output before publishing it; never adopt a later external edit
             // as the expected state for recovery or Undo. Renaming preserves this stamp.
-            committedSnapshot = needsCopy ? try snapshot(staging) : original
+            if !needsCopy { committedSnapshot = original }
             if let replacing {
                 try requireUnchanged(destination, replacing)
-                backup = try trashItem(destination)
+                backup = try verifiedTrash(destination, expected: replacing)
                 try recovery?.advance("destination-trashed")
             }
-            if needsCopy { try exclusiveMove(staging, destination) }
-            else { try exclusiveMove(source, destination) }
-            committed = true
+            try verifiedMove(needsCopy ? staging : source, destination, expected: committedSnapshot!) { committed = true }
             try recovery?.advance("committed")
             try afterTransferCommit(destination)
             try requireUnchanged(destination, committedSnapshot!)
             if crossVolume && !copying {
                 // Retain the original on its own volume for an exact, recoverable undo.
                 try requireUnchanged(source, original)
-                sourceBackup = try trashItem(source)
+                sourceBackup = try verifiedTrash(source, expected: original)
                 try recovery?.advance("source-trashed")
             }
             try requireUnchanged(destination, committedSnapshot!)
@@ -458,11 +470,11 @@ public actor FileOperationEngine {
                 if let sourceBackup { try requireUnchanged(sourceBackup, original) }
                 if let backup, let replacing { try requireUnchanged(backup, replacing) }
                 if committed {
-                    if needsCopy { rolledBackOutput = try trashItem(destination) }
-                    else { try exclusiveMove(destination, source) }
+                    if needsCopy { rolledBackOutput = try verifiedTrash(destination, expected: committedSnapshot!) }
+                    else { try verifiedMove(destination, source, expected: committedSnapshot!) }
                 }
-                if let sourceBackup { try exclusiveMove(sourceBackup, source) }
-                if let backup { try exclusiveMove(backup, destination) }
+                if let sourceBackup { try verifiedMove(sourceBackup, source, expected: original) }
+                if let backup, let replacing { try verifiedMove(backup, destination, expected: replacing) }
             } catch {
                 // Keep all recovery locations in the error, including partial rollback.
                 var locations: [OperationFailure.Location] = [.init("Source", source.path), .init("Destination", destination.path)]
@@ -474,10 +486,17 @@ public actor FileOperationEngine {
                 throw FileOperationError(.init("Recovery also stopped. Review the saved files before retrying.",
                     causes: [.capture(failure), .capture(error)], locations: locations))
             }
-            if exists(staging) { try? fm.removeItem(at: staging) } // Only our incomplete, unpublished copy.
+            if exists(staging), !keepStaging, let expected = committedSnapshot,
+               (try? snapshot(staging)) == expected {
+                try? fm.removeItem(at: staging) // Only a fully identified, unchanged output we own.
+            }
             if failure is CancellationError { throw failure }
-            if let recovery {
-                throw FileOperationError(.init("The operation stopped. Review the saved files before retrying.", causes: [.capture(failure)], locations: [.init("Recovery files", recovery.directory.path)]))
+            var locations: [OperationFailure.Location] = []
+            if exists(staging) { locations.append(.init("Unpublished copy", staging.path)) }
+            if let recovery { locations.append(.init("Recovery files", recovery.directory.path)) }
+            if !locations.isEmpty {
+                locations = [.init("Source", source.path), .init("Destination", destination.path)] + locations
+                throw FileOperationError(.init("The operation stopped. Review the saved files before retrying.", causes: [.capture(failure)], locations: locations))
             }
             throw failure
         }
@@ -567,6 +586,44 @@ public actor FileOperationEngine {
     private func temporarySibling(of url: URL) -> URL {
         url.deletingLastPathComponent().appendingPathComponent(".explorer-staging-\(UUID().uuidString)")
     }
+    private func mutationLocations(_ source: URL, _ target: URL) -> [OperationFailure.Location] {
+        var locations: [OperationFailure.Location] = [.init("Original location", source.path), .init("Changed item", target.path)]
+        if let recoveryDirectory { locations.append(.init("Recovery files", recoveryDirectory.path)) }
+        return locations
+    }
+    private func verifiedMove(_ source: URL, _ destination: URL, expected: Snapshot,
+                              didMove: () -> Void = {}) throws {
+        try requireUnchanged(source, expected)
+        try beforeMutation(.move, source, destination)
+        try exclusiveMove(source, destination)
+        didMove()
+        do { try requireUnchanged(destination, expected) }
+        catch {
+            throw FileOperationError(.init("An item changed while it was being moved. Review both locations.",
+                causes: [.capture(error)], locations: mutationLocations(source, destination)))
+        }
+    }
+    private func verifiedTrash(_ source: URL, expected: Snapshot) throws -> URL {
+        try requireUnchanged(source, expected)
+        try beforeMutation(.trash, source, nil)
+        let trashed = try trashItem(source)
+        do { try requireUnchanged(trashed, expected) }
+        catch {
+            let changed = error
+            // Return a late update only if its old name is still vacant. Never overwrite
+            // an item recreated by another process while Trash was running.
+            do {
+                try exclusiveMove(trashed, source)
+            } catch {
+                throw FileOperationError(.init("An item changed while it was being sent to Trash. Review both locations.",
+                    causes: [.capture(changed), .capture(error)], locations: mutationLocations(source, trashed)))
+            }
+            throw FileOperationError(.init("Changed data was returned to its original location.",
+                causes: [.capture(changed)], locations: mutationLocations(source, source)))
+        }
+        return trashed
+    }
+
     private func exclusiveMove(_ source: URL, _ destination: URL) throws {
         // Unlike POSIX rename(), RENAME_EXCL never silently overwrites a racing writer.
         let result = source.withUnsafeFileSystemRepresentation { from in
@@ -663,7 +720,7 @@ public actor FileOperationEngine {
         }
     }
     private func changedError(_ url: URL) -> FileOperationError {
-        FileOperationError("%@ has changed since this operation was recorded. Explorer left it untouched.", arguments: [url.path])
+        FileOperationError("%@ has changed since this operation was recorded. Check the reported locations before retrying.", arguments: [url.path])
     }
     private struct UndoStep: Sendable {
         let source: URL

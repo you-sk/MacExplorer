@@ -1,0 +1,28 @@
+test_bad_download_leaves_stable_feed_untouched (test_release.ReleaseTests.test_bad_download_leaves_stable_feed_untouched) ... ok
+test_changed_installer_is_rejected_before_upload (test_release.ReleaseTests.test_changed_installer_is_rejected_before_upload) ... ok
+test_downgrades_and_reused_build_numbers_are_rejected (test_release.ReleaseTests.test_downgrades_and_reused_build_numbers_are_rejected) ... ok
+test_download_verifier_identifies_itself_and_checks_received_bytes (test_release.ReleaseTests.test_download_verifier_identifies_itself_and_checks_received_bytes) ... ok
+test_existing_version_cannot_be_overwritten (test_release.ReleaseTests.test_existing_version_cannot_be_overwritten) ... ok
+test_feed_cannot_point_to_an_unrelated_download (test_release.ReleaseTests.test_feed_cannot_point_to_an_unrelated_download) ... ok
+test_independent_configuration_keeps_automatic_updates_disabled (test_release.ReleaseTests.test_independent_configuration_keeps_automatic_updates_disabled) ... ok
+test_interrupted_first_publication_can_resume_from_identical_artifacts (test_release.ReleaseTests.test_interrupted_first_publication_can_resume_from_identical_artifacts) ... ok
+test_legacy_r2_transport_is_retired (test_release.ReleaseTests.test_legacy_r2_transport_is_retired) ... ok
+test_missing_feed_signature_is_rejected (test_release.ReleaseTests.test_missing_feed_signature_is_rejected) ... ok
+test_partial_previous_release_requires_repair (test_release.ReleaseTests.test_partial_previous_release_requires_repair) ... ok
+test_public_files_are_verified_before_feed_changes (test_release.ReleaseTests.test_public_files_are_verified_before_feed_changes) ... ok
+test_r2_credentials_cannot_be_sent_to_a_lookalike_host (test_release.ReleaseTests.test_r2_credentials_cannot_be_sent_to_a_lookalike_host) ... ok
+test_command_timeout_can_recover_but_persistent_timeouts_fail (test_stapler.StaplerTests.test_command_timeout_can_recover_but_persistent_timeouts_fail) ... ok
+test_connection_loss_recovers_for_both_operations_without_changing_path (test_stapler.StaplerTests.test_connection_loss_recovers_for_both_operations_without_changing_path) ... ok
+test_other_transient_transport_failures_recover (test_stapler.StaplerTests.test_other_transient_transport_failures_recover) ... ok
+test_permanent_failure_after_transport_error_stops_retries (test_stapler.StaplerTests.test_permanent_failure_after_transport_error_stops_retries) ... ok
+test_persistent_network_failure_is_bounded_and_remains_fatal (test_stapler.StaplerTests.test_persistent_network_failure_is_bounded_and_remains_fatal) ... ok
+test_success_does_not_retry_warning_diagnostics (test_stapler.StaplerTests.test_success_does_not_retry_warning_diagnostics) ... ok
+test_terminated_command_fails_without_retry (test_stapler.StaplerTests.test_terminated_command_fails_without_retry) ... ok
+test_validation_and_unknown_errors_fail_immediately (test_stapler.StaplerTests.test_validation_and_unknown_errors_fail_immediately) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.545s
+
+OK
+Published Explorer 0.11.0; stable update feed updated last
+Published Explorer 0.11.0; stable update feed updated last
