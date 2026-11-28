@@ -1,0 +1,20 @@
+Another instance of SwiftPM (PID: 25647) is already running using '/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build', waiting until that process has finished execution...Building for production...
+[Planning 1 / 96]
+[Planning deferred tasks]
+[5 / 19] ExplorerCore
+[9 / 21] ExplorerCore
+[20 / 23] Explorer-product
+[23 / 26] Explorer-product
+[24 / 26] Explorer-product
+[27 / 28] Explorer-product
+[27 / 31] Explorer-product
+[29 / 31] Explorer-product
+warning: The x86_64 architecture is deprecated for your deployment target (macOS 27.2). You should update your ARCHS build setting to remove the x86_64 architecture.
+Build complete! (29.52秒)
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/app-staging.HGxn82/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Downloader.xpc: replacing existing signature
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/app-staging.HGxn82/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Installer.xpc: replacing existing signature
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/app-staging.HGxn82/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/B/Updater.app: replacing existing signature
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/app-staging.HGxn82/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/B/Autoupdate: replacing existing signature
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/app-staging.HGxn82/MacExplorer.app/Contents/Frameworks/Sparkle.framework: replacing existing signature
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/app-staging.HGxn82/MacExplorer.app: replacing existing signature
+Built: /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app
