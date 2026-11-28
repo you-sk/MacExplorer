@@ -64,7 +64,11 @@ final class FileOperationController {
                 }
             }
         }
-        statusText = cut ? "\(urls.count) cut · Paste to move" : "\(urls.count) copied"
+        statusText = cut ? L10n.format("%ld cut · Paste to move", urls.count) : L10n.format("%ld copied", urls.count)
+        notify()
+    }
+    func recoveryExportFinished(succeeded: Bool) {
+        statusText = L10n.text(succeeded ? "Recovery files exported" : "Recovery export failed")
         notify()
     }
     func clearCut() {
@@ -87,13 +91,13 @@ final class FileOperationController {
     }
     func cancel() {
         guard busy else { clearCut(); return }
-        task?.cancel(); statusText = "Cancelling after the current item…"; notify()
+        task?.cancel(); statusText = L10n.text("Cancelling after the current item…"); notify()
     }
     func run(_ operation: FileOperation, window: NSWindow, completion: ((OperationReport) -> Void)? = nil) {
         // Sheet completion handlers run just before AppKit detaches the sheet.
         // The queued Task starts after that handler returns.
         guard !busy else { return }
-        busy = true; statusText = "Preparing \(operation.title.lowercased())…"; notify()
+        busy = true; statusText = L10n.format("Preparing %@…", OperationPresentation().title(operation.title)); notify()
         task = Task {
             let report = await engine.perform(operation, resolve: { [weak self, weak window] conflict in
                 guard let self, let window else { return ConflictResolution(.cancel) }
@@ -106,7 +110,7 @@ final class FileOperationController {
     }
     func undo(window: NSWindow) {
         guard !busy, undoTitle != nil, window.attachedSheet == nil else { return }
-        busy = true; statusText = "Checking items for undo…"; notify()
+        busy = true; statusText = L10n.text("Checking items for undo…"); notify()
         task = Task {
             let report = await engine.undo(progress: { [weak self] progress in await self?.showProgress(progress) })
             undoTitle = await engine.undoTitle; busy = false; task = nil
@@ -114,25 +118,24 @@ final class FileOperationController {
         }
     }
     private func showProgress(_ progress: OperationProgress) {
-        statusText = "\(progress.title) · \(progress.index) of \(progress.total) · \(progress.item)"; notify()
+        statusText = L10n.format("%@ · %ld of %ld · %@", OperationPresentation().title(progress.title), progress.index, progress.total, progress.item); notify()
     }
-    static func resultStatus(_ report: OperationReport, title: String) -> String {
-        let outcome: String
-        if report.error != nil {
-            outcome = "\(title) failed"
-        } else if report.cancelled {
-            outcome = "\(title) cancelled"
-        } else if report.completed.isEmpty && report.skipped > 0 {
-            outcome = "\(title): no items changed"
-        } else {
-            outcome = "\(title) complete"
+    static func resultStatus(_ report: OperationReport, title: String, bundle: Bundle = L10n.bundle) -> String {
+        OperationPresentation(bundle: bundle).status(report, title: title)
+    }
+
+    static func failureAlert(_ report: OperationReport, title: String, bundle: Bundle = L10n.bundle) -> NSAlert {
+        let strings = OperationPresentation(bundle: bundle)
+        let alert = NSAlert(); alert.alertStyle = .warning
+        alert.messageText = strings.format("%@ couldn’t finish", strings.title(title))
+        if let detail = report.failure { alert.informativeText = strings.failure(detail) }
+        else if let error = report.error { alert.informativeText = strings.format("System details: %@", error) }
+        if !report.completed.isEmpty {
+            alert.informativeText += "\n\n" + strings.text(title == "Undo"
+                ? "Some steps were already undone." : "Completed items are still available in Undo.")
         }
-        var parts = [outcome]
-        if (report.error != nil || report.cancelled), !report.completed.isEmpty {
-            parts.append("\(report.completed.count) completed before stopping")
-        }
-        if report.skipped > 0 { parts.append("\(report.skipped) skipped") }
-        return parts.joined(separator: " · ")
+        alert.addButton(withTitle: strings.text("OK"))
+        return alert
     }
 
     private func finish(_ report: OperationReport, title: String, window: NSWindow) {
@@ -140,28 +143,12 @@ final class FileOperationController {
         notify()
         NotificationCenter.default.post(name: Self.finished, object: nil,
                                         userInfo: ["completed": report.completed, "metadataOnly": report.metadataOnly])
-        if let error = report.error {
-            let alert = NSAlert(); alert.alertStyle = .warning
-            alert.messageText = "\(title) couldn’t finish"
-            alert.informativeText = error
-            if !report.completed.isEmpty {
-                alert.informativeText += title == "Undo"
-                    ? "\n\nSome steps were already undone."
-                    : "\n\nCompleted items are still available in Undo."
-            }
-            alert.addButton(withTitle: "OK"); alert.beginSheetModal(for: window)
-        }
+        if report.error != nil { Self.failureAlert(report, title: title).beginSheetModal(for: window) }
     }
+
     private func resolve(_ conflict: FileConflict, window: NSWindow) async -> ConflictResolution {
         guard !Task.isCancelled else { return ConflictResolution(.cancel) }
-        let alert = NSAlert(); alert.alertStyle = .warning
-        alert.messageText = "“\(conflict.destination.lastPathComponent)” already exists"
-        alert.informativeText = "From: \(conflict.source.path)\nTo: \(conflict.destination.path)\n\n" +
-            (conflict.destinationIsDirectory ? "Replace sends the entire existing folder to Trash; folders are not merged." : "Replace sends the existing item to Trash so it can be restored with Undo.")
-        // Keep Both is the safe default. Escape cancels the remaining batch.
-        ["Keep Both", "Replace", "Skip", "Cancel"].forEach { alert.addButton(withTitle: $0) }
-        alert.buttons[3].keyEquivalent = "\u{1b}"
-        alert.showsSuppressionButton = true; alert.suppressionButton?.title = "Apply to all remaining conflicts"
+        let alert = Self.conflictAlert(conflict)
         let response = await alert.beginSheetModal(for: window)
         let choice: ConflictChoice
         switch response {
@@ -173,19 +160,32 @@ final class FileOperationController {
         return ConflictResolution(choice, applyToAll: alert.suppressionButton?.state == .on)
     }
 
+    static func conflictAlert(_ conflict: FileConflict, bundle: Bundle = L10n.bundle) -> NSAlert {
+        let strings = OperationPresentation(bundle: bundle)
+        let alert = NSAlert(); alert.alertStyle = .warning
+        alert.messageText = strings.format("“%@” already exists", conflict.destination.lastPathComponent)
+        alert.informativeText = strings.format("From: %@\nTo: %@", conflict.source.path, conflict.destination.path) + "\n\n" +
+            strings.text(conflict.destinationIsDirectory ? "Replace sends the entire existing folder to Trash; folders are not merged." : "Replace sends the existing item to Trash so it can be restored with Undo.")
+        // Keep Both is the safe default. Escape cancels the remaining batch.
+        ["Keep Both", "Replace", "Skip", "Cancel"].forEach { alert.addButton(withTitle: strings.text($0)) }
+        alert.buttons[3].keyEquivalent = "\u{1b}"
+        alert.showsSuppressionButton = true; alert.suppressionButton?.title = strings.text("Apply to all remaining conflicts")
+        return alert
+    }
+
     func askName(title: String, initial: String, selectStem: Bool, window: NSWindow,
                  submit: @escaping (String) -> Void) {
         guard !busy, window.attachedSheet == nil else { return }
-        let alert = NSAlert(); alert.messageText = title
-        alert.addButton(withTitle: title == "New Folder" ? "Create" : "Rename"); alert.addButton(withTitle: "Cancel")
+        let alert = NSAlert(); alert.messageText = L10n.text(title)
+        alert.addButton(withTitle: L10n.text(title == "New Folder" ? "Create" : "Rename")); alert.addButton(withTitle: L10n.text("Cancel"))
         let field = NSTextField(string: initial); field.frame = NSRect(x: 0, y: 0, width: 340, height: 26)
-        field.setAccessibilityLabel("Name"); alert.accessoryView = field; alert.window.initialFirstResponder = field
+        field.setAccessibilityLabel(L10n.text("Name")); alert.accessoryView = field; alert.window.initialFirstResponder = field
         alert.beginSheetModal(for: window) { response in
             guard response == .alertFirstButtonReturn else { return }
             do { try FileOperationEngine.validateName(field.stringValue); submit(field.stringValue) }
             catch {
-                let errorAlert = NSAlert(); errorAlert.messageText = "That name can’t be used"
-                errorAlert.informativeText = error.localizedDescription; errorAlert.beginSheetModal(for: window)
+                let errorAlert = NSAlert(); errorAlert.messageText = L10n.text("That name can’t be used")
+                errorAlert.informativeText = OperationPresentation().error(error); errorAlert.beginSheetModal(for: window)
             }
         }
         field.selectText(nil)

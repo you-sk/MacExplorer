@@ -1,0 +1,25 @@
+{
+  "originals": {
+    "source": "e536a9fa44275d56106bb856dddb4938fe66085efb6c883c5257a80bee9d8479",
+    "oldDestination": "1d49bfac75f7be04a7541f51494861cd471b2a8407a82c45579695f4460ac6bf",
+    "external": "21f14b2509f76f00928ce7426c6f039d3bfee021e8a4d18842cfd0514a56d491"
+  },
+  "records": [
+    {
+      "id": "BB51AFC3-71E2-402C-B72D-89B4A373566D",
+      "phase": "destination-trashed",
+      "payloadSHA256": "e536a9fa44275d56106bb856dddb4938fe66085efb6c883c5257a80bee9d8479",
+      "previousDestinationSHA256": "1d49bfac75f7be04a7541f51494861cd471b2a8407a82c45579695f4460ac6bf"
+    },
+    {
+      "id": "29D60F4B-FCEE-4F77-9EBF-E56FC88F9E7B",
+      "phase": "protected",
+      "payloadSHA256": "e536a9fa44275d56106bb856dddb4938fe66085efb6c883c5257a80bee9d8479",
+      "previousDestinationSHA256": "1d49bfac75f7be04a7541f51494861cd471b2a8407a82c45579695f4460ac6bf"
+    }
+  ],
+  "partialExportFolders": [
+    "MacExplorer Recovered-A47156E8-8CDA-450B-868E-656A37EADF10"
+  ],
+  "deniedExportFolders": []
+}

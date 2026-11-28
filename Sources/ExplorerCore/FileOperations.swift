@@ -51,12 +51,15 @@ public struct OperationReport: Sendable {
     public var skipped = 0
     public var cancelled = false
     public var error: String?
+    public var failure: OperationFailure?
     public var metadataOnly = false
     public init() {}
 }
 public struct FileOperationError: LocalizedError, Sendable {
-    public let message: String
-    public init(_ message: String) { self.message = message }
+    public let detail: OperationFailure
+    public var message: String { detail.description }
+    public init(_ message: String, arguments: [String] = []) { detail = OperationFailure(message, arguments: arguments) }
+    public init(_ detail: OperationFailure) { self.detail = detail }
     public var errorDescription: String? { message }
 }
 
@@ -98,7 +101,7 @@ public actor FileOperationEngine {
     }
     public static func fileVolume(_ url: URL) throws -> UInt64 {
         let attributes = try FileManager().attributesOfItem(atPath: url.path)
-        guard let number = attributes[.systemNumber] as? NSNumber else { throw FileOperationError("Could not identify the volume for \(url.path)") }
+        guard let number = attributes[.systemNumber] as? NSNumber else { throw FileOperationError("Could not identify the volume for %@", arguments: [url.path]) }
         return number.uint64Value
     }
     public var undoTitle: String? { history.last?.title }
@@ -191,7 +194,7 @@ public actor FileOperationEngine {
                 default: fatalError("Handled above")
                 }
                 if original.isDirectory && isInside(destination, source) {
-                    throw FileOperationError("A folder cannot be copied or moved into itself: \(source.lastPathComponent)")
+                    throw FileOperationError("A folder cannot be copied or moved into itself: %@", arguments: [source.lastPathComponent])
                 }
                 if isInside(source, destination) {
                     throw FileOperationError("The destination contains the source item. Choose a different destination.")
@@ -241,7 +244,7 @@ public actor FileOperationEngine {
                 if !copying { report.consumedSources.append(source) }
             }
         } catch is CancellationError { report.cancelled = true }
-        catch { report.error = error.localizedDescription }
+        catch { report.error = error.localizedDescription; report.failure = .capture(error) }
         if !record.steps.isEmpty { history.append(record) }
         return report
     }
@@ -302,7 +305,7 @@ public actor FileOperationEngine {
                 let failure = error
                 if let backup {
                     do { try exclusiveMove(backup, destination) }
-                    catch { throw FileOperationError("\(failure.localizedDescription) The original destination remains at \(backup.path).") }
+                    catch { throw FileOperationError(.init("The original destination was kept.", causes: [.capture(failure), .capture(error)], locations: [.init("Original destination", backup.path)])) }
                 }
                 throw failure
             }
@@ -313,7 +316,7 @@ public actor FileOperationEngine {
             report.completed = [destination]
             try recovery?.complete()
         } catch is CancellationError { report.cancelled = true }
-        catch { report.error = error.localizedDescription }
+        catch { report.error = error.localizedDescription; report.failure = .capture(error) }
         return report
     }
 
@@ -331,7 +334,7 @@ public actor FileOperationEngine {
             for step in record.steps {
                 try Task.checkCancellation()
                 let current: Snapshot
-                if vacant.contains(step.source.path) { throw FileOperationError("An item needed by Undo is missing: \(step.source.path)") }
+                if vacant.contains(step.source.path) { throw FileOperationError("An item needed by Undo is missing: %@", arguments: [step.source.path]) }
                 else if let projected = virtual[step.source.path] { current = projected }
                 else { current = try step.colorChange == nil ? snapshot(step.source) : Snapshot(nodes: ["": snapshotNode(step.source)]) }
                 guard current == step.expected else { throw changedError(step.source) }
@@ -342,7 +345,7 @@ public actor FileOperationEngine {
                 if let target = step.destination {
                     let occupied = virtual[target.path] != nil || (!vacant.contains(target.path) && exists(target))
                     if occupied && !isCaseOnlyRename(step.source, target) {
-                        throw FileOperationError("Undo stopped because \(target.path) is occupied. Move that item aside, then try Undo again.")
+                        throw FileOperationError("Undo stopped because %@ is occupied. Move that item aside, then try Undo again.", arguments: [target.path])
                     }
                     virtual[target.path] = current; vacant.remove(target.path)
                 }
@@ -382,7 +385,7 @@ public actor FileOperationEngine {
             }
             history.removeLast()
         } catch is CancellationError { report.cancelled = true }
-        catch { report.error = error.localizedDescription }
+        catch { report.error = error.localizedDescription; report.failure = .capture(error) }
         return report
     }
 
@@ -454,17 +457,19 @@ public actor FileOperationEngine {
                 if let backup { try exclusiveMove(backup, destination) }
             } catch {
                 // Keep all recovery locations in the error, including partial rollback.
-                var locations = ["Source: \(source.path)", "Destination: \(destination.path)"]
-                if let backup { locations.append("Original destination: \(backup.path)") }
-                if let sourceBackup { locations.append("Original source: \(sourceBackup.path)") }
-                if let rolledBackOutput { locations.append("Transferred copy: \(rolledBackOutput.path)") }
-                if exists(staging) { locations.append("Unpublished copy: \(staging.path)") }
-                if let recovery { locations.append("Recovery files: \(recovery.directory.path)") }
-                throw FileOperationError("\(failure.localizedDescription) Recovery also stopped: \(error.localizedDescription)\n" + locations.joined(separator: "\n"))
+                var locations: [OperationFailure.Location] = [.init("Source", source.path), .init("Destination", destination.path)]
+                if let backup { locations.append(.init("Original destination", backup.path)) }
+                if let sourceBackup { locations.append(.init("Original source", sourceBackup.path)) }
+                if let rolledBackOutput { locations.append(.init("Transferred copy", rolledBackOutput.path)) }
+                if exists(staging) { locations.append(.init("Unpublished copy", staging.path)) }
+                if let recovery { locations.append(.init("Recovery files", recovery.directory.path)) }
+                throw FileOperationError(.init("Recovery also stopped. Review the saved files before retrying.",
+                    causes: [.capture(failure), .capture(error)], locations: locations))
             }
             if exists(staging) { try? fm.removeItem(at: staging) } // Only our incomplete, unpublished copy.
+            if failure is CancellationError { throw failure }
             if let recovery {
-                throw FileOperationError("\(failure.localizedDescription)\nRecovery files: \(recovery.directory.path)")
+                throw FileOperationError(.init("The operation stopped. Review the saved files before retrying.", causes: [.capture(failure)], locations: [.init("Recovery files", recovery.directory.path)]))
             }
             throw failure
         }
@@ -473,26 +478,33 @@ public actor FileOperationEngine {
     private func recovery(operation: String, sources: [URL], destination: URL?,
                           replacing: Snapshot? = nil) throws -> RecoveryTransaction? {
         guard let recoveryDirectory else { return nil }
-        let transaction = try RecoveryTransaction(root: recoveryDirectory, operation: operation,
-                                                 sources: sources, destination: destination,
-                                                 checkpoint: recoveryCheckpoint)
-        for (index, source) in sources.enumerated() {
-            let expected = try snapshot(source)
-            let copy = try transaction.preserve(source, name: "source-\(index)")
-            guard try snapshot(copy).hasSameContents(as: expected) else { throw changedError(source) }
-            try requireUnchanged(source, expected)
+        do {
+            let transaction = try RecoveryTransaction(root: recoveryDirectory, operation: operation,
+                                                     sources: sources, destination: destination,
+                                                     checkpoint: recoveryCheckpoint)
+            for (index, source) in sources.enumerated() {
+                let expected = try snapshot(source)
+                let copy = try transaction.preserve(source, name: "source-\(index)")
+                guard try snapshot(copy).hasSameContents(as: expected) else { throw changedError(source) }
+                try requireUnchanged(source, expected)
+            }
+            if let destination, let replacing {
+                let copy = try transaction.preserve(destination, name: "previous-destination")
+                guard try snapshot(copy).hasSameContents(as: replacing) else { throw changedError(destination) }
+                try requireUnchanged(destination, replacing)
+            }
+            try transaction.advance("protected")
+            return transaction
+        } catch is CancellationError {
+            throw CancellationError()
+        } catch {
+            throw FileOperationError(.init("Safety copies could not be prepared. The operation did not proceed.",
+                causes: [.capture(error)], locations: [.init("Recovery files", recoveryDirectory.path)]))
         }
-        if let destination, let replacing {
-            let copy = try transaction.preserve(destination, name: "previous-destination")
-            guard try snapshot(copy).hasSameContents(as: replacing) else { throw changedError(destination) }
-            try requireUnchanged(destination, replacing)
-        }
-        try transaction.advance("protected")
-        return transaction
     }
 
     private func failed(_ message: String) -> OperationReport {
-        var report = OperationReport(); report.error = message; return report
+        var report = OperationReport(); report.error = message; report.failure = .init(message); return report
     }
     private func protectRoot(_ url: URL) throws {
         guard url.path != "/", url.path != FileManager.default.homeDirectoryForCurrentUser.path else {
@@ -643,7 +655,7 @@ public actor FileOperationEngine {
         }
     }
     private func changedError(_ url: URL) -> FileOperationError {
-        FileOperationError("\(url.path) has changed since this operation was recorded. Explorer left it untouched.")
+        FileOperationError("%@ has changed since this operation was recorded. Explorer left it untouched.", arguments: [url.path])
     }
     private struct UndoStep: Sendable {
         let source: URL

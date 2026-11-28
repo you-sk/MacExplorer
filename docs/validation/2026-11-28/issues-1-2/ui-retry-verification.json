@@ -1,0 +1,42 @@
+{
+  "export": "/private/tmp/macexplorer-issues12-ui-vu84a4tz/正常な書き出し先/MacExplorer Recovered-1A83AFD8-46C4-4EFE-B18B-D4A92AA7143B",
+  "checks": [
+    {
+      "record": "BB51AFC3-71E2-402C-B72D-89B4A373566D",
+      "file": "source-0",
+      "sha256": "e536a9fa44275d56106bb856dddb4938fe66085efb6c883c5257a80bee9d8479",
+      "matches": true
+    },
+    {
+      "record": "BB51AFC3-71E2-402C-B72D-89B4A373566D",
+      "file": "operation.json",
+      "sha256": "16b1d848d676e6e755def8cd049076461c0e68dddb83a70c566f77bafa537e06",
+      "matches": true
+    },
+    {
+      "record": "BB51AFC3-71E2-402C-B72D-89B4A373566D",
+      "file": "previous-destination",
+      "sha256": "1d49bfac75f7be04a7541f51494861cd471b2a8407a82c45579695f4460ac6bf",
+      "matches": true
+    },
+    {
+      "record": "29D60F4B-FCEE-4F77-9EBF-E56FC88F9E7B",
+      "file": "source-0",
+      "sha256": "e536a9fa44275d56106bb856dddb4938fe66085efb6c883c5257a80bee9d8479",
+      "matches": true
+    },
+    {
+      "record": "29D60F4B-FCEE-4F77-9EBF-E56FC88F9E7B",
+      "file": "operation.json",
+      "sha256": "e0c9d7c0f55c80c8ebfd19fcf24ad8eb89d6474b4934d12040d903746a88feaa",
+      "matches": true
+    },
+    {
+      "record": "29D60F4B-FCEE-4F77-9EBF-E56FC88F9E7B",
+      "file": "previous-destination",
+      "sha256": "1d49bfac75f7be04a7541f51494861cd471b2a8407a82c45579695f4460ac6bf",
+      "matches": true
+    }
+  ],
+  "originalsUnchanged": true
+}

@@ -1,0 +1,15 @@
+{
+  "root": "/private/tmp/macexplorer-issues12-ui-vu84a4tz",
+  "record": "/Users/yusukewatanabe/Library/Application Support/MacExplorer/Recovery/BB51AFC3-71E2-402C-B72D-89B4A373566D",
+  "source": "/private/tmp/macexplorer-issues12-ui-vu84a4tz/元/日本語の確認.bin",
+  "sourceSHA256": "e536a9fa44275d56106bb856dddb4938fe66085efb6c883c5257a80bee9d8479",
+  "oldDestination": "/private/tmp/explorer-p0-volume.dgXNLy/mount/UI-Issues12/宛先/日本語の確認.bin",
+  "oldSHA256": "1d49bfac75f7be04a7541f51494861cd471b2a8407a82c45579695f4460ac6bf",
+  "external": "/private/tmp/macexplorer-issues12-ui-vu84a4tz/外部更新.txt",
+  "externalSHA256": "21f14b2509f76f00928ce7426c6f039d3bfee021e8a4d18842cfd0514a56d491",
+  "image": "/private/tmp/explorer-p0-volume.dgXNLy/mount/UI-Issues12",
+  "exportFull": "/private/tmp/explorer-p0-volume.dgXNLy/mount/UI-Issues12/書き出し先",
+  "exportDenied": "/private/tmp/macexplorer-issues12-ui-vu84a4tz/権限拒否",
+  "mount": "/private/tmp/explorer-p0-volume.dgXNLy/mount",
+  "freeBytes": 13094912
+}

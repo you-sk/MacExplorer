@@ -52,7 +52,7 @@ public enum FinderColors {
                 if errno == ENOATTR || errno == ENOTSUP { return nil }
                 throw posixError(url)
             }
-            guard count <= 1_048_576 else { throw FileOperationError("Finder tags are too large to edit safely: \(url.lastPathComponent)") }
+            guard count <= 1_048_576 else { throw FileOperationError("Finder tags are too large to edit safely: %@", arguments: [url.lastPathComponent]) }
             var data = Data(count: count)
             let read = data.withUnsafeMutableBytes { getxattr(url.path, attribute, $0.baseAddress, count, 0, XATTR_NOFOLLOW) }
             if read >= 0 { return data.prefix(read) }
@@ -87,12 +87,12 @@ public enum FinderColors {
         return State(tags: entries.isEmpty ? nil : try PropertyListSerialization.data(fromPropertyList: entries, format: .binary, options: 0), label: color.rawValue)
     }
     static func replace(_ url: URL, expected: State, with desired: State) throws {
-        guard try read(url) == expected else { throw FileOperationError("Finder tags changed on \(url.lastPathComponent). Refresh and try again.") }
+        guard try read(url) == expected else { throw FileOperationError("Finder tags changed on %@. Refresh and try again.", arguments: [url.lastPathComponent]) }
         do { try write(desired, at: url) }
         catch {
             let failure = error
             do { try write(expected, at: url) }
-            catch { throw FileOperationError("\(failure.localizedDescription) Restoring the original tags also failed: \(error.localizedDescription)") }
+            catch { throw FileOperationError(.init("Restoring the original tags also failed.", causes: [.capture(failure), .capture(error)])) }
             throw failure
         }
     }
