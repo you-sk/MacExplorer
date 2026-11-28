@@ -1,0 +1,37 @@
+Building for debugging...
+[Using on-disk description]
+[2 / 7] ExplorerAppTests-product
+[4 / 9] ExplorerAppTests-product
+[7 / 10] ExplorerAppTests-product
+[9 / 13] ExplorerAppTests-product
+Build complete! (1.70秒)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite SidebarStateTests started.
+◇ Test rebuildPreservesAnUnselectedExpandedSiblingWithoutNavigation() started.
+2026-11-28 22:38:00.341 swiftpm-testing-helper[45180:1405409] Connection Invalid error for service com.apple.hiservices-xpcservice.
+2026-11-28 22:38:00.342 swiftpm-testing-helper[45180:1405406] Error received in message reply handler: Connection invalid
+✘ Test rebuildPreservesAnUnselectedExpandedSiblingWithoutNavigation() recorded an issue at SidebarStateTests.swift:42:9: Expectation failed: sidebar.outline.isItemExpanded(rebuiltBeta)
+↳ sidebar.outline.isItemExpanded(rebuiltBeta) → false
+↳   sidebar.outline → <ExplorerApp.FolderOutlineView: 0x104d81570>
+↳   rebuiltBeta → <ExplorerApp.FolderNode: 0x79ff2ecc00>
+↳     title → "Beta"
+↳     url → file:///private/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-sidebar-59182228-9AAA-4283-AF68-99FEFFA88223/Beta/
+↳       some → file:///private/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-sidebar-59182228-9AAA-4283-AF68-99FEFFA88223/Beta/
+↳         _url → file:///private/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-sidebar-59182228-9AAA-4283-AF68-99FEFFA88223/Beta/
+↳           _url → file:///private/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-sidebar-59182228-9AAA-4283-AF68-99FEFFA88223/Beta/
+↳     symbol → "folder"
+↳     section → false
+↳     favoriteID → nil
+↳     finderColors → FinderColorSummary(colors: [], names: [])
+↳       colors → []
+↳       names → []
+↳     children → nil
+↳     loading → nil
+↳     $__lazy_storage_$_placeholder → nil
+✘ Test rebuildPreservesAnUnselectedExpandedSiblingWithoutNavigation() failed after 0.178 seconds with 1 issue.
+✘ Suite SidebarStateTests failed after 0.178 seconds with 1 issue.
+✘ Test run with 1 test in 1 suite failed after 0.178 seconds with 1 issue.
+Note: Some test targets reported failures:
+  - ExplorerAppTests (Swift Testing)

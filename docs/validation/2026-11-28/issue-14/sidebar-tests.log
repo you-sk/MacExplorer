@@ -1,0 +1,37 @@
+Building for debugging...
+[Using on-disk description]
+[3 / 25] ExplorerCore
+[5 / 26] ExplorerCore
+Build complete! (1.01秒)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite SidebarStateTests started.
+◇ Test rebuildPreservesAnUnselectedExpandedSiblingWithoutNavigation() started.
+2026-11-28 22:55:32.485 swiftpm-testing-helper[47674:1423955] Connection Invalid error for service com.apple.hiservices-xpcservice.
+2026-11-28 22:55:32.485 swiftpm-testing-helper[47674:1423946] Error received in message reply handler: Connection invalid
+✔ Test rebuildPreservesAnUnselectedExpandedSiblingWithoutNavigation() passed after 0.127 seconds.
+◇ Test virtualOverviewSelectionSurvivesRebuild() started.
+✔ Test virtualOverviewSelectionSurvivesRebuild() passed after 0.004 seconds.
+◇ Test explicitNavigationRevealsPathThroughCollapsedSectionWithoutNavigatingAgain() started.
+✔ Test explicitNavigationRevealsPathThroughCollapsedSectionWithoutNavigatingAgain() passed after 0.006 seconds.
+◇ Test collapsingSelectedAncestorKeepsLogicalSelectionAndLatentExpansion() started.
+✔ Test collapsingSelectedAncestorKeepsLogicalSelectionAndLatentExpansion() passed after 0.010 seconds.
+◇ Test favoriteReorderAndRemovalDoNotNavigateOrSelectAnAncestor() started.
+✔ Test favoriteReorderAndRemovalDoNotNavigateOrSelectAnAncestor() passed after 0.009 seconds.
+◇ Test hiddenSettingKeepsSelectedHiddenChainAndUnrelatedExpansionLatent() started.
+✔ Test hiddenSettingKeepsSelectedHiddenChainAndUnrelatedExpansionLatent() passed after 0.011 seconds.
+◇ Test unavailableVolumeRootCanReturnWithoutChangingTheRightFolder() started.
+✔ Test unavailableVolumeRootCanReturnWithoutChangingTheRightFolder() passed after 0.009 seconds.
+◇ Test duplicateURLBranchesRetainIndependentExpansionAndExactSelection() started.
+✔ Test duplicateURLBranchesRetainIndependentExpansionAndExactSelection() passed after 0.010 seconds.
+◇ Test missingSelectedFolderNeverFallsBackToItsParent() started.
+✔ Test missingSelectedFolderNeverFallsBackToItsParent() passed after 0.009 seconds.
+◇ Test delayedOldNavigationCannotReplaceLatestSelection() started.
+✔ Test delayedOldNavigationCannotReplaceLatestSelection() passed after 0.018 seconds.
+◇ Test oldGenerationListingCannotReinsertRemovedChildren() started.
+✔ Test oldGenerationListingCannotReinsertRemovedChildren() passed after 0.020 seconds.
+◇ Test collapseDuringLoadingWinsOverLateExpansion() started.
+✔ Test collapseDuringLoadingWinsOverLateExpansion() passed after 0.019 seconds.
+✔ Suite SidebarStateTests passed after 0.258 seconds.
+✔ Test run with 12 tests in 1 suite passed after 0.258 seconds.

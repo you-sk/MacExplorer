@@ -1,0 +1,5 @@
+The following is a diff from the previous accessibility tree for Window: "Nested — MacExplorer" with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 39-42
+~				37 row (selectable, collapsed) Description: 移動, Value: Alpha, Secondary Actions: Expand
+~					38 開閉用三角ボタン 0
+The focused UI element is 73 ひょう 現在のフォルダの項目

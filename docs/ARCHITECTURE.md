@@ -31,9 +31,11 @@ Workspaceが共通FolderSidebar、左Browser、任意右Browserを所有する�
 
 ## ツリー状態
 
-FolderNode.childrenはnilが未ロード、loading Taskで非同期列挙する。NSOutlineView自体が現在の開閉状態を保持し、選択イベントからonNavigateを送る。willExpandはloadChildrenのみ。同期操作はsyncingで選択通知の再帰を抑止し、generationとキャンセルで古い結果を破棄する。
+FolderNode.childrenはnilが未ロード、loading Taskで非同期列挙する。`SidebarState.swift`が展開集合・選択URL・選択した枝を別管理する。`SidebarNodeID`はお気に入りUUID/ボリュームパスと標準化した経路を組み合わせ、再構築で新しいノードになっても状態を復元する。同じURLの異なる出現位置も区別する。
 
-ただし独立した永続expandedPathsモデルはない。rebuildはノードを作り直し、favorites/volume変更や隠し表示更新で既存の展開状態を失う。sync(to:)は現在位置の祖先を展開するが、他の開いた枝までは復元しない。折りたたむ枝の配下が選択中の場合にAppKitの選択通知で移動が起こるかは実機境界試験が必要。
+`FolderSidebar`のrebuild/scheduleRestoreは世代・要求IDで古い結果を除外する。展開イベントは状態だけを更新し、選択イベントだけがonNavigateを送る。祖先折畳で選択子が見えなくなっても右一覧を維持し、ハイライトのみ外す。再展開で子孫状態を復元する。同じURLのsyncは閉じた祖先を開かず、新規URLへのsyncは経路を表示する。`SidebarSources.swift`はルート供給を分離し、テストでは一時データと専用通知センターを注入する。
+
+保持はWorkspace内のメモリ上であり、再起動をまたぐ保存はIssue #18。詳細は[SIDEBAR-STATE.md](SIDEBAR-STATE.md)、実画面と自動テストの範囲は[検証記録](validation/2026-11-28/issue-14/README.md)を参照。
 
 ## ファイル操作
 
@@ -47,4 +49,4 @@ snapshotはinode/device/size/mtime/permission/link等であり、ハッシュや
 
 現在はメニュー、ダイアログ、Coreエラーの英語直書き。Package.swiftに翻訳resourcesの宣言はない。String Catalog等と安定したエラーコードを導入し、UIで翻訳する構成が必要。
 
-Tests/ExplorerCoreTestsはXCTestでファイル操作・履歴・検索・ZIP・保存・表示を検証。Tests/ExplorerAppTestsはSwift Testingを使いAppKitのメニュー、タブhit test、設定、検索、更新等。ファイル操作テストはUUID付きtemporaryDirectoryと注入したTrashディレクトリを使用する。Tests/ReleaseTestsはPython unittest。ツリー展開と選択を実際のマウスイベントで検証する専用UIテストは確認できない。
+Tests/ExplorerCoreTestsはXCTestでファイル操作・履歴・検索・ZIP・保存・表示を検証。Tests/ExplorerAppTestsはSwift Testingを使いAppKitのメニュー、タブhit test、設定、検索、更新等。ファイル操作テストはUUID付きtemporaryDirectoryと注入したTrashディレクトリを使用する。Tests/ReleaseTestsはPython unittest。SidebarStateTestsは実NSOutlineViewに専用一時データと遅延列挙を注入し、展開・選択・再構築・古い応答を検証する。ツリーのGUI操作は検証記録に別記し、全イベントの自動UI試験とは区別する。

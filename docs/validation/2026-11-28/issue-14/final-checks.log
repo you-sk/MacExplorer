@@ -1,0 +1,19 @@
+$ git diff --check
+$ codesign --verify --deep --strict --verbose=2 build/MacExplorer.app
+--prepared:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/.
+--prepared:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/Autoupdate
+--validated:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/Autoupdate
+--prepared:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/XPCServices/Installer.xpc
+--prepared:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/XPCServices/Downloader.xpc
+--prepared:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/Updater.app
+--validated:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/XPCServices/Installer.xpc
+--validated:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/Updater.app
+--validated:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/XPCServices/Downloader.xpc
+--validated:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/.
+build/MacExplorer.app: valid on disk
+build/MacExplorer.app: satisfies its Designated Requirement
+$ lipo -archs build/MacExplorer.app/Contents/MacOS/Explorer
+x86_64 arm64
+All scripts/*.sh syntax checks passed
+GUI fixture content/structure unchanged; SHA256: 5f6da20aa603f7d8323fb836386676719797ea8ca8381c7af277f2563662e2c3
+Removed only owned GUI fixture and test app; screenshots/logs retained

@@ -4,6 +4,7 @@ import ExplorerCore
 @MainActor
 final class FolderNode: NSObject {
     let title: String
+    let identity: SidebarNodeID
     let url: URL?
     let symbol: String
     let section: Bool
@@ -12,7 +13,8 @@ final class FolderNode: NSObject {
     var children: [FolderNode]?
     var loading: Task<[FileItem], Error>?
     lazy var placeholder = FolderNode(title: L10n.text("Loading…"), url: nil, symbol: "", section: false, children: [])
-    init(title: String, url: URL?, symbol: String = "folder", section: Bool = false, children: [FolderNode]? = nil) {
+    init(title: String, url: URL?, symbol: String = "folder", section: Bool = false, children: [FolderNode]? = nil, identity: SidebarNodeID? = nil, branch: String = "standalone") {
+        self.identity = identity ?? url.map { SidebarNodeID(branch: branch, url: $0) } ?? SidebarNodeID(branch: UUID().uuidString)
         self.title = title; self.url = url; self.symbol = symbol; self.section = section; self.children = children
     }
 }
@@ -26,10 +28,24 @@ final class FolderSidebar: NSViewController, NSOutlineViewDataSource, NSOutlineV
     var showHidden = false
     private var roots: [FolderNode] = []
     private var syncing = false
-    private var syncTask: Task<Void, Never>?
+    private(set) var syncTask: Task<Void, Never>?
     private var generation = UUID()
-    private var selectedURL: URL?
+    private(set) var state = SidebarState()
+    private var request = UUID()
+    private var needsReveal = false
+    private var collapsing = 0
+    private let listFolders: @Sendable (URL) async throws -> [FileItem]
     private var storageIdentity: [String] = []
+    private let sources: SidebarSources
+    private let notifications: NotificationCenter
+    init(sources: SidebarSources = .system, notifications: NotificationCenter = .default,
+         listFolders: @escaping @Sendable (URL) async throws -> [FileItem] = { url in
+             try await Task.detached(priority: .utility) { try FileSystem.list(url).filter(\.isNavigable) }.value
+         }) {
+        self.sources = sources; self.notifications = notifications; self.listFolders = listFolders
+        super.init(nibName: nil, bundle: nil)
+    }
+    required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
     override func loadView() {
         let surface = Surface(); surface.color = Palette.sidebar; view = surface
@@ -58,42 +74,43 @@ final class FolderSidebar: NSViewController, NSOutlineViewDataSource, NSOutlineV
             scroll.topAnchor.constraint(equalTo: view.topAnchor), scroll.bottomAnchor.constraint(equalTo: view.bottomAnchor)
         ])
         rebuild()
-        NotificationCenter.default.addObserver(self, selector: #selector(favoritesChanged), name: FavoriteStore.changed, object: nil)
-        NotificationCenter.default.addObserver(self, selector: #selector(volumesChanged), name: StorageStore.changed, object: nil)
-        StorageStore.shared.refreshIfNeeded()
+        notifications.addObserver(self, selector: #selector(favoritesChanged), name: FavoriteStore.changed, object: nil)
+        notifications.addObserver(self, selector: #selector(volumesChanged), name: StorageStore.changed, object: nil)
+        sources.refresh()
     }
 
     override func viewDidLayout() {
         super.viewDidLayout()
         if let scroll = outline.enclosingScrollView { outline.tableColumns.first?.width = max(100, scroll.contentSize.width - 2) }
     }
-    @objc private func favoritesChanged() { rebuild(); if let selectedURL { sync(to: selectedURL) } }
+    @objc private func favoritesChanged() { rebuild() }
     @objc private func volumesChanged() {
-        let identity = StorageStore.shared.locations.map { $0.id + $0.title + $0.kind.rawValue }
+        let identity = sources.locations().map { $0.id + $0.title + $0.kind.rawValue }
         guard identity != storageIdentity else { return }; storageIdentity = identity
-        rebuild(); if let selectedURL { sync(to: selectedURL) }
+        rebuild()
     }
 
     func rebuild() {
-        generation = UUID(); syncTask?.cancel()
-        let pins = FavoriteStore.shared.favorites.items.map { favorite in
-            let node = FolderNode(title: favorite.name, url: favorite.url, symbol: favoriteSymbol(favorite.url))
+        generation = UUID(); syncTask?.cancel(); cancelLoads(roots)
+        let pins = sources.favorites().map { favorite in
+            let node = FolderNode(title: favorite.name, url: favorite.url, symbol: favoriteSymbol(favorite.url), branch: "favorite:\(favorite.id)")
             node.favoriteID = favorite.id; return node
         }
-        let locations = StorageStore.shared.locations
+        let locations = sources.locations()
         var devices = locations.filter { !$0.isNetworkLocation }.map {
-            FolderNode(title: $0.title, url: $0.url, symbol: $0.kind == .internalDrive ? "internaldrive" : "externaldrive")
+            FolderNode(title: $0.title, url: $0.url, symbol: $0.kind == .internalDrive ? "internaldrive" : "externaldrive", branch: "volume:" + $0.id)
         }
-        if !DemoData.active && !devices.contains(where: { $0.url?.path == "/" }) {
-            devices.insert(FolderNode(title: "Macintosh HD", url: URL(fileURLWithPath: "/"), symbol: "internaldrive"), at: 0)
+        if sources.showsStartupDisk && !devices.contains(where: { $0.url?.path == "/" }) {
+            devices.insert(FolderNode(title: "Macintosh HD", url: URL(fileURLWithPath: "/"), symbol: "internaldrive", branch: "volume:/"), at: 0)
         }
         let networks = locations.filter(\.isNetworkLocation).map {
-            FolderNode(title: $0.title, url: $0.url, symbol: $0.kind == .network ? "network" : "cloud.fill")
+            FolderNode(title: $0.title, url: $0.url, symbol: $0.kind == .network ? "network" : "cloud.fill", branch: "network:" + $0.id)
         }
-        roots = [FolderNode(title: L10n.text("Favorites"), url: nil, section: true, children: pins),
-                 FolderNode(title: L10n.text("This Mac"), url: BrowserLocation.thisMac, symbol: "desktopcomputer", children: devices)]
-        if !networks.isEmpty { roots.append(FolderNode(title: L10n.text("Network locations"), url: nil, section: true, children: networks)) }
-        syncing = true; outline.reloadData(); roots.forEach { outline.expandItem($0) }; syncing = false
+        roots = [FolderNode(title: L10n.text("Favorites"), url: nil, section: true, children: pins, identity: .favorites),
+                 FolderNode(title: L10n.text("This Mac"), url: BrowserLocation.thisMac, symbol: "desktopcomputer", children: devices, identity: .overview)]
+        if !networks.isEmpty { roots.append(FolderNode(title: L10n.text("Network locations"), url: nil, section: true, children: networks, identity: .network)) }
+        mutateOutline { outline.reloadData() }
+        scheduleRestore()
         let colorGeneration = generation
         let colorNodes = roots.flatMap { $0.children ?? [] }.filter { $0.url?.isFileURL == true }
         let urls = colorNodes.compactMap(\.url)
@@ -104,78 +121,147 @@ final class FolderSidebar: NSViewController, NSOutlineViewDataSource, NSOutlineV
         }
     }
 
+    /// Explicit navigation reveals a new path. Repeated synchronization of the
+    /// same path must not reopen an ancestor the user deliberately collapsed.
     func sync(to url: URL) {
-        selectedURL = url; syncTask?.cancel()
-        if BrowserLocation.isThisMac(url), let node = roots.first(where: { $0.url == url }) {
-            let row = outline.row(forItem: node)
-            if row >= 0 { syncing = true; outline.selectRowIndexes(IndexSet(integer: row), byExtendingSelection: false); outline.scrollRowToVisible(row); syncing = false }
-            return
+        if state.selectedURL.map(SidebarNodeID.path) != SidebarNodeID.path(url) {
+            state.selectedURL = url
+            state.selectedNode = nil
+            needsReveal = true
         }
-        let candidates = roots.flatMap { $0.children ?? [] }.filter {
-            guard let path = $0.url?.path else { return false }
-            return path == "/" || url.path == path || url.path.hasPrefix(path + "/")
-        }.sorted { ($0.url?.path.count ?? 0) > ($1.url?.path.count ?? 0) }
-        guard let root = candidates.first else { return }
-        let generation = self.generation
+        scheduleRestore()
+    }
+
+    func suspend() {
+        generation = UUID(); syncTask?.cancel(); cancelLoads(roots)
+    }
+    private func cancelLoads(_ nodes: [FolderNode]) {
+        for node in nodes { node.loading?.cancel(); cancelLoads(node.children ?? []) }
+    }
+    private func mutateOutline(_ action: () -> Void) {
+        let previous = syncing; syncing = true
+        defer { syncing = previous }
+        action()
+    }
+    private func current(_ generation: UUID, _ request: UUID) -> Bool {
+        !Task.isCancelled && self.generation == generation && self.request == request
+    }
+    private func contains(_ parent: URL, _ child: URL) -> Bool {
+        let a = SidebarNodeID.path(parent), b = SidebarNodeID.path(child)
+        return a == b || (parent.isFileURL && child.isFileURL && (a == "/" || b.hasPrefix(a + "/")))
+    }
+    private func selectionRoot(_ url: URL) -> FolderNode? {
+        let entries = roots + roots.flatMap { $0.children ?? [] }
+        let candidates = entries.filter { $0.url.map { contains($0, url) } == true }
+        if let previous = state.selectedNode, let same = candidates.first(where: { $0.identity.branch == previous.branch }) { return same }
+        return candidates.sorted { SidebarNodeID.path($0.url!).count > SidebarNodeID.path($1.url!).count }.first
+    }
+    private func scheduleRestore() {
+        syncTask?.cancel(); request = UUID()
+        let generation = generation, request = request
         syncTask = Task { [weak self] in
-            guard let self else { return }
-            var node = root
-            let base = root.url!.pathComponents.count
-            let parts = Array(url.pathComponents.dropFirst(base))
-            for part in parts {
-                await self.loadChildren(node)
-                guard !Task.isCancelled, self.generation == generation else { return }
-                self.syncing = true; self.outline.expandItem(node); self.syncing = false
-                var next = node.children?.first(where: { $0.url?.lastPathComponent == part })
-                if next == nil, let parent = node.url {
-                    // Explicit path navigation may enter a hidden ancestor such as /tmp.
-                    // Show that branch without revealing unrelated hidden folders.
-                    let candidate = parent.appendingPathComponent(part, isDirectory: true)
-                    let exists = await Task.detached(priority: .utility) {
-                        (try? FileSystem.validateDirectory(candidate)) != nil
-                    }.value
-                    guard !Task.isCancelled, self.generation == generation else { return }
-                    if exists {
-                        let child = FolderNode(title: part, url: candidate)
-                        node.children = ((node.children ?? []).filter { $0.url != nil } + [child])
-                            .sorted { $0.title.localizedStandardCompare($1.title) == .orderedAscending }
-                        self.syncing = true; self.outline.reloadItem(node, reloadChildren: true)
-                        self.outline.expandItem(node); self.syncing = false
-                        next = child
+            guard let self, self.current(generation, request) else { return }
+            let scrollToSelection = self.needsReveal
+            if let url = self.state.selectedURL, let root = self.selectionRoot(url) {
+                self.state.selectedNode = root.url.map(SidebarNodeID.path) == SidebarNodeID.path(url)
+                    ? root.identity : SidebarNodeID(branch: root.identity.branch, url: url)
+                if self.needsReveal {
+                    if let container = self.roots.first(where: { $0.children?.contains(where: { $0 === root }) == true }) {
+                        self.state.expanded.insert(container.identity)
                     }
+                    await self.reveal(url, from: root, generation: generation, request: request)
+                    guard self.current(generation, request) else { return }
+                    self.needsReveal = false
                 }
-                guard let next else { break }
-                node = next
             }
-            guard !Task.isCancelled, self.generation == generation else { return }
-            let row = self.outline.row(forItem: node)
-            if row >= 0 {
-                self.syncing = true; self.outline.selectRowIndexes(IndexSet(integer: row), byExtendingSelection: false)
-                self.outline.scrollRowToVisible(row); self.syncing = false
+            for root in self.roots {
+                await self.restoreExpanded(root, generation: generation, request: request)
+                guard self.current(generation, request) else { return }
             }
+            self.restoreSelection()
+            if scrollToSelection, self.outline.selectedRow >= 0 { self.outline.scrollRowToVisible(self.outline.selectedRow) }
+        }
+    }
+    /// Add only a selected hidden ancestor; never expose unrelated hidden items.
+    private func selectedChild(_ node: FolderNode, generation: UUID, request: UUID) async -> FolderNode? {
+        guard let parent = node.url, parent.isFileURL, let selected = state.selectedURL,
+              state.selectedNode?.branch == node.identity.branch, contains(parent, selected),
+              SidebarNodeID.path(parent) != SidebarNodeID.path(selected) else { return nil }
+        let parentParts = parent.standardizedFileURL.pathComponents
+        let parts = selected.standardizedFileURL.pathComponents
+        guard parts.count > parentParts.count else { return nil }
+        let part = parts[parentParts.count]
+        if let child = node.children?.first(where: { $0.url?.lastPathComponent == part }) { return child }
+        let candidate = parent.appendingPathComponent(part, isDirectory: true)
+        let exists = await Task.detached(priority: .utility) { (try? FileSystem.validateDirectory(candidate)) != nil }.value
+        guard current(generation, request), exists else { return nil }
+        let child = FolderNode(title: part, url: candidate, branch: node.identity.branch)
+        node.children = ((node.children ?? []).filter { $0.url != nil } + [child])
+            .sorted { $0.title.localizedStandardCompare($1.title) == .orderedAscending }
+        mutateOutline { outline.reloadItem(node, reloadChildren: true) }
+        return child
+    }
+    private func reveal(_ url: URL, from root: FolderNode, generation: UUID, request: UUID) async {
+        var node = root
+        while current(generation, request), let location = node.url, SidebarNodeID.path(location) != SidebarNodeID.path(url) {
+            await loadChildren(node)
+            guard current(generation, request) else { return }
+            let child = await selectedChild(node, generation: generation, request: request)
+            guard current(generation, request), let child else { return }
+            state.expanded.insert(node.identity)
+            mutateOutline { outline.expandItem(node) }
+            node = child
+        }
+    }
+    private func restoreExpanded(_ node: FolderNode, generation: UUID, request: UUID) async {
+        guard current(generation, request), state.expanded.contains(node.identity) else { return }
+        await loadChildren(node)
+        guard current(generation, request), state.expanded.contains(node.identity) else { return }
+        _ = await selectedChild(node, generation: generation, request: request)
+        guard current(generation, request), state.expanded.contains(node.identity) else { return }
+        mutateOutline { outline.expandItem(node) }
+        for child in node.children ?? [] {
+            await restoreExpanded(child, generation: generation, request: request)
+            guard current(generation, request) else { return }
+        }
+    }
+    private func restoreSelection() {
+        func find(_ nodes: [FolderNode], _ id: SidebarNodeID) -> FolderNode? {
+            for node in nodes {
+                if node.identity == id { return node }
+                if let match = find(node.children ?? [], id) { return match }
+            }
+            return nil
+        }
+        let row = state.selectedNode.flatMap { find(roots, $0) }.map { outline.row(forItem: $0) } ?? -1
+        mutateOutline {
+            if row >= 0 { outline.selectRowIndexes(IndexSet(integer: row), byExtendingSelection: false) }
+            else { outline.deselectAll(nil) }
         }
     }
 
     private func loadChildren(_ node: FolderNode) async {
         guard node.children == nil, let url = node.url, url.isFileURL else { return }
         if node.loading == nil {
-            node.loading = Task.detached(priority: .utility) { try FileSystem.list(url).filter(\.isNavigable) }
+            let list = listFolders
+            node.loading = Task { try await list(url) }
         }
         let generation = self.generation
         let children: [FileItem]
-        do { children = try await node.loading!.value }
+        let loading = node.loading!
+        do { children = try await loading.value }
         catch {
             guard self.generation == generation else { return }
             node.children = [FolderNode(title: L10n.text("Cannot read folder"), url: nil, symbol: "lock", children: [])]
-            node.loading = nil; outline.reloadItem(node, reloadChildren: true); return
+            node.loading = nil; mutateOutline { outline.reloadItem(node, reloadChildren: true) }; return
         }
         guard self.generation == generation, node.children == nil else { return }
         node.children = FileSort().apply(to: children, showHidden: showHidden).map {
-            let child = FolderNode(title: $0.name, url: $0.url, symbol: "folder")
+            let child = FolderNode(title: $0.name, url: $0.url, symbol: "folder", branch: node.identity.branch)
             child.finderColors = $0.finderColors; return child
         }
         node.loading = nil
-        syncing = true; outline.reloadItem(node, reloadChildren: true); syncing = false
+        mutateOutline { outline.reloadItem(node, reloadChildren: true) }
     }
 
     private func favoriteSymbol(_ url: URL) -> String {
@@ -197,10 +283,22 @@ final class FolderSidebar: NSViewController, NSOutlineViewDataSource, NSOutlineV
         if let children = node.children { return children[index] }
         return node.placeholder
     }
-    func outlineViewItemWillExpand(_ notification: Notification) {
-        if let node = notification.userInfo?["NSObject"] as? FolderNode, node.children == nil {
-            Task { [weak self] in await self?.loadChildren(node) }
-        }
+    func outlineViewItemDidExpand(_ notification: Notification) {
+        guard !syncing, let node = notification.userInfo?["NSObject"] as? FolderNode else { return }
+        state.expanded.insert(node.identity); scheduleRestore()
+    }
+    func outlineViewItemWillCollapse(_ notification: Notification) {
+        guard !syncing, let node = notification.userInfo?["NSObject"] as? FolderNode else { return }
+        // AppKit also collapses descendants when their ancestor is closed.
+        // Keep their remembered state so reopening the ancestor restores them.
+        if collapsing == 0 { state.expanded.remove(node.identity) }
+        collapsing += 1; needsReveal = false; syncTask?.cancel()
+    }
+    func outlineViewItemDidCollapse(_ notification: Notification) {
+        guard !syncing else { return }
+        collapsing = max(0, collapsing - 1)
+        guard collapsing == 0 else { return }
+        restoreSelection(); scheduleRestore()
     }
     func outlineView(_ outlineView: NSOutlineView, isGroupItem item: Any) -> Bool { (item as? FolderNode)?.section == true }
     func outlineView(_ outlineView: NSOutlineView, shouldSelectItem item: Any) -> Bool { (item as? FolderNode)?.url != nil }
@@ -231,8 +329,11 @@ final class FolderSidebar: NSViewController, NSOutlineViewDataSource, NSOutlineV
         return cell
     }
     func outlineViewSelectionDidChange(_ notification: Notification) {
-        guard !syncing, let node = outline.item(atRow: outline.selectedRow) as? FolderNode, let url = node.url else { return }
-        onNavigate?(url)
+        guard !syncing, collapsing == 0, let node = outline.item(atRow: outline.selectedRow) as? FolderNode, let url = node.url else { return }
+        let changed = state.selectedURL.map(SidebarNodeID.path) != SidebarNodeID.path(url)
+        state.selectedURL = url; state.selectedNode = node.identity; needsReveal = false
+        scheduleRestore()
+        if changed { onNavigate?(url) }
     }
     func outlineView(_ outlineView: NSOutlineView, pasteboardWriterForItem item: Any) -> NSPasteboardWriting? {
         guard !FileOperationController.shared.busy, let url = (item as? FolderNode)?.url, url.isFileURL else { return nil }
