@@ -1,0 +1,106 @@
+[
+  {
+    "cancelled" : false,
+    "canonicalInputs" : [
+      "\/var\/folders\/85\/thsgm4x931lftl3xqcgpf2xm0000gn\/T\/explorer-volume-failure-FE80A3B8-46F3-4C27-8EBB-BD44C1C8ABE6\/Source\/one",
+      "\/var\/folders\/85\/thsgm4x931lftl3xqcgpf2xm0000gn\/T\/explorer-volume-failure-FE80A3B8-46F3-4C27-8EBB-BD44C1C8ABE6\/Source\/two"
+    ],
+    "completed" : [
+      "file:\/\/\/tmp\/explorer-p0-volume.uqc5BH\/mount\/MacExplorer-case-C3848547-533B-4091-BE2F-E172C99E9FB1\/one"
+    ],
+    "consumedSources" : [
+      "file:\/\/\/var\/folders\/85\/thsgm4x931lftl3xqcgpf2xm0000gn\/T\/explorer-volume-failure-FE80A3B8-46F3-4C27-8EBB-BD44C1C8ABE6\/Source\/one"
+    ],
+    "error" : "The selected volume is unavailable or has changed. Review the saved files before retrying.\nSystem details: ファイル“MacExplorer-case-C3848547-533B-4091-BE2F-E172C99E9FB1”は存在しないため、開けませんでした。\nVolume location: \/tmp\/explorer-p0-volume.uqc5BH\/mount\/MacExplorer-case-C3848547-533B-4091-BE2F-E172C99E9FB1\nRecovery files: \/var\/folders\/85\/thsgm4x931lftl3xqcgpf2xm0000gn\/T\/explorer-volume-failure-FE80A3B8-46F3-4C27-8EBB-BD44C1C8ABE6\/Journal",
+    "failure" : {
+      "arguments" : [
+
+      ],
+      "causes" : [
+        {
+          "arguments" : [
+            "ファイル“MacExplorer-case-C3848547-533B-4091-BE2F-E172C99E9FB1”は存在しないため、開けませんでした。"
+          ],
+          "causes" : [
+
+          ],
+          "key" : "System details: %@",
+          "locations" : [
+
+          ]
+        }
+      ],
+      "key" : "The selected volume is unavailable or has changed. Review the saved files before retrying.",
+      "locations" : [
+        {
+          "label" : "Volume location",
+          "path" : "\/tmp\/explorer-p0-volume.uqc5BH\/mount\/MacExplorer-case-C3848547-533B-4091-BE2F-E172C99E9FB1"
+        },
+        {
+          "label" : "Recovery files",
+          "path" : "\/var\/folders\/85\/thsgm4x931lftl3xqcgpf2xm0000gn\/T\/explorer-volume-failure-FE80A3B8-46F3-4C27-8EBB-BD44C1C8ABE6\/Journal"
+        }
+      ]
+    },
+    "inputs" : [
+      "file:\/\/\/var\/folders\/85\/thsgm4x931lftl3xqcgpf2xm0000gn\/T\/explorer-volume-failure-FE80A3B8-46F3-4C27-8EBB-BD44C1C8ABE6\/Source\/one",
+      "file:\/\/\/var\/folders\/85\/thsgm4x931lftl3xqcgpf2xm0000gn\/T\/explorer-volume-failure-FE80A3B8-46F3-4C27-8EBB-BD44C1C8ABE6\/Source\/two"
+    ],
+    "kind" : "partial",
+    "operation" : "Move",
+    "skipped" : 0
+  },
+  {
+    "cancelled" : false,
+    "canonicalInputs" : [
+      "\/tmp\/explorer-p0-volume.uqc5BH\/mount\/MacExplorer-case-4BD9CEF9-D4DF-4488-B45C-361A65A4ABAE\/MacExplorer-533D85AA-7975-4FE3-B471-C1889D4C793A-trash"
+    ],
+    "completed" : [
+
+    ],
+    "consumedSources" : [
+
+    ],
+    "error" : "The item could not be sent to Trash. Review the saved files.\nSystem details: ボリューム“MacExplorerVolumeFailure”にはゴミ箱がないため、“MacExplorer-533D85AA-7975-4FE3-B471-C1889D4C793A-trash”をゴミ箱に入れることができませんでした。\nOriginal location: \/tmp\/explorer-p0-volume.uqc5BH\/mount\/MacExplorer-case-4BD9CEF9-D4DF-4488-B45C-361A65A4ABAE\/MacExplorer-533D85AA-7975-4FE3-B471-C1889D4C793A-trash\nChanged item: \/tmp\/explorer-p0-volume.uqc5BH\/mount\/MacExplorer-case-4BD9CEF9-D4DF-4488-B45C-361A65A4ABAE\/MacExplorer-533D85AA-7975-4FE3-B471-C1889D4C793A-trash\nRecovery files: \/var\/folders\/85\/thsgm4x931lftl3xqcgpf2xm0000gn\/T\/explorer-volume-failure-688F3800-9A85-457E-A2EA-24869A19C1CF\/Journal",
+    "failure" : {
+      "arguments" : [
+
+      ],
+      "causes" : [
+        {
+          "arguments" : [
+            "ボリューム“MacExplorerVolumeFailure”にはゴミ箱がないため、“MacExplorer-533D85AA-7975-4FE3-B471-C1889D4C793A-trash”をゴミ箱に入れることができませんでした。"
+          ],
+          "causes" : [
+
+          ],
+          "key" : "System details: %@",
+          "locations" : [
+
+          ]
+        }
+      ],
+      "key" : "The item could not be sent to Trash. Review the saved files.",
+      "locations" : [
+        {
+          "label" : "Original location",
+          "path" : "\/tmp\/explorer-p0-volume.uqc5BH\/mount\/MacExplorer-case-4BD9CEF9-D4DF-4488-B45C-361A65A4ABAE\/MacExplorer-533D85AA-7975-4FE3-B471-C1889D4C793A-trash"
+        },
+        {
+          "label" : "Changed item",
+          "path" : "\/tmp\/explorer-p0-volume.uqc5BH\/mount\/MacExplorer-case-4BD9CEF9-D4DF-4488-B45C-361A65A4ABAE\/MacExplorer-533D85AA-7975-4FE3-B471-C1889D4C793A-trash"
+        },
+        {
+          "label" : "Recovery files",
+          "path" : "\/var\/folders\/85\/thsgm4x931lftl3xqcgpf2xm0000gn\/T\/explorer-volume-failure-688F3800-9A85-457E-A2EA-24869A19C1CF\/Journal"
+        }
+      ]
+    },
+    "inputs" : [
+      "file:\/\/\/private\/tmp\/explorer-p0-volume.uqc5BH\/mount\/MacExplorer-case-4BD9CEF9-D4DF-4488-B45C-361A65A4ABAE\/MacExplorer-533D85AA-7975-4FE3-B471-C1889D4C793A-trash"
+    ],
+    "kind" : "os-refusal",
+    "operation" : "Trash",
+    "skipped" : 0
+  }
+]

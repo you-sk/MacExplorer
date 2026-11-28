@@ -119,3 +119,7 @@
 "Original location" = "Original location";
 "Changed item" = "Changed item";
 "%@ has changed since this operation was recorded. Check the reported locations before retrying." = "%@ has changed since this operation was recorded. Check the reported locations before retrying.";
+"The selected volume is unavailable or has changed. Review the saved files before retrying." = "The selected volume is unavailable or has changed. Review the saved files before retrying.";
+"Volume location" = "Volume location";
+"The item could not be sent to Trash. Review the saved files." = "The item could not be sent to Trash. Review the saved files.";
+"The volume is read-only. Saved files were kept." = "The volume is read-only. Saved files were kept.";

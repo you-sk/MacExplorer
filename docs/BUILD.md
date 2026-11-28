@@ -100,3 +100,7 @@ FileOperations.transferの外部更新保全と内部障害注入点、FileOpera
 最新のアプリはbuild/MacExplorer.app、bundle IDはio.github.you-sk.MacExplorer。旧io.bquick.explorerのexplorer.*設定を一度だけ取り込み、新しい設定を優先する。権限とログイン項目は新しい識別子に対してmacOS側で扱われる。
 
 zsh scripts/release.shで、build/releases/<version>へUniversal開発用ZIPとchecksums.txtを作成する。更新確認はyou-sk/MacExplorerのGitHub Releasesをブラウザで開く。自動インストールの設定と本番配布署名はdocs/RELEASING.mdを参照。過去の開発記録にある上流向け配信手順は、現行の手順で置き換えている。
+
+## ボリューム異常系の追加試験（Issue #5）
+
+通常CIでは切断試験を行わない。所有トークン付き256 MiB APFSイメージを明示して実行する手順と安全ガードは[VOLUME-FAILURES.md](VOLUME-FAILURES.md)を参照。切断・読み取り専用化・実OS Trash拒否を扱うので、普段使いのボリュームを指定しない。`scripts/test.sh`は`--filter`等を`swift test`へ渡せるが、最終検証では全テストを実行する。

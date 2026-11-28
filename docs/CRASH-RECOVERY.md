@@ -54,3 +54,7 @@ GUIのファイル操作エンジンは、操作前に `~/Library/Application Su
 ## 転送内容と検査直後の競合（Issue #4）
 
 コピー元の記録と転送結果の内容を置換/元Trash前に照合し、不一致・変更済みの完成出力はパスを案内して保持する。rename/Trash後にも記録済みの期待値と比較し、遅い外部更新をUndoへ採用しない。Trashに移った更新物は元の場所が空いている場合だけ戻し、再占有されていれば双方を残す。[仕様と保証の限界](TRANSFER-INTEGRITY.md)、[検証記録](validation/2026-11-28/issue-4/README.md)を参照。
+
+## ボリュームが使用できない間の扱い（Issue #5）
+
+通常切断で同じパスがホスト側に残っても、開始時のdevice ID/取得可能なUUIDと異なれば転送・rollback・Undoを停止する。ローカル保全はオフラインの間も新規フォルダへ書き出せる。再接続でdevice IDが変わった場合はUndoを保守的に拒否し、保全データを残す。実切断・OS Trash拒否の試験と保証外の条件は[VOLUME-FAILURES.md](VOLUME-FAILURES.md)を参照。
