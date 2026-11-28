@@ -1,0 +1,33 @@
+Fixture unchanged: sample.txt bdc0ecf44110e9a00d5132fa556d6673fbc067a769453d13908ba6917f20e96a
+Fixture unchanged: 日本語 %@ 100%/sample-child.txt 84a14adfb9af8b4a5580efaa28c8119af2254ec7567638529c4609ba80bf0ba9
+JSON syntax OK: docs/validation/2026-11-28/issue-13/created-issues.json
+JSON syntax OK: docs/validation/2026-11-28/issue-13/ui-fixture.json
+$ git diff --check
+$ git branch --show-current
+codex/fix-path-input-focus
+$ plutil -lint Sources/ExplorerApp/Resources/en.lproj/Localizable.strings Sources/ExplorerApp/Resources/ja.lproj/Localizable.strings
+Sources/ExplorerApp/Resources/en.lproj/Localizable.strings: OK
+Sources/ExplorerApp/Resources/ja.lproj/Localizable.strings: OK
+$ lipo -archs build/MacExplorer.app/Contents/MacOS/Explorer
+x86_64 arm64
+$ codesign --verify --deep --strict --verbose=2 build/MacExplorer.app
+--prepared:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/.
+--prepared:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/Autoupdate
+--validated:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/Autoupdate
+--prepared:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/Updater.app
+--validated:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/Updater.app
+--prepared:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/XPCServices/Downloader.xpc
+--prepared:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/XPCServices/Installer.xpc
+--validated:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/XPCServices/Downloader.xpc
+--validated:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/XPCServices/Installer.xpc
+--validated:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/.
+build/MacExplorer.app: valid on disk
+build/MacExplorer.app: satisfies its Designated Requirement
+$ zsh -n scripts/build.sh
+$ zsh -n scripts/ci-keychain.sh
+$ zsh -n scripts/demo.sh
+$ zsh -n scripts/release.sh
+$ zsh -n scripts/sign-app.sh
+$ zsh -n scripts/test.sh
+VoiceOver final CUA switch observation: off (original state restored).
+All checks passed.

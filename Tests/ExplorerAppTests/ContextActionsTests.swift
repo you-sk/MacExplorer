@@ -34,8 +34,16 @@ struct ContextActionsTests {
         try Data().write(to: root.appendingPathComponent("Archive.ZIP"))
         let browser = BrowserViewController(urls: [root], active: 0); browser.tab.viewMode = .details
         _ = browser.view
+        // This fixture checks menu contents for a loaded, unchanged folder. The
+        // watcher's asynchronous initial reconciliation can start another load
+        // between the awaits below and temporarily remove folder-only actions.
+        browser.watcher = nil
+        browser.refreshTask?.cancel()
         defer { browser.suspend(); try? FileManager.default.removeItem(at: root) }
         await browser.tab.loadTask?.value; await browser.tab.sortTask?.value
+        #expect(!browser.tab.loading)
+        #expect(browser.tab.error == nil)
+        #expect(browser.folderDestination != nil)
         for name in ["Folder", "config.json", "Archive.ZIP"] {
             let row = try #require(browser.tab.visible.firstIndex { $0.name == name })
             browser.table.selectRowIndexes(IndexSet(integer: row), byExtendingSelection: false)

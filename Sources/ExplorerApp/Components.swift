@@ -343,8 +343,16 @@ final class PathBar: Surface, NSTextFieldDelegate {
         }
     }
     func beginEditing() {
+        if editing, let editor = field.currentEditor(), window?.firstResponder === editor {
+            editor.selectedRange = NSRange(location: 0, length: (editor.string as NSString).length)
+            return
+        }
         editing = true; crumbs.isHidden = true; field.isHidden = false
-        field.stringValue = BrowserLocation.isThisMac(url) ? L10n.text("This Mac") : url.path; window?.makeFirstResponder(field); field.selectText(nil)
+        field.stringValue = BrowserLocation.isThisMac(url) ? L10n.text("This Mac") : url.path
+        // selectText starts editing and selects the path in one operation. Making
+        // the field first responder first starts a second editing session here;
+        // AppKit ends the first one and our end-editing delegate hides the field.
+        field.selectText(nil)
     }
     @objc private func commit() {
         let text = field.stringValue; window?.makeFirstResponder(nil)

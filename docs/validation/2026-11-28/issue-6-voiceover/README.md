@@ -39,3 +39,7 @@ GitHub上のIssue #6はまだ閉じていない。この追補の公開・PR・�
 基本操作の参照元はAppleの[VoiceOverのオン/オフ](https://support.apple.com/guide/voiceover/vo2682/mac)、[キーボードでの操作](https://support.apple.com/guide/voiceover/vo2681/mac)、[操作コマンド](https://support.apple.com/guide/voiceover/cpvokys07/mac)。VOは標準ではControl+Option。環境のキー設定に依存するため、検証時に実際のVoiceOver設定も確認する。
 
 今回アプリのソース・テストは変更していない。PR #11で成功したビルド/テストを参照し、テストの再実行や音声合成ファイルの生成を実VoiceOver試験の代用にはしない。
+
+## Cmd+L観測の後続調査
+
+後続の[Issue #13検証](../issue-13/README.md)で、VoiceOverに依存せずAppKitの二重編集開始通知により入力欄が隠れることを再現し、局所修正と回帰試験を追加した。この文書の原因未確定の記述は初回観測時点を示す。
