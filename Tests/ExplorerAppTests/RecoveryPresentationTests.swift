@@ -64,8 +64,34 @@ struct RecoveryPresentationTests {
         #expect(alert.informativeText.contains("操作を開始しませんでした"))
         #expect(alert.informativeText.contains("保全先: " + journal.path))
         #expect(try Data(contentsOf: source) == Data("original".utf8))
-        let detail = FileOperationError("%@ has changed since this operation was recorded. Explorer left it untouched.", arguments: [source.path])
+        let detail = FileOperationError("%@ has changed since this operation was recorded. Check the reported locations before retrying.", arguments: [source.path])
         let translated = OperationPresentation(bundle: try bundle("ja")).error(detail)
         #expect(translated.contains(source.path)); #expect(translated.contains("変更されています"))
     }
+    @Test func mismatchedTransferHasJapaneseExplanationAndLiteralRecoveryPaths() async throws {
+        _ = NSApplication.shared
+        let fm = FileManager.default, root = fm.temporaryDirectory.appendingPathComponent("explorer-integrity-ja-\(UUID())").resolvingSymlinksInPath()
+        try fm.createDirectory(at: root, withIntermediateDirectories: false)
+        defer { try? fm.removeItem(at: root) }
+        for name in ["Source", "Destination"] { try fm.createDirectory(at: root.appendingPathComponent(name), withIntermediateDirectories: false) }
+        let source = root.appendingPathComponent("Source/日本語 %@ 100%.txt")
+        try Data("original".utf8).write(to: source)
+        let engine = FileOperationEngine(trashItem: { _ in throw FileOperationError("Unexpected Trash") },
+            volumeID: { url in url.path.contains("/Source/") ? 1 : 2 }, afterTransferCommit: { _ in },
+            recoveryDirectory: root.appendingPathComponent("Journal"), copyItem: { from, to in
+                try FileManager().copyItem(at: from, to: to)
+                if to.lastPathComponent.hasPrefix(".explorer-staging-") { try Data("corrupt!".utf8).write(to: to) }
+            })
+        let report = await engine.perform(.move([source], to: root.appendingPathComponent("Destination")))
+        #expect(report.error != nil); #expect(report.completed.isEmpty); #expect(report.consumedSources.isEmpty)
+        for language in ["en", "ja"] {
+            let alert = FileOperationController.failureAlert(report, title: "Move", bundle: try bundle(language))
+            #expect(alert.informativeText.contains(language == "ja" ? "転送したデータがコピー元と一致しません" : "does not match the source"))
+            #expect(alert.informativeText.contains(source.path))
+            #expect(alert.informativeText.contains(root.appendingPathComponent("Journal").path))
+            #expect(alert.informativeText.contains(language == "ja" ? "未公開のコピー" : "Unpublished copy"))
+        }
+        #expect(try Data(contentsOf: source) == Data("original".utf8))
+    }
+
 }

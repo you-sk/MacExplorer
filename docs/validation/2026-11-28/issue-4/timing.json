@@ -1,0 +1,7 @@
+{
+  "bytes": 67108864,
+  "rawFileManagerSeconds": 0.000229916,
+  "checkedEngineWithRecoverySeconds": 0.437012,
+  "sha256": "5849d2bb759d40dd46c7e2e621eb310a3fbbe1a0667b4113a5f99c38b5c7d258",
+  "scope": "single cached local 64 MiB sample; raw copy may clone; engine includes recovery and all checks"
+}

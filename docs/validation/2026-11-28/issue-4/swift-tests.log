@@ -1,0 +1,439 @@
+Building for debugging...
+[Using on-disk description]
+[2 / 19] ExplorerCore
+[4 / 21] ExplorerCore
+[7 / 24] ExplorerCore
+[11 / 20] ExplorerCoreTests-product
+[16 / 21] ExplorerAppTests-product
+[18 / 23] ExplorerAppTests-product
+[22 / 28] ExplorerAppTests-product
+[24 / 28] ExplorerAppTests-product
+Build complete! (3.23秒)
+Test Suite 'All tests' started at 2026-11-28 15:24:14.961.
+Test Suite 'ExplorerCoreTests.xctest' started at 2026-11-28 15:24:14.962.
+Test Suite 'ArchiveTests' started at 2026-11-28 15:24:14.962.
+Test Case '-[ExplorerCoreTests.ArchiveTests testAbsoluteEntriesAreConfinedAndQuarantineIsPreserved]' started.
+Test Case '-[ExplorerCoreTests.ArchiveTests testAbsoluteEntriesAreConfinedAndQuarantineIsPreserved]' passed (0.081 seconds).
+Test Case '-[ExplorerCoreTests.ArchiveTests testCancellationAndCorruptZIPDoNotPublishPartialFiles]' started.
+Test Case '-[ExplorerCoreTests.ArchiveTests testCancellationAndCorruptZIPDoNotPublishPartialFiles]' passed (0.070 seconds).
+Test Case '-[ExplorerCoreTests.ArchiveTests testConflictsReplaceAndUndoRestoreExistingArchiveAndFolder]' started.
+Test Case '-[ExplorerCoreTests.ArchiveTests testConflictsReplaceAndUndoRestoreExistingArchiveAndFolder]' passed (0.156 seconds).
+Test Case '-[ExplorerCoreTests.ArchiveTests testFoldersEmptyFoldersSymlinksAndDuplicateSelection]' started.
+Test Case '-[ExplorerCoreTests.ArchiveTests testFoldersEmptyFoldersSymlinksAndDuplicateSelection]' passed (0.145 seconds).
+Test Case '-[ExplorerCoreTests.ArchiveTests testKeepBothSkipAndCancelLeaveExistingOutputUntouched]' started.
+Test Case '-[ExplorerCoreTests.ArchiveTests testKeepBothSkipAndCancelLeaveExistingOutputUntouched]' passed (0.145 seconds).
+Test Case '-[ExplorerCoreTests.ArchiveTests testNonRegularZIPIsRejectedWithoutWaitingForInput]' started.
+Test Case '-[ExplorerCoreTests.ArchiveTests testNonRegularZIPIsRejectedWithoutWaitingForInput]' passed (0.005 seconds).
+Test Case '-[ExplorerCoreTests.ArchiveTests testRoundTripMultipleItemsUnicodeNewlinesAndLiteralShellNamesThenUndo]' started.
+Test Case '-[ExplorerCoreTests.ArchiveTests testRoundTripMultipleItemsUnicodeNewlinesAndLiteralShellNamesThenUndo]' passed (0.166 seconds).
+Test Case '-[ExplorerCoreTests.ArchiveTests testSearchSelectionsKeepDistinctParentPaths]' started.
+Test Case '-[ExplorerCoreTests.ArchiveTests testSearchSelectionsKeepDistinctParentPaths]' passed (0.130 seconds).
+Test Case '-[ExplorerCoreTests.ArchiveTests testSelfDestinationAndConcurrentDestinationAreProtected]' started.
+Test Case '-[ExplorerCoreTests.ArchiveTests testSelfDestinationAndConcurrentDestinationAreProtected]' passed (0.063 seconds).
+Test Case '-[ExplorerCoreTests.ArchiveTests testUndoProtectsEditedExtractedFiles]' started.
+Test Case '-[ExplorerCoreTests.ArchiveTests testUndoProtectsEditedExtractedFiles]' passed (0.069 seconds).
+Test Case '-[ExplorerCoreTests.ArchiveTests testUnsafeTraversalAndSymlinkTraversalNeverEscapeStaging]' started.
+Test Case '-[ExplorerCoreTests.ArchiveTests testUnsafeTraversalAndSymlinkTraversalNeverEscapeStaging]' passed (0.129 seconds).
+Test Suite 'ArchiveTests' passed at 2026-11-28 15:24:16.123.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 1.159 (1.161) seconds
+Test Suite 'CrashRecoveryTests' started at 2026-11-28 15:24:16.123.
+Test Case '-[ExplorerCoreTests.CrashRecoveryTests testCrashChild]' started.
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerCoreTests/CrashRecoveryTests.swift:12: -[ExplorerCoreTests.CrashRecoveryTests testCrashChild] : Test skipped - Subprocess entry only
+Test Case '-[ExplorerCoreTests.CrashRecoveryTests testCrashChild]' skipped (0.001 seconds).
+Test Case '-[ExplorerCoreTests.CrashRecoveryTests testDirectorySafetyCopyPreservesNestedContentAndSymbolicLinks]' started.
+Test Case '-[ExplorerCoreTests.CrashRecoveryTests testDirectorySafetyCopyPreservesNestedContentAndSymbolicLinks]' passed (0.043 seconds).
+Test Case '-[ExplorerCoreTests.CrashRecoveryTests testExportRejectsStorageRecursionAndMalformedRecordsWithoutRemovingData]' started.
+Test Case '-[ExplorerCoreTests.CrashRecoveryTests testExportRejectsStorageRecursionAndMalformedRecordsWithoutRemovingData]' passed (0.007 seconds).
+Test Case '-[ExplorerCoreTests.CrashRecoveryTests testSIGKILLThenIndependentRestartPreservesBothVersionsAndExternalEdits]' started.
+Test Case '-[ExplorerCoreTests.CrashRecoveryTests testSIGKILLThenIndependentRestartPreservesBothVersionsAndExternalEdits]' passed (6.887 seconds).
+Test Case '-[ExplorerCoreTests.CrashRecoveryTests testSuccessfulOperationCleansJournalAndStorageFailureLeavesOriginals]' started.
+Test Case '-[ExplorerCoreTests.CrashRecoveryTests testSuccessfulOperationCleansJournalAndStorageFailureLeavesOriginals]' passed (0.145 seconds).
+Test Suite 'CrashRecoveryTests' passed at 2026-11-28 15:24:23.206.
+	 Executed 5 tests, with 1 test skipped and 0 failures (0 unexpected) in 7.082 (7.083) seconds
+Test Suite 'DirectorySearchTests' started at 2026-11-28 15:24:23.206.
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testBlankQueryDoesNotTraverseAndUnicodeMatches]' started.
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testBlankQueryDoesNotTraverseAndUnicodeMatches]' passed (0.002 seconds).
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testCancellationStopsFurtherBatches]' started.
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testCancellationStopsFurtherBatches]' passed (0.055 seconds).
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testDirectorySymlinkDoesNotCreateDuplicateResultsOrCycles]' started.
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testDirectorySymlinkDoesNotCreateDuplicateResultsOrCycles]' passed (0.003 seconds).
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testHiddenFoldersAndPackagesAreNotTraversedByDefault]' started.
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testHiddenFoldersAndPackagesAreNotTraversedByDefault]' passed (0.004 seconds).
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testMissingRootReportsFailureRatherThanEmptySuccess]' started.
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testMissingRootReportsFailureRatherThanEmptySuccess]' passed (0.001 seconds).
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testProgressBatchesAndResultLimit]' started.
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testProgressBatchesAndResultLimit]' passed (0.054 seconds).
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testRecursiveNamesLocationsAndDuplicateNames]' started.
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testRecursiveNamesLocationsAndDuplicateNames]' passed (0.005 seconds).
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testSearchRootMayBeASymlinkAndLocationsRemainRelative]' started.
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testSearchRootMayBeASymlinkAndLocationsRemainRelative]' passed (0.002 seconds).
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testUnreadableSubfolderIsReportedWhileOtherResultsContinue]' started.
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testUnreadableSubfolderIsReportedWhileOtherResultsContinue]' passed (0.002 seconds).
+Test Suite 'DirectorySearchTests' passed at 2026-11-28 15:24:23.337.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.130 (0.131) seconds
+Test Suite 'FileOperationTests' started at 2026-11-28 15:24:23.337.
+Test Case '-[ExplorerCoreTests.FileOperationTests testBackupIsRestoredWhenCommitFailsAfterReplacement]' started.
+Test Case '-[ExplorerCoreTests.FileOperationTests testBackupIsRestoredWhenCommitFailsAfterReplacement]' passed (0.010 seconds).
+Test Case '-[ExplorerCoreTests.FileOperationTests testCancellationBetweenItemsKeepsCompletedItemUndoable]' started.
+Test Case '-[ExplorerCoreTests.FileOperationTests testCancellationBetweenItemsKeepsCompletedItemUndoable]' passed (0.011 seconds).
+Test Case '-[ExplorerCoreTests.FileOperationTests testCancelledConflictLeavesPartialBatchUndoable]' started.
+Test Case '-[ExplorerCoreTests.FileOperationTests testCancelledConflictLeavesPartialBatchUndoable]' passed (0.013 seconds).
+Test Case '-[ExplorerCoreTests.FileOperationTests testCaseOnlyRenameAndUndo]' started.
+Test Case '-[ExplorerCoreTests.FileOperationTests testCaseOnlyRenameAndUndo]' passed (0.012 seconds).
+Test Case '-[ExplorerCoreTests.FileOperationTests testChangedReplacementBackupStopsRecoveryBeforeMovingDestination]' started.
+Test Case '-[ExplorerCoreTests.FileOperationTests testChangedReplacementBackupStopsRecoveryBeforeMovingDestination]' passed (0.010 seconds).
+Test Case '-[ExplorerCoreTests.FileOperationTests testCommitValidationDoesNotAdoptExternalChangesIntoUndo]' started.
+Test Case '-[ExplorerCoreTests.FileOperationTests testCommitValidationDoesNotAdoptExternalChangesIntoUndo]' passed (0.021 seconds).
+Test Case '-[ExplorerCoreTests.FileOperationTests testCopyKeepBothAndUndoPreserveOriginal]' started.
+Test Case '-[ExplorerCoreTests.FileOperationTests testCopyKeepBothAndUndoPreserveOriginal]' passed (0.011 seconds).
+Test Case '-[ExplorerCoreTests.FileOperationTests testCrossVolumeStrategyRetainsSourceAndUndoes]' started.
+Test Case '-[ExplorerCoreTests.FileOperationTests testCrossVolumeStrategyRetainsSourceAndUndoes]' passed (0.015 seconds).
+Test Case '-[ExplorerCoreTests.FileOperationTests testDescendantAndAncestorDestinationsAreRejected]' started.
+Test Case '-[ExplorerCoreTests.FileOperationTests testDescendantAndAncestorDestinationsAreRejected]' passed (0.004 seconds).
+Test Case '-[ExplorerCoreTests.FileOperationTests testInvalidNamesAndExistingNewFolderAreRejected]' started.
+Test Case '-[ExplorerCoreTests.FileOperationTests testInvalidNamesAndExistingNewFolderAreRejected]' passed (0.003 seconds).
+Test Case '-[ExplorerCoreTests.FileOperationTests testKeepBothHandlesExtensionsAndRepeatedCopies]' started.
+Test Case '-[ExplorerCoreTests.FileOperationTests testKeepBothHandlesExtensionsAndRepeatedCopies]' passed (0.010 seconds).
+Test Case '-[ExplorerCoreTests.FileOperationTests testMoveRenameAndStackedUndo]' started.
+Test Case '-[ExplorerCoreTests.FileOperationTests testMoveRenameAndStackedUndo]' passed (0.015 seconds).
+Test Case '-[ExplorerCoreTests.FileOperationTests testNestedSelectionsArePruned]' started.
+Test Case '-[ExplorerCoreTests.FileOperationTests testNestedSelectionsArePruned]' passed (0.011 seconds).
+Test Case '-[ExplorerCoreTests.FileOperationTests testNewFolderTrashAndUndo]' started.
+Test Case '-[ExplorerCoreTests.FileOperationTests testNewFolderTrashAndUndo]' passed (0.007 seconds).
+Test Case '-[ExplorerCoreTests.FileOperationTests testRecoveryPreservesExternallyUpdatedDestination]' started.
+Test Case '-[ExplorerCoreTests.FileOperationTests testRecoveryPreservesExternallyUpdatedDestination]' passed (0.028 seconds).
+Test Case '-[ExplorerCoreTests.FileOperationTests testRepeatedDestinationInOneBatchCanBeUndone]' started.
+Test Case '-[ExplorerCoreTests.FileOperationTests testRepeatedDestinationInOneBatchCanBeUndone]' passed (0.024 seconds).
+Test Case '-[ExplorerCoreTests.FileOperationTests testReplaceDirectoryIsWholeReplacementAndUndoRestoresTree]' started.
+Test Case '-[ExplorerCoreTests.FileOperationTests testReplaceDirectoryIsWholeReplacementAndUndoRestoresTree]' passed (0.023 seconds).
+Test Case '-[ExplorerCoreTests.FileOperationTests testReplacementFailureRestoresDestinationAndRemovesStaging]' started.
+Test Case '-[ExplorerCoreTests.FileOperationTests testReplacementFailureRestoresDestinationAndRemovesStaging]' passed (0.009 seconds).
+Test Case '-[ExplorerCoreTests.FileOperationTests testReplacementRollbackWhenSourceDisappearsDuringConflict]' started.
+Test Case '-[ExplorerCoreTests.FileOperationTests testReplacementRollbackWhenSourceDisappearsDuringConflict]' passed (0.004 seconds).
+Test Case '-[ExplorerCoreTests.FileOperationTests testReplaceThenUndoRestoresBothVersions]' started.
+Test Case '-[ExplorerCoreTests.FileOperationTests testReplaceThenUndoRestoresBothVersions]' passed (0.016 seconds).
+Test Case '-[ExplorerCoreTests.FileOperationTests testSkipAndApplyToAll]' started.
+Test Case '-[ExplorerCoreTests.FileOperationTests testSkipAndApplyToAll]' passed (0.007 seconds).
+Test Case '-[ExplorerCoreTests.FileOperationTests testSymlinksAreCopiedAndTrashedAsLinksIncludingDanglingLinks]' started.
+Test Case '-[ExplorerCoreTests.FileOperationTests testSymlinksAreCopiedAndTrashedAsLinksIncludingDanglingLinks]' passed (0.008 seconds).
+Test Case '-[ExplorerCoreTests.FileOperationTests testUnchangedCommittedDestinationStillRollsBack]' started.
+Test Case '-[ExplorerCoreTests.FileOperationTests testUnchangedCommittedDestinationStillRollsBack]' passed (0.024 seconds).
+Test Case '-[ExplorerCoreTests.FileOperationTests testUndoDetectsChangesInsideNewFolder]' started.
+Test Case '-[ExplorerCoreTests.FileOperationTests testUndoDetectsChangesInsideNewFolder]' passed (0.003 seconds).
+Test Case '-[ExplorerCoreTests.FileOperationTests testUndoPreflightsEntireBatch]' started.
+Test Case '-[ExplorerCoreTests.FileOperationTests testUndoPreflightsEntireBatch]' passed (0.014 seconds).
+Test Case '-[ExplorerCoreTests.FileOperationTests testUndoRefusesContentChangedWithSameSizeAndModificationDate]' started.
+Test Case '-[ExplorerCoreTests.FileOperationTests testUndoRefusesContentChangedWithSameSizeAndModificationDate]' passed (0.009 seconds).
+Test Case '-[ExplorerCoreTests.FileOperationTests testUndoRefusesModifiedOutputAndRetainsRecord]' started.
+Test Case '-[ExplorerCoreTests.FileOperationTests testUndoRefusesModifiedOutputAndRetainsRecord]' passed (0.008 seconds).
+Test Case '-[ExplorerCoreTests.FileOperationTests testUndoRefusesOccupiedOriginalLocation]' started.
+Test Case '-[ExplorerCoreTests.FileOperationTests testUndoRefusesOccupiedOriginalLocation]' passed (0.008 seconds).
+Test Suite 'FileOperationTests' passed at 2026-11-28 15:24:23.680.
+	 Executed 28 tests, with 0 failures (0 unexpected) in 0.340 (0.343) seconds
+Test Suite 'FileSystemTests' started at 2026-11-28 15:24:23.680.
+Test Case '-[ExplorerCoreTests.FileSystemTests testLargeFolderEnumerationAndSort]' started.
+Test Case '-[ExplorerCoreTests.FileSystemTests testLargeFolderEnumerationAndSort]' passed (8.333 seconds).
+Test Case '-[ExplorerCoreTests.FileSystemTests testListsMetadataHiddenFilesAndDirectorySymlinks]' started.
+Test Case '-[ExplorerCoreTests.FileSystemTests testListsMetadataHiddenFilesAndDirectorySymlinks]' passed (0.003 seconds).
+Test Case '-[ExplorerCoreTests.FileSystemTests testMacTemporaryDirectoryAlias]' started.
+Test Case '-[ExplorerCoreTests.FileSystemTests testMacTemporaryDirectoryAlias]' passed (0.001 seconds).
+Test Case '-[ExplorerCoreTests.FileSystemTests testMissingFolderAndFilePathsFail]' started.
+Test Case '-[ExplorerCoreTests.FileSystemTests testMissingFolderAndFilePathsFail]' passed (0.001 seconds).
+Test Case '-[ExplorerCoreTests.FileSystemTests testNaturalSortAndFoldersStayFirst]' started.
+Test Case '-[ExplorerCoreTests.FileSystemTests testNaturalSortAndFoldersStayFirst]' passed (0.000 seconds).
+Test Suite 'FileSystemTests' passed at 2026-11-28 15:24:32.019.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 8.339 (8.340) seconds
+Test Suite 'FinderColorTests' started at 2026-11-28 15:24:32.019.
+Test Case '-[ExplorerCoreTests.FinderColorTests testChangeRemoveAndUndoPreserveCustomTagsExactly]' started.
+Test Case '-[ExplorerCoreTests.FinderColorTests testChangeRemoveAndUndoPreserveCustomTagsExactly]' passed (0.006 seconds).
+Test Case '-[ExplorerCoreTests.FinderColorTests testColorAndRenameShareUndoOrder]' started.
+Test Case '-[ExplorerCoreTests.FinderColorTests testColorAndRenameShareUndoOrder]' passed (0.011 seconds).
+Test Case '-[ExplorerCoreTests.FinderColorTests testMalformedTagsAreNotOverwritten]' started.
+Test Case '-[ExplorerCoreTests.FinderColorTests testMalformedTagsAreNotOverwritten]' passed (0.002 seconds).
+Test Case '-[ExplorerCoreTests.FinderColorTests testMultipleItemsAndFolderContentsAreNotRecursivelyChanged]' started.
+Test Case '-[ExplorerCoreTests.FinderColorTests testMultipleItemsAndFolderContentsAreNotRecursivelyChanged]' passed (0.005 seconds).
+Test Case '-[ExplorerCoreTests.FinderColorTests testPartialFailureRemainsUndoableAndSymlinkTargetIsUntouched]' started.
+Test Case '-[ExplorerCoreTests.FinderColorTests testPartialFailureRemainsUndoableAndSymlinkTargetIsUntouched]' passed (0.004 seconds).
+Test Case '-[ExplorerCoreTests.FinderColorTests testReadsModernMultipleColorsAndLegacyLabels]' started.
+Test Case '-[ExplorerCoreTests.FinderColorTests testReadsModernMultipleColorsAndLegacyLabels]' passed (0.001 seconds).
+Test Case '-[ExplorerCoreTests.FinderColorTests testUndoRefusesTagsChangedElsewhere]' started.
+Test Case '-[ExplorerCoreTests.FinderColorTests testUndoRefusesTagsChangedElsewhere]' passed (0.002 seconds).
+Test Suite 'FinderColorTests' passed at 2026-11-28 15:24:32.052.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.032 (0.033) seconds
+Test Suite 'GroupingTests' started at 2026-11-28 15:24:32.052.
+Test Case '-[ExplorerCoreTests.GroupingTests testCreatedDateIsSeparateFromModificationAndCanSort]' started.
+Test Case '-[ExplorerCoreTests.GroupingTests testCreatedDateIsSeparateFromModificationAndCanSort]' passed (0.000 seconds).
+Test Case '-[ExplorerCoreTests.GroupingTests testDateBucketsAcrossNewYearAndDaylightSaving]' started.
+Test Case '-[ExplorerCoreTests.GroupingTests testDateBucketsAcrossNewYearAndDaylightSaving]' passed (0.000 seconds).
+Test Case '-[ExplorerCoreTests.GroupingTests testDateBucketsUseCalendarBoundariesAndPlaceUnknownLast]' started.
+Test Case '-[ExplorerCoreTests.GroupingTests testDateBucketsUseCalendarBoundariesAndPlaceUnknownLast]' passed (0.000 seconds).
+Test Case '-[ExplorerCoreTests.GroupingTests testDisplayMappingExcludesHeadersAndCollapsedFiles]' started.
+Test Case '-[ExplorerCoreTests.GroupingTests testDisplayMappingExcludesHeadersAndCollapsedFiles]' passed (0.000 seconds).
+Test Case '-[ExplorerCoreTests.GroupingTests testGroupAndSortAreIndependentAndNoItemsAreLost]' started.
+Test Case '-[ExplorerCoreTests.GroupingTests testGroupAndSortAreIndependentAndNoItemsAreLost]' passed (0.000 seconds).
+Test Case '-[ExplorerCoreTests.GroupingTests testNameBucketsAndHiddenFilter]' started.
+Test Case '-[ExplorerCoreTests.GroupingTests testNameBucketsAndHiddenFilter]' passed (0.000 seconds).
+Test Case '-[ExplorerCoreTests.GroupingTests testPresentationPersistenceAndOlderSessionMigration]' started.
+Test Case '-[ExplorerCoreTests.GroupingTests testPresentationPersistenceAndOlderSessionMigration]' passed (0.001 seconds).
+Test Case '-[ExplorerCoreTests.GroupingTests testSizeGroupBoundariesAndUnspecified]' started.
+Test Case '-[ExplorerCoreTests.GroupingTests testSizeGroupBoundariesAndUnspecified]' passed (0.000 seconds).
+Test Suite 'GroupingTests' passed at 2026-11-28 15:24:32.055.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Suite 'MidOperationCrashTests' started at 2026-11-28 15:24:32.055.
+Test Case '-[ExplorerCoreTests.MidOperationCrashTests testCrashChild]' started.
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerCoreTests/MidOperationCrashTests.swift:143: -[ExplorerCoreTests.MidOperationCrashTests testCrashChild] : Test skipped - Subprocess entry only
+Test Case '-[ExplorerCoreTests.MidOperationCrashTests testCrashChild]' skipped (0.000 seconds).
+Test Case '-[ExplorerCoreTests.MidOperationCrashTests testSIGKILLDuringPartialWritesBatchAndLaterUndoThenIndependentRecovery]' started.
+Test Case '-[ExplorerCoreTests.MidOperationCrashTests testSIGKILLDuringPartialWritesBatchAndLaterUndoThenIndependentRecovery]' passed (3.192 seconds).
+Test Suite 'MidOperationCrashTests' passed at 2026-11-28 15:24:35.248.
+	 Executed 2 tests, with 1 test skipped and 0 failures (0 unexpected) in 3.193 (3.193) seconds
+Test Suite 'NavigationTests' started at 2026-11-28 15:24:35.248.
+Test Case '-[ExplorerCoreTests.NavigationTests testHistoryAvoidsDuplicatesAndStopsAtRoot]' started.
+Test Case '-[ExplorerCoreTests.NavigationTests testHistoryAvoidsDuplicatesAndStopsAtRoot]' passed (0.000 seconds).
+Test Case '-[ExplorerCoreTests.NavigationTests testHistoryBranchesAfterBack]' started.
+Test Case '-[ExplorerCoreTests.NavigationTests testHistoryBranchesAfterBack]' passed (0.000 seconds).
+Test Case '-[ExplorerCoreTests.NavigationTests testHistoryIsBounded]' started.
+Test Case '-[ExplorerCoreTests.NavigationTests testHistoryIsBounded]' passed (0.001 seconds).
+Test Case '-[ExplorerCoreTests.NavigationTests testPathResolution]' started.
+Test Case '-[ExplorerCoreTests.NavigationTests testPathResolution]' passed (0.001 seconds).
+Test Suite 'NavigationTests' passed at 2026-11-28 15:24:35.251.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'PresentationTests' started at 2026-11-28 15:24:35.251.
+Test Case '-[ExplorerCoreTests.PresentationTests testDeduplicationAndLexicalPathNormalization]' started.
+Test Case '-[ExplorerCoreTests.PresentationTests testDeduplicationAndLexicalPathNormalization]' passed (0.000 seconds).
+Test Case '-[ExplorerCoreTests.PresentationTests testDropRunsThroughConflictResolutionAndUndo]' started.
+Test Case '-[ExplorerCoreTests.PresentationTests testDropRunsThroughConflictResolutionAndUndo]' passed (0.011 seconds).
+Test Case '-[ExplorerCoreTests.PresentationTests testInternalMoveAndExternalCopyDefaults]' started.
+Test Case '-[ExplorerCoreTests.PresentationTests testInternalMoveAndExternalCopyDefaults]' passed (0.000 seconds).
+Test Case '-[ExplorerCoreTests.PresentationTests testRejectsSelfDescendantRootAndNonFileURLs]' started.
+Test Case '-[ExplorerCoreTests.PresentationTests testRejectsSelfDescendantRootAndNonFileURLs]' passed (0.000 seconds).
+Test Case '-[ExplorerCoreTests.PresentationTests testSameFolderCopyAllowedButNoOpMoveRejected]' started.
+Test Case '-[ExplorerCoreTests.PresentationTests testSameFolderCopyAllowedButNoOpMoveRejected]' passed (0.000 seconds).
+Test Case '-[ExplorerCoreTests.PresentationTests testThumbnailCacheInvalidatesByContentMetadataAndResolution]' started.
+Test Case '-[ExplorerCoreTests.PresentationTests testThumbnailCacheInvalidatesByContentMetadataAndResolution]' passed (0.000 seconds).
+Test Case '-[ExplorerCoreTests.PresentationTests testUnsupportedActionIsRejectedInsteadOfSilentlyChangingIntent]' started.
+Test Case '-[ExplorerCoreTests.PresentationTests testUnsupportedActionIsRejectedInsteadOfSilentlyChangingIntent]' passed (0.000 seconds).
+Test Suite 'PresentationTests' passed at 2026-11-28 15:24:35.264.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.012 (0.013) seconds
+Test Suite 'RecoveryFailureTests' started at 2026-11-28 15:24:35.264.
+Test Case '-[ExplorerCoreTests.RecoveryFailureTests testCancellationWithSafetyCopiesRemainsCancellationAfterSafeRollback]' started.
+Test Case '-[ExplorerCoreTests.RecoveryFailureTests testCancellationWithSafetyCopiesRemainsCancellationAfterSafeRollback]' passed (0.032 seconds).
+Test Case '-[ExplorerCoreTests.RecoveryFailureTests testExportPermissionDeniedPreservesCopiesAndProvidesBothLocations]' started.
+Test Case '-[ExplorerCoreTests.RecoveryFailureTests testExportPermissionDeniedPreservesCopiesAndProvidesBothLocations]' passed (0.007 seconds).
+Test Case '-[ExplorerCoreTests.RecoveryFailureTests testMalformedMissingAndUnsafeRecordsNeverRemoveSavedOrExternalData]' started.
+Test Case '-[ExplorerCoreTests.RecoveryFailureTests testMalformedMissingAndUnsafeRecordsNeverRemoveSavedOrExternalData]' passed (0.036 seconds).
+Test Case '-[ExplorerCoreTests.RecoveryFailureTests testSafetyDirectoryPermissionDeniedStopsBeforeMoveOrTrash]' started.
+Test Case '-[ExplorerCoreTests.RecoveryFailureTests testSafetyDirectoryPermissionDeniedStopsBeforeMoveOrTrash]' passed (0.007 seconds).
+Test Suite 'RecoveryFailureTests' passed at 2026-11-28 15:24:35.347.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.082 (0.083) seconds
+Test Suite 'RecoveryVolumeTests' started at 2026-11-28 15:24:35.347.
+Test Case '-[ExplorerCoreTests.RecoveryVolumeTests testRealENOSPCWithSafetyCopiesAndExport]' started.
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerCoreTests/RecoveryVolumeTests.swift:10: -[ExplorerCoreTests.RecoveryVolumeTests testRealENOSPCWithSafetyCopiesAndExport] : Test skipped - Requires the dedicated bounded image
+Test Case '-[ExplorerCoreTests.RecoveryVolumeTests testRealENOSPCWithSafetyCopiesAndExport]' skipped (0.000 seconds).
+Test Suite 'RecoveryVolumeTests' passed at 2026-11-28 15:24:35.347.
+	 Executed 1 test, with 1 test skipped and 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'StorageTests' started at 2026-11-28 15:24:35.347.
+Test Case '-[ExplorerCoreTests.StorageTests testCapacityUnknownFullLowSpaceAndInvalidValues]' started.
+Test Case '-[ExplorerCoreTests.StorageTests testCapacityUnknownFullLowSpaceAndInvalidValues]' passed (0.000 seconds).
+Test Case '-[ExplorerCoreTests.StorageTests testCloudVolumesAreNotShownTwiceAndKeepQuotaUnknown]' started.
+Test Case '-[ExplorerCoreTests.StorageTests testCloudVolumesAreNotShownTwiceAndKeepQuotaUnknown]' passed (0.000 seconds).
+Test Case '-[ExplorerCoreTests.StorageTests testGoogleDriveAccountsKnownFoldersAndProviderRoots]' started.
+Test Case '-[ExplorerCoreTests.StorageTests testGoogleDriveAccountsKnownFoldersAndProviderRoots]' passed (0.003 seconds).
+Test Case '-[ExplorerCoreTests.StorageTests testOverviewSessionRestorationAndPathEntry]' started.
+Test Case '-[ExplorerCoreTests.StorageTests testOverviewSessionRestorationAndPathEntry]' passed (0.001 seconds).
+Test Case '-[ExplorerCoreTests.StorageTests testVirtualLocationHistoryAndFilesystemRootStayDistinct]' started.
+Test Case '-[ExplorerCoreTests.StorageTests testVirtualLocationHistoryAndFilesystemRootStayDistinct]' passed (0.000 seconds).
+Test Case '-[ExplorerCoreTests.StorageTests testVirtualLocationsCannotBeDropDestinationsOrSources]' started.
+Test Case '-[ExplorerCoreTests.StorageTests testVirtualLocationsCannotBeDropDestinationsOrSources]' passed (0.000 seconds).
+Test Case '-[ExplorerCoreTests.StorageTests testVisibleVolumesExcludeSystemMountsAndDuplicates]' started.
+Test Case '-[ExplorerCoreTests.StorageTests testVisibleVolumesExcludeSystemMountsAndDuplicates]' passed (0.000 seconds).
+Test Suite 'StorageTests' passed at 2026-11-28 15:24:35.353.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.005 (0.005) seconds
+Test Suite 'TabPlacementTests' started at 2026-11-28 15:24:35.353.
+Test Case '-[ExplorerCoreTests.TabPlacementTests testDropsAtBothEndsAndAcrossNeighbours]' started.
+Test Case '-[ExplorerCoreTests.TabPlacementTests testDropsAtBothEndsAndAcrossNeighbours]' passed (0.000 seconds).
+Test Case '-[ExplorerCoreTests.TabPlacementTests testDropsOnEitherSideOfSelfDoNotChangeOrder]' started.
+Test Case '-[ExplorerCoreTests.TabPlacementTests testDropsOnEitherSideOfSelfDoNotChangeOrder]' passed (0.000 seconds).
+Test Case '-[ExplorerCoreTests.TabPlacementTests testEverySlotPreservesIdentityAndRelativeOrderOfOtherTabs]' started.
+Test Case '-[ExplorerCoreTests.TabPlacementTests testEverySlotPreservesIdentityAndRelativeOrderOfOtherTabs]' passed (0.039 seconds).
+Test Case '-[ExplorerCoreTests.TabPlacementTests testInvalidAndStaleSlotsAreRejected]' started.
+Test Case '-[ExplorerCoreTests.TabPlacementTests testInvalidAndStaleSlotsAreRejected]' passed (0.000 seconds).
+Test Case '-[ExplorerCoreTests.TabPlacementTests testOnlyUnacceptedReleaseOutsideWindowDetaches]' started.
+Test Case '-[ExplorerCoreTests.TabPlacementTests testOnlyUnacceptedReleaseOutsideWindowDetaches]' passed (0.000 seconds).
+Test Suite 'TabPlacementTests' passed at 2026-11-28 15:24:35.392.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.039 (0.040) seconds
+Test Suite 'TransferIntegrityTests' started at 2026-11-28 15:24:35.392.
+Test Case '-[ExplorerCoreTests.TransferIntegrityTests testChangedStagingAfterValidationIsRetainedInsteadOfCleanedUp]' started.
+Test Case '-[ExplorerCoreTests.TransferIntegrityTests testChangedStagingAfterValidationIsRetainedInsteadOfCleanedUp]' passed (0.026 seconds).
+Test Case '-[ExplorerCoreTests.TransferIntegrityTests testChangedTrashItemIsRetainedIfOriginalPathWasRecreated]' started.
+Test Case '-[ExplorerCoreTests.TransferIntegrityTests testChangedTrashItemIsRetainedIfOriginalPathWasRecreated]' passed (0.012 seconds).
+Test Case '-[ExplorerCoreTests.TransferIntegrityTests testCorruptedTransferIsRejectedBeforeTrashAndKeepsBothOriginals]' started.
+Test Case '-[ExplorerCoreTests.TransferIntegrityTests testCorruptedTransferIsRejectedBeforeTrashAndKeepsBothOriginals]' passed (0.031 seconds).
+Test Case '-[ExplorerCoreTests.TransferIntegrityTests testCrossVolumeSourceUpdateBeforeTrashStopsAndRestoresOldDestination]' started.
+Test Case '-[ExplorerCoreTests.TransferIntegrityTests testCrossVolumeSourceUpdateBeforeTrashStopsAndRestoresOldDestination]' passed (0.030 seconds).
+Test Case '-[ExplorerCoreTests.TransferIntegrityTests testDestinationAppearingAfterValidationIsNeverOverwrittenOrFollowed]' started.
+Test Case '-[ExplorerCoreTests.TransferIntegrityTests testDestinationAppearingAfterValidationIsNeverOverwrittenOrFollowed]' passed (0.032 seconds).
+Test Case '-[ExplorerCoreTests.TransferIntegrityTests testDirectoryContentsAndSymbolicLinksMustMatchBeforeAnyReplacement]' started.
+Test Case '-[ExplorerCoreTests.TransferIntegrityTests testDirectoryContentsAndSymbolicLinksMustMatchBeforeAnyReplacement]' passed (0.069 seconds).
+Test Case '-[ExplorerCoreTests.TransferIntegrityTests testLargeTransferValidationCost]' started.
+Test Case '-[ExplorerCoreTests.TransferIntegrityTests testLargeTransferValidationCost]' passed (0.580 seconds).
+Test Case '-[ExplorerCoreTests.TransferIntegrityTests testModifiedSourceKeepsTheCompletedSnapshotInsteadOfDeletingIt]' started.
+Test Case '-[ExplorerCoreTests.TransferIntegrityTests testModifiedSourceKeepsTheCompletedSnapshotInsteadOfDeletingIt]' passed (0.016 seconds).
+Test Case '-[ExplorerCoreTests.TransferIntegrityTests testReplacingDestinationChangedAfterValidationIsReturnedAndNeverPublishedOver]' started.
+Test Case '-[ExplorerCoreTests.TransferIntegrityTests testReplacingDestinationChangedAfterValidationIsReturnedAndNeverPublishedOver]' passed (0.044 seconds).
+Test Case '-[ExplorerCoreTests.TransferIntegrityTests testRollbackBackupChangedAfterValidationIsNotLostOrUsedAsSuccess]' started.
+Test Case '-[ExplorerCoreTests.TransferIntegrityTests testRollbackBackupChangedAfterValidationIsNotLostOrUsedAsSuccess]' passed (0.029 seconds).
+Test Case '-[ExplorerCoreTests.TransferIntegrityTests testSourceReplacedAfterMoveValidationIsDetectedAndAllVersionsRemain]' started.
+Test Case '-[ExplorerCoreTests.TransferIntegrityTests testSourceReplacedAfterMoveValidationIsDetectedAndAllVersionsRemain]' passed (0.044 seconds).
+Test Case '-[ExplorerCoreTests.TransferIntegrityTests testTrashRejectsLateExternalUpdateAndRestoresItWithoutOverwriting]' started.
+Test Case '-[ExplorerCoreTests.TransferIntegrityTests testTrashRejectsLateExternalUpdateAndRestoresItWithoutOverwriting]' passed (0.011 seconds).
+Test Case '-[ExplorerCoreTests.TransferIntegrityTests testUndoRestoreDetectsChangeAfterValidationWithoutAdoptingIt]' started.
+Test Case '-[ExplorerCoreTests.TransferIntegrityTests testUndoRestoreDetectsChangeAfterValidationWithoutAdoptingIt]' passed (0.027 seconds).
+Test Case '-[ExplorerCoreTests.TransferIntegrityTests testUndoTrashDoesNotAdoptAnUpdateAfterItsLastValidation]' started.
+Test Case '-[ExplorerCoreTests.TransferIntegrityTests testUndoTrashDoesNotAdoptAnUpdateAfterItsLastValidation]' passed (0.027 seconds).
+Test Suite 'TransferIntegrityTests' passed at 2026-11-28 15:24:36.370.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.976 (0.977) seconds
+Test Suite 'TransferVolumeTests' started at 2026-11-28 15:24:36.370.
+Test Case '-[ExplorerCoreTests.TransferVolumeTests testTransferFailuresOnDedicatedVolume]' started.
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerCoreTests/TransferVolumeTests.swift:10: -[ExplorerCoreTests.TransferVolumeTests testTransferFailuresOnDedicatedVolume] : Test skipped - Set EXPLORER_P0_TEST_MOUNT to run the dedicated image test
+Test Case '-[ExplorerCoreTests.TransferVolumeTests testTransferFailuresOnDedicatedVolume]' skipped (0.000 seconds).
+Test Suite 'TransferVolumeTests' passed at 2026-11-28 15:24:36.371.
+	 Executed 1 test, with 1 test skipped and 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'WorkspaceModelTests' started at 2026-11-28 15:24:36.371.
+Test Case '-[ExplorerCoreTests.WorkspaceModelTests testDualPaneSessionRetainsSeparateTabsModesAndActivePane]' started.
+Test Case '-[ExplorerCoreTests.WorkspaceModelTests testDualPaneSessionRetainsSeparateTabsModesAndActivePane]' passed (0.000 seconds).
+Test Case '-[ExplorerCoreTests.WorkspaceModelTests testFavoritesDeduplicateReorderAndPersistAnEmptyList]' started.
+Test Case '-[ExplorerCoreTests.WorkspaceModelTests testFavoritesDeduplicateReorderAndPersistAnEmptyList]' passed (0.000 seconds).
+Test Case '-[ExplorerCoreTests.WorkspaceModelTests testFavoritesSanitizeDuplicateIDsAndPaths]' started.
+Test Case '-[ExplorerCoreTests.WorkspaceModelTests testFavoritesSanitizeDuplicateIDsAndPaths]' passed (0.000 seconds).
+Test Case '-[ExplorerCoreTests.WorkspaceModelTests testSessionSanitizesPathsAndKeepsModesAligned]' started.
+Test Case '-[ExplorerCoreTests.WorkspaceModelTests testSessionSanitizesPathsAndKeepsModesAligned]' passed (0.000 seconds).
+Test Suite 'WorkspaceModelTests' passed at 2026-11-28 15:24:36.372.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'ExplorerCoreTests.xctest' passed at 2026-11-28 15:24:36.372.
+	 Executed 122 tests, with 4 tests skipped and 0 failures (0 unexpected) in 21.397 (21.410) seconds
+Test Suite 'All tests' passed at 2026-11-28 15:24:36.372.
+	 Executed 122 tests, with 4 tests skipped and 0 failures (0 unexpected) in 21.397 (21.411) seconds
+10,000-file enumeration + natural sort: 1.050s
+SIGKILL safety: actual partial output 65536/4194304 bytes; sha256=00d69e5397db41ee08cf0626a0c67c37fc11b01f8b109eedb27502cb9788f782
+EVIDENCE safety: originalSHA256=22db7d9c24ad621f288c9fa0e0c942b6bccf813aee13aa1af4deb8417d427623, previousDestinationSHA256=8b1623d79d2251015510b2dee1e51b523e87e6a0c60593f979b10e7d346d52be, journal=["/private/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-mid-crash-1C2E1F97-C5C1-44E0-885E-5369676CB4A3/Journal/5E06A769-C9EF-4BEE-8C5C-EEBE899EFBBA/source-0": "00d69e5397db41ee08cf0626a0c67c37fc11b01f8b109eedb27502cb9788f782", "/private/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-mid-crash-1C2E1F97-C5C1-44E0-885E-5369676CB4A3/Journal/5E06A769-C9EF-4BEE-8C5C-EEBE899EFBBA/operation.json": "3f808cff2d43aa7373cad336c333a8e68b884e71028707be579db10d92dc2d50"], trash=[:]
+SIGKILL safety: independent restart verified; original, Trash, journal, private partial output and outside edits retained
+SIGKILL transfer: actual partial output 65536/4194304 bytes; sha256=f081ef2d81bd53f2ce5c83f80c7d8b028ab1c3b6c8887ff4e7744e1111fd822a
+EVIDENCE transfer: originalSHA256=919be92fed2a3db422975f79fe3a9aca7bf6bfecff2fd03496a1855e2aa0e486, previousDestinationSHA256=8b1623d79d2251015510b2dee1e51b523e87e6a0c60593f979b10e7d346d52be, journal=["/private/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-mid-crash-95CBA0C9-8C29-4028-AC12-DCB7B6639E2B/Journal/C92C4023-0BBF-415E-8E7A-44785FA53C3B/previous-destination": "8b1623d79d2251015510b2dee1e51b523e87e6a0c60593f979b10e7d346d52be", "/private/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-mid-crash-95CBA0C9-8C29-4028-AC12-DCB7B6639E2B/Journal/C92C4023-0BBF-415E-8E7A-44785FA53C3B/source-0": "919be92fed2a3db422975f79fe3a9aca7bf6bfecff2fd03496a1855e2aa0e486", "/private/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-mid-crash-95CBA0C9-8C29-4028-AC12-DCB7B6639E2B/Journal/C92C4023-0BBF-415E-8E7A-44785FA53C3B/operation.json": "20c04bf1aa767f62e6cfecdce7bfc40a62e9b83fad120446eba64b63eca31664"], trash=[:]
+SIGKILL transfer: independent restart verified; original, Trash, journal, private partial output and outside edits retained
+SIGKILL zip: actual partial output 524058/4194304 bytes; sha256=d9ab07405dbdba9debeb76c42ffae0b6906f23a5dd4fc2b4e64a914a5069e3b8
+EVIDENCE zip: originalSHA256=215a1ff5ec2568ba9ecb43027d9824baadcfdb6eac08062ee68da4e2ab61e63a, previousDestinationSHA256=8b1623d79d2251015510b2dee1e51b523e87e6a0c60593f979b10e7d346d52be, journal=["/private/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-mid-crash-B0F8519F-7F1B-459D-A365-A7684ACD006F/Journal/2B423C7B-251E-45A3-AE9B-2B2AC2E9142E/operation.json": "326ea0e8255edabaf8428c405d6029beca2a983819dc33c426d341fea5cc6528", "/private/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-mid-crash-B0F8519F-7F1B-459D-A365-A7684ACD006F/Journal/2B423C7B-251E-45A3-AE9B-2B2AC2E9142E/source-0": "22f7dfd358f96ccd9cbf51b33712d71c8211e11ebea467de4a5180f64c6098f2", "/private/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-mid-crash-B0F8519F-7F1B-459D-A365-A7684ACD006F/Journal/2B423C7B-251E-45A3-AE9B-2B2AC2E9142E/previous-destination/old.txt": "95d2b126036e95dc90dc908928211716aab2f51e67ba61dea738fe03aa89f8b2"], trash=[:]
+SIGKILL zip: independent restart verified; original, Trash, journal, private partial output and outside edits retained
+ZIP parent-only SIGKILL: tar completed valid archive without a signal; output remained unpublished
+SIGKILL zip-parent-only: observed partial output 130962/4194304 bytes before parent death
+EVIDENCE zip-parent-only: originalSHA256=3983d06db4381adc76f76ff8fa9af5750d8a59f1108dc5323645b9137e44ed57, previousDestinationSHA256=8b1623d79d2251015510b2dee1e51b523e87e6a0c60593f979b10e7d346d52be, journal=["/private/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-mid-crash-05289149-40CF-4973-99E6-2445AE87766A/Journal/BD9A6FE8-5DB1-4B61-960A-099D94E773BB/previous-destination/old.txt": "95d2b126036e95dc90dc908928211716aab2f51e67ba61dea738fe03aa89f8b2", "/private/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-mid-crash-05289149-40CF-4973-99E6-2445AE87766A/Journal/BD9A6FE8-5DB1-4B61-960A-099D94E773BB/source-0": "380a21b19daaa2943b0d3d149260c6ad9f5483f079b9bbbb75493160d11925aa", "/private/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-mid-crash-05289149-40CF-4973-99E6-2445AE87766A/Journal/BD9A6FE8-5DB1-4B61-960A-099D94E773BB/operation.json": "423377acde7e0da0ceaadc157609826f481fd75fb171cba8bc928d82f708bec5"], trash=[:]
+SIGKILL zip-parent-only: independent restart verified; original, Trash, journal, private partial output and outside edits retained
+EVIDENCE batch: originalSHA256=f71cde86926dc11241e9bc9b7280056d757d529359d85720362a4c24d0644051, previousDestinationSHA256=8b1623d79d2251015510b2dee1e51b523e87e6a0c60593f979b10e7d346d52be, journal=["/private/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-mid-crash-34040516-F927-4CF9-9264-C970BD2E5AEA/Journal/4EC1247D-A963-40C9-A23A-44EE50E87944/source-0": "b75998421ec1ba5b466f9defc14a87d4629552434409b594b31f6e691088d7f2", "/private/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-mid-crash-34040516-F927-4CF9-9264-C970BD2E5AEA/Journal/4EC1247D-A963-40C9-A23A-44EE50E87944/operation.json": "a4f19ccc520fba06952fed15330647c0ea529971a06e7c043def85c1a5a4c537", "/private/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-mid-crash-34040516-F927-4CF9-9264-C970BD2E5AEA/Journal/4EC1247D-A963-40C9-A23A-44EE50E87944/previous-destination": "527150d74f0fb566dbb881fb9f6de87958cd7e57e7cce9fa64aeeda5031c268e"], trash=["/private/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-mid-crash-34040516-F927-4CF9-9264-C970BD2E5AEA/Trash/0E697C02-0C4E-4B27-AE88-8B63F3E25B90": "527150d74f0fb566dbb881fb9f6de87958cd7e57e7cce9fa64aeeda5031c268e", "/private/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-mid-crash-34040516-F927-4CF9-9264-C970BD2E5AEA/Trash/7A4A3CCC-A8B0-47C3-942A-662CD43FB445": "8b1623d79d2251015510b2dee1e51b523e87e6a0c60593f979b10e7d346d52be"]
+SIGKILL batch: independent restart verified; original, Trash, journal, private partial output and outside edits retained
+EVIDENCE undo: originalSHA256=f0ddfeb72335f201125628e1912fd5af51893289a7300b39517871ca87a410af, previousDestinationSHA256=8b1623d79d2251015510b2dee1e51b523e87e6a0c60593f979b10e7d346d52be, journal=["/private/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-mid-crash-CA931357-1DC1-4344-ABFD-D71502CF8AC8/Journal/8EB0D1CE-BA28-4A6C-9769-70F514AA91FC/source-0": "8b1623d79d2251015510b2dee1e51b523e87e6a0c60593f979b10e7d346d52be", "/private/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-mid-crash-CA931357-1DC1-4344-ABFD-D71502CF8AC8/Journal/8EB0D1CE-BA28-4A6C-9769-70F514AA91FC/operation.json": "c97de8c83363655d2dd64be31ad989a523a37e43072013d270de12b92ea2714a"], trash=["/private/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-mid-crash-CA931357-1DC1-4344-ABFD-D71502CF8AC8/Trash/4FAF2907-47C8-4CE1-9299-5652216B8236": "8b1623d79d2251015510b2dee1e51b523e87e6a0c60593f979b10e7d346d52be", "/private/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-mid-crash-CA931357-1DC1-4344-ABFD-D71502CF8AC8/Trash/66C4D240-C5DC-4CD1-A312-71D9397FFC9E": "f0ddfeb72335f201125628e1912fd5af51893289a7300b39517871ca87a410af"]
+SIGKILL undo: independent restart verified; original, Trash, journal, private partial output and outside edits retained
+INTEGRITY_TIMING bytes=67108864 rawFileManager=0.000217333 seconds checkedEngineWithRecovery=0.436536584 seconds sha256=fa0d5d83ff442b30cc090ea517e8ace9b332bf0af28b4734c4eab83651c2d8c1
+Test Suite 'All tests' started at 2026-11-28 15:24:36.576.
+Test Suite 'All tests' passed at 2026-11-28 15:24:36.577.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite LocalizationTests started.
+◇ Suite TabHitTestingTests started.
+◇ Suite RecoveryPresentationTests started.
+◇ Suite FileOperationStatusTests started.
+◇ Suite UpdateTests started.
+◇ Suite IndependentReleaseTests started.
+◇ Suite ContextActionsTests started.
+◇ Suite PreferencesTests started.
+◇ Suite SearchInteractionTests started.
+◇ Suite ExternalApplicationsTests started.
+◇ Suite SearchHighlightTests started.
+◇ Test translatedColumnsRetainSortAndCommandIdentifiers() started.
+◇ Test windowLayoutRemainsEnabledWhileTabViewsRejectWindowDragging() started.
+◇ Test closeButtonsAndEmptyTitlebarSpaceHaveSeparateTargets() started.
+◇ Test firstSecondAndThirdTabsHitTheirBodiesIncludingLabelsAndIcons() started.
+◇ Test hitTestingFollowsReorderedAndHorizontallyScrolledTabs() started.
+◇ Test mismatchedTransferHasJapaneseExplanationAndLiteralRecoveryPaths() started.
+◇ Test nativeAccessoryTabHitsStaySeparateFromWindowControls() started.
+◇ Test japaneseAndEnglishOutcomesKeepCountsAndOperationIdentifiers() started.
+◇ Test conflictButtonsRetainSafeDefaultAndActionOrderInBothLanguages() started.
+◇ Test sourceConfigurationUsesIndependentIdentityAndManualReleases() started.
+◇ Test japanesePresentationResourcesPreserveFormatArguments() started.
+◇ Test openWithIntersectsHandlersAndMarksOnlyASharedDefault() started.
+◇ Test fileMenus() started.
+◇ Test propertiesPassesLiteralPathsAsData() started.
+◇ Test terminalStatusReflectsFailureCancellationAndPartialResults() started.
+◇ Test actualFilesystemPermissionFailureIsJapaneseAndPreservesLiteralPaths() started.
+◇ Test updateRelaunchWaitsUntilSafeAndResumesExactlyOnce() started.
+◇ Test preferencesPersistAndStartupRetainsTheSavedWorkspace() started.
+◇ Test scopeSwitchingAndCloseKeepSearchBoundToItsTab() started.
+◇ Test matchesKeepOriginalUnicodeRangesAndFindEveryOccurrence() started.
+◇ Test developmentDemoAndMalformedFeedsCannotStartUpdates() started.
+◇ Test contentSearchPreservesFileIdentityAndRestoresFolderPresentation() started.
+◇ Test clearCancelsPendingSearchAndRestoresFolderSelection() started.
+◇ Test migrationPreservesUserChoicesAndDoesNotRepeat() started.
+◇ Test applicationPreferencesPersistResetAndKeepMissingChoice() started.
+◇ Test folderLinkRevealsItsOwnResultInsteadOfTheSelectedResult(_:) started.
+◇ Test shortcutReplacementKeepsTheOldBindingOnConflictAndDisableReleasesIt() started.
+◇ Test reusedIconsClearBothFilenameAndLocationHighlights() started.
+◇ Test terminalTargetsFolderOrContainingFolderWithoutChangingPath() started.
+◇ Test corruptedOrUnsafeBindingsFallBackToCommandE() started.
+◇ Test editorRecognizesCodeConfigurationAndExtensionlessText() started.
+◇ Test paletteDispatchesTheSelectedActionAndPreservesDisabledStates() started.
+◇ Test case passing 1 argument mode → .details to folderLinkRevealsItsOwnResultInsteadOfTheSelectedResult(_:) started.
+◇ Test case passing 1 argument mode → .content to folderLinkRevealsItsOwnResultInsteadOfTheSelectedResult(_:) started.
+◇ Test case passing 1 argument mode → .small to folderLinkRevealsItsOwnResultInsteadOfTheSelectedResult(_:) started.
+2026-11-28 15:24:37.099 swiftpm-testing-helper[29393:1073869] Connection Invalid error for service com.apple.hiservices-xpcservice.
+2026-11-28 15:24:37.099 swiftpm-testing-helper[29393:1073859] Error received in message reply handler: Connection invalid
+✔ Test mismatchedTransferHasJapaneseExplanationAndLiteralRecoveryPaths() passed after 0.416 seconds.
+✔ Test translatedColumnsRetainSortAndCommandIdentifiers() passed after 0.419 seconds.
+✔ Test closeButtonsAndEmptyTitlebarSpaceHaveSeparateTargets() passed after 0.419 seconds.
+✔ Test firstSecondAndThirdTabsHitTheirBodiesIncludingLabelsAndIcons() passed after 0.419 seconds.
+✔ Test windowLayoutRemainsEnabledWhileTabViewsRejectWindowDragging() passed after 0.419 seconds.
+✔ Test hitTestingFollowsReorderedAndHorizontallyScrolledTabs() passed after 0.424 seconds.
+✔ Test nativeAccessoryTabHitsStaySeparateFromWindowControls() passed after 0.435 seconds.
+✔ Suite TabHitTestingTests passed after 0.435 seconds.
+✔ Test actualFilesystemPermissionFailureIsJapaneseAndPreservesLiteralPaths() passed after 0.443 seconds.
+✔ Test sourceConfigurationUsesIndependentIdentityAndManualReleases() passed after 0.449 seconds.
+✔ Test japanesePresentationResourcesPreserveFormatArguments() passed after 0.449 seconds.
+✔ Test propertiesPassesLiteralPathsAsData() passed after 0.449 seconds.
+✔ Test japaneseAndEnglishOutcomesKeepCountsAndOperationIdentifiers() passed after 0.449 seconds.
+✔ Test openWithIntersectsHandlersAndMarksOnlyASharedDefault() passed after 0.449 seconds.
+✔ Test conflictButtonsRetainSafeDefaultAndActionOrderInBothLanguages() passed after 0.449 seconds.
+✔ Test preferencesPersistAndStartupRetainsTheSavedWorkspace() passed after 0.449 seconds.
+✔ Test applicationPreferencesPersistResetAndKeepMissingChoice() passed after 0.448 seconds.
+✔ Test updateRelaunchWaitsUntilSafeAndResumesExactlyOnce() passed after 0.449 seconds.
+✔ Test matchesKeepOriginalUnicodeRangesAndFindEveryOccurrence() passed after 0.449 seconds.
+✔ Test developmentDemoAndMalformedFeedsCannotStartUpdates() passed after 0.449 seconds.
+✔ Test shortcutReplacementKeepsTheOldBindingOnConflictAndDisableReleasesIt() passed after 0.449 seconds.
+✔ Test terminalStatusReflectsFailureCancellationAndPartialResults() passed after 0.449 seconds.
+✔ Test corruptedOrUnsafeBindingsFallBackToCommandE() passed after 0.449 seconds.
+✔ Test migrationPreservesUserChoicesAndDoesNotRepeat() passed after 0.449 seconds.
+✔ Test reusedIconsClearBothFilenameAndLocationHighlights() passed after 0.448 seconds.
+✔ Test paletteDispatchesTheSelectedActionAndPreservesDisabledStates() passed after 0.448 seconds.
+✔ Suite IndependentReleaseTests passed after 0.449 seconds.
+✔ Suite LocalizationTests passed after 0.449 seconds.
+✔ Test terminalTargetsFolderOrContainingFolderWithoutChangingPath() passed after 0.449 seconds.
+✔ Test editorRecognizesCodeConfigurationAndExtensionlessText() passed after 0.448 seconds.
+✔ Suite RecoveryPresentationTests passed after 0.449 seconds.
+✔ Suite PreferencesTests passed after 0.449 seconds.
+✔ Suite FileOperationStatusTests passed after 0.449 seconds.
+✔ Suite UpdateTests passed after 0.449 seconds.
+✔ Suite SearchHighlightTests passed after 0.449 seconds.
+✔ Suite ExternalApplicationsTests passed after 0.449 seconds.
+✔ Test fileMenus() passed after 0.539 seconds.
+✔ Suite ContextActionsTests passed after 0.540 seconds.
+✔ Test clearCancelsPendingSearchAndRestoresFolderSelection() passed after 0.584 seconds.
+sandbox_extension_issue_file failed for /private/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/Explorer-Search-F31E3537-AA3A-46B2-BAEC-3ABC17C075A4/Nested/report-copy.txt: 1 (Operation not permitted)
+sandbox_extension_issue_file failed for /private/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/Explorer-Search-F31E3537-AA3A-46B2-BAEC-3ABC17C075A4/report.txt: 1 (Operation not permitted)
+✔ Test folderLinkRevealsItsOwnResultInsteadOfTheSelectedResult(_:) with 3 test cases passed after 1.130 seconds.
+✔ Test contentSearchPreservesFileIdentityAndRestoresFolderPresentation() passed after 1.147 seconds.
+✔ Test scopeSwitchingAndCloseKeepSearchBoundToItsTab() passed after 1.166 seconds.
+✔ Suite SearchInteractionTests passed after 1.166 seconds.
+✔ Test run with 32 tests in 11 suites passed after 1.166 seconds.

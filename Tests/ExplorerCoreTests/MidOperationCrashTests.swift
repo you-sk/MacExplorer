@@ -92,7 +92,7 @@ private final class StreamingZIP: @unchecked Sendable {
         process.standardInput = freezeWorker ? pipe.fileHandleForReading : FileHandle.standardInput
     }
     func started(_ process: Process, directory: URL) throws {
-        try Data(String(process.processIdentifier).utf8).write(to: root.appendingPathComponent("worker.pid"))
+        try Data(String(process.processIdentifier).utf8).write(to: root.appendingPathComponent("worker.pid"), options: .atomic)
         if freezeWorker {
             try pipe.fileHandleForReading.close()
             let archive = try FileHandle(forReadingFrom: root.appendingPathComponent("Source/archive.zip"))
@@ -274,11 +274,19 @@ final class MidOperationCrashTests: XCTestCase {
             do {
                 if let input {
                     try input.fileHandleForReading.close()
-                    try await wait(process, until: { fm.fileExists(atPath: root.appendingPathComponent("worker.pid").path) })
+                    try await wait(process, until: {
+                        guard let value = try? String(contentsOf: root.appendingPathComponent("worker.pid"), encoding: .utf8),
+                              let pid = Int32(value) else { return false }
+                        return pid > 1
+                    })
                     let zip = try Data(contentsOf: root.appendingPathComponent("Source/archive.zip"))
                     try writeStream(Data(zip.prefix(512 * 1024)), to: input.fileHandleForWriting)
                 }
-                try await wait(process, until: { fm.fileExists(atPath: root.appendingPathComponent("ready.json").path) })
+                try await wait(process, until: {
+                    guard let data = try? Data(contentsOf: root.appendingPathComponent("ready.json")),
+                          let marker = (try? JSONSerialization.jsonObject(with: data)) as? [String: String] else { return false }
+                    return marker["pid"] == String(process.processIdentifier)
+                })
             } catch {
                 XCTFail("\(kind): \(try String(contentsOf: root.appendingPathComponent("child.log"), encoding: .utf8))")
                 throw error

@@ -112,3 +112,10 @@
 "Restoring the original tags also failed." = "Restoring the original tags also failed.";
 "Recovery files exported" = "Recovery files exported";
 "Recovery export failed" = "Recovery export failed";
+"The transferred data does not match the source. Review the saved files." = "The transferred data does not match the source. Review the saved files.";
+"An item changed while it was being moved. Review both locations." = "An item changed while it was being moved. Review both locations.";
+"An item changed while it was being sent to Trash. Review both locations." = "An item changed while it was being sent to Trash. Review both locations.";
+"Changed data was returned to its original location." = "Changed data was returned to its original location.";
+"Original location" = "Original location";
+"Changed item" = "Changed item";
+"%@ has changed since this operation was recorded. Check the reported locations before retrying." = "%@ has changed since this operation was recorded. Check the reported locations before retrying.";
