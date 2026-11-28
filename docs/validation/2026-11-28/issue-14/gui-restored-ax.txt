@@ -1,0 +1,132 @@
+Window: "Nested — MacExplorer", App: Issue14 Sidebar.
+0 標準ウインドウ Nested — MacExplorer, Secondary Actions: Raise
+	1 ボタン 戻る（⌘[ または ⌥←）
+	2 ボタン (disabled) 進む（⌘] または ⌥→）
+	3 ボタン 親フォルダ（⌘↑ または ⌥↑）
+	4 ボタン 再読み込み（⌘R または F5）
+	5 ボタン /
+	6 ボタン …, Help: フルパスを編集
+	7 イメージ 進む
+	8 ボタン Alpha, Help: /tmp/macexplorer-issue14-5osbn8k9/Alpha
+	9 イメージ 進む
+	10 ボタン Nested, Help: /tmp/macexplorer-issue14-5osbn8k9/Alpha/Nested
+	11 ボタン フォルダのパスを編集（⌘L）
+	12 テキストフィールド (settable) Nestedを検索
+	13 ボタン 検索
+	14 ボタン 新規, Help: 新規フォルダ（⇧⌘N または Ctrl+Shift+N）
+	15 ボタン (disabled) カット（⌘X または Ctrl+X）
+	16 ボタン (disabled) コピー（⌘C または Ctrl+C）
+	17 ボタン (disabled) Description: ペースト（⌘V または Ctrl+V）, Help: コピーした項目をペースト（⌘V または Ctrl+V）
+	18 ボタン (disabled) 名前を変更（F2）
+	19 ボタン (disabled) フォルダへ移動（⇧⌘M）
+	20 ボタン (disabled) ゴミ箱に入れる（Delete または ⌘Backspace）
+	21 ボタン (disabled) Description: 取り消す（⌘Z または Ctrl+Z）, Help: 取り消せる操作はありません
+	22 ボタン (disabled) 操作またはカットをキャンセル（Esc）
+	23 メニューボタン 並べ替え, Description: 並べ替えとグループ化
+	24 メニューボタン 表示, Description: 表示オプション
+	25 メニューボタン 検索オプション, Help: 現在のフォルダ・サブフォルダの検索と検索の停止
+	26 ボタン (disabled) クイックルック（スペース）
+	27 ボタン Description: 現在のフォルダをよく使う項目にピン留め, Help: 現在のフォルダをピン留め（⌘D）
+	28 ボタン 2ペイン表示を切り替え（⇧⌘D）
+	29 ボタン 隠しファイルを表示（⇧⌘.）
+	30 グループを分割
+		31 スクロール領域
+			32 アウトライン フォルダツリー
+				33 row (selectable, expanded) Value: お気に入り, Secondary Actions: Collapse
+					34 開閉用三角ボタン 1
+				35 row (selectable, expanded) Value: Home, Secondary Actions: Collapse, Description: 移動
+ピン
+					36 開閉用三角ボタン 1
+				37 row (selectable, expanded) Description: 移動, Value: Alpha, Secondary Actions: Collapse
+					38 開閉用三角ボタン 1
+				39 row (selected, expanded) Description: 移動, Value: Nested, Secondary Actions: Collapse
+					40 開閉用三角ボタン 1
+				41 row (selectable, collapsed) Description: 移動, Value: Deep, Secondary Actions: Expand
+					42 開閉用三角ボタン 0
+				43 row (selectable, expanded) Description: 移動, Value: Beta, Secondary Actions: Collapse
+					44 開閉用三角ボタン 1
+				45 row (selectable, collapsed) Description: 移動, Value: Child, Secondary Actions: Expand
+					46 開閉用三角ボタン 0
+				47 row (selectable, collapsed) Value: Projects, Secondary Actions: Expand, Description: 移動
+ピン
+					48 開閉用三角ボタン 0
+				49 row (selectable, collapsed) Value: Documents, Secondary Actions: Expand, Description: テキスト書類（塗りつぶし）
+ピン
+					50 開閉用三角ボタン 0
+				51 row (selectable, collapsed) Value: Pictures, Secondary Actions: Expand, Description: 写真
+ピン
+					52 開閉用三角ボタン 0
+				53 row (selectable, collapsed) Value: Downloads, Secondary Actions: Expand, Description: 丸下矢印
+ピン
+					54 開閉用三角ボタン 0
+				55 row (selectable, expanded) Description: コンピュータ, Value: このMac, Secondary Actions: Collapse
+					56 開閉用三角ボタン 1
+				57 row (selectable, collapsed) Description: 内蔵ハードドライブ, Value: Macintosh HD, Secondary Actions: Expand
+					58 開閉用三角ボタン 0
+				59 row (selectable, collapsed) Description: 外部ハード・ドライブ, Value: Studio SSD, Secondary Actions: Expand
+					60 開閉用三角ボタン 0
+				61 row (selectable, collapsed) Description: 外部ハード・ドライブ, Value: Archive, Secondary Actions: Expand
+					62 開閉用三角ボタン 0
+				63 row (selectable, expanded) Value: ネットワークの場所, Secondary Actions: Collapse
+					64 開閉用三角ボタン 1
+				65 row (selectable, collapsed) Description: 線で接続されたネットワークノード, Value: Shared Projects, Secondary Actions: Expand
+					66 開閉用三角ボタン 0
+				67 row (selectable, collapsed) Description: 曇り時々晴れ, Value: Google Drive, Secondary Actions: Expand
+					68 開閉用三角ボタン 0
+				69 row (selectable, collapsed) Description: 曇り時々晴れ, Value: OneDrive, Secondary Actions: Expand
+					70 開閉用三角ボタン 0
+		71 スプリッタ (disabled, settable, float) 210
+		72 スクロール領域
+			73 ひょう 現在のフォルダの項目
+				74 row (selectable)
+					75 セル
+						76 テキスト Deep
+						77 イメージ
+					78 セル
+						79 テキスト 2026/11/28 22:45
+					80 セル
+						81 テキスト フォルダ
+					82 セル
+						83 テキスト —
+				84 row (selectable)
+					85 セル
+						86 テキスト right-stays-here.txt
+						87 イメージ
+					88 セル
+						89 テキスト 2026/11/28 22:45
+					90 セル
+						91 テキスト TXTファイル
+					92 セル
+						93 テキスト 23 バイト
+				94 container
+					95 並べ替えボタン 名前
+					96 並べ替えボタン 更新日時
+					97 並べ替えボタン 種類
+					98 並べ替えボタン サイズ
+		99 text 2件 詳細
+	100 スクロール領域
+		101 ボタン Description: Nestedタブ、選択中, Help: Nested
+			102 イメージ 移動
+			103 テキスト Nested
+			104 ボタン Nestedタブを閉じる
+		105 ボタン Description: Projectsタブ, Help: Projects
+			106 イメージ 移動
+			107 テキスト Projects
+			108 ボタン Projectsタブを閉じる
+		109 ボタン Description: Picturesタブ, Help: Pictures
+			110 イメージ 移動
+			111 テキスト Pictures
+			112 ボタン Picturesタブを閉じる
+	113 ボタン 新規タブ（⌘T）
+	114 閉じるボタン
+	115 フルスクリーンボタン Help: このボタンにはウインドウを拡大する操作もあります, Secondary Actions: ウインドウを拡大
+	116 しまうボタン
+117 menu bar
+	118 Issue14 Sidebar
+	119 ファイル
+	120 編集
+	121 表示
+	122 移動
+	123 ウインドウ
+
+The focused UI element is 73 ひょう 現在のフォルダの項目
