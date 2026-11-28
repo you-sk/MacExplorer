@@ -28,7 +28,7 @@
 
 ## 現在の残件と推奨順序（2026-11-28）
 
-Issue #1・#2は専用ブランチ `codex/recovery-failures-ja` で実装・ローカル検証済み。実ENOSPC・権限拒否・破損/欠落記録の保全と日本語エラー、再試行成功を確認した。[検証記録](validation/2026-11-28/issues-1-2/README.md)を参照。以下の順序1・2の作業結果であり、次の中心は[Issue #3](https://github.com/you-sk/MacExplorer/issues/3)。GitHubへのpushとIssueのクローズはこの作業に含めていない。
+Issue #1・#2は専用ブランチ `codex/recovery-failures-ja` で実装・検証し、PR #7をmainへマージ済み。両Issueはクローズ済み。実ENOSPC・権限拒否・破損/欠落記録の保全と日本語エラー、再試行成功を確認した。[検証記録](validation/2026-11-28/issues-1-2/README.md)を参照。以下の順序1・2の作業結果。続いて `codex/crash-mid-operation` で[Issue #3](https://github.com/you-sk/MacExplorer/issues/3)の6シナリオを追加し、別プロセス回収までローカル検証済み（[記録](validation/2026-11-28/issue-3/README.md)）。Issue #3のpush・PR・クローズはまだ行っていない。次の中心はIssue #4の競合・転送内容照合。
 
 この節を最新の作業順序とする。下の初回監査表や過去の検証記録の「未実装」は、各記録の作成時点を示す。内容ハッシュと永続記録を再実装する必要はない。
 
@@ -69,4 +69,4 @@ Issue #1・#2は専用ブランチ `codex/recovery-failures-ja` で実装・ロ�
 
 ## 強制終了後の回収（2026-11-27）
 
-操作前の保全コピーと永続記録、起動時案内、新規フォルダへの書き出しを実装した。外部更新のある元パスには自動復元しない。方式、費用、SIGKILL試験の範囲と未検証項目は[CRASH-RECOVERY.md](CRASH-RECOVERY.md)を参照。電源断耐性、実別ボリュームの切断、展開中とコピー途中の強制終了は完了扱いにしない。2026-11-28に復旧画面の日本語表示と書き出しを実機で確認し、元データ不変・出力一致も照合した（[記録](validation/2026-11-28/recovery-ui/README.md)）。
+操作前の保全コピーと永続記録、起動時案内、新規フォルダへの書き出しを実装した。外部更新のある元パスには自動復元しない。方式、費用、SIGKILL試験の範囲と未検証項目は[CRASH-RECOVERY.md](CRASH-RECOVERY.md)を参照。電源断耐性、実別ボリュームの切断は保証対象外・未確認として残る。展開中・コピー途中の強制終了については、後続のIssue #3検証で対象の6シナリオを追加した。2026-11-28に復旧画面の日本語表示と書き出しを実機で確認し、元データ不変・出力一致も照合した（[記録](validation/2026-11-28/recovery-ui/README.md)）。

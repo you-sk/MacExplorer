@@ -1,6 +1,12 @@
 import Foundation
 import Darwin
 
+/// Internal fault injection only. The production engine never supplies these hooks.
+struct ZIPProcessHooks: Sendable {
+    let configure: @Sendable (Process) throws -> Void
+    let started: @Sendable (Process, URL) throws -> Void
+}
+
 /// Uses macOS's libarchive-backed bsdtar. No shell, extra installation, or
 /// password prompt; every output stays private until the engine commits it.
 enum ZIPArchives {
@@ -20,7 +26,7 @@ enum ZIPArchives {
                        "--null", "-T", list.path], directory: parent, workspace: workspace)
     }
 
-    static func extract(_ source: URL, to output: URL, workspace: URL) async throws {
+    static func extract(_ source: URL, to output: URL, workspace: URL, hooks: ZIPProcessHooks? = nil) async throws {
         let values = try source.resourceValues(forKeys: [.isRegularFileKey])
         guard values.isRegularFile == true else { throw FileOperationError("Choose a regular ZIP file to extract.") }
         let file = try FileHandle(forReadingFrom: source); defer { try? file.close() }
@@ -33,14 +39,14 @@ enum ZIPArchives {
         // through symlinks; absolute names are confined by stripping their root.
         try await run(["-x", "-f", source.path, "--no-same-owner", "--no-same-permissions",
                        "--no-mac-metadata", "--no-xattrs", "--no-acls", "--no-fflags", "--safe-writes"],
-                      directory: output, workspace: workspace)
+                      directory: output, workspace: workspace, hooks: hooks)
         guard try FileManager.default.attributesOfItem(atPath: output.path)[.type] as? FileAttributeType == .typeDirectory else {
             throw FileOperationError("The ZIP attempted to replace the extraction folder.")
         }
         try propagateQuarantine(from: source, to: output)
     }
 
-    private static func run(_ arguments: [String], directory: URL, workspace: URL) async throws {
+    private static func run(_ arguments: [String], directory: URL, workspace: URL, hooks: ZIPProcessHooks? = nil) async throws {
         try Task.checkCancellation()
         let log = workspace.appendingPathComponent("archive.log")
         FileManager.default.createFile(atPath: log.path, contents: nil)
@@ -50,8 +56,10 @@ enum ZIPArchives {
         process.environment = ["PATH": "/usr/bin:/bin", "LANG": "en_US.UTF-8", "COPYFILE_DISABLE": "1"]
         process.standardInput = FileHandle.nullDevice; process.standardOutput = FileHandle.nullDevice
         process.standardError = errors
+        try hooks?.configure(process)
         try process.run()
         do {
+            try hooks?.started(process, directory)
             while process.isRunning { try await Task.sleep(for: .milliseconds(50)) }
             try Task.checkCancellation()
         } catch {

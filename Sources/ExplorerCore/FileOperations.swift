@@ -75,6 +75,8 @@ public actor FileOperationEngine {
     private let volumeID: @Sendable (URL) throws -> UInt64
     private let afterTransferCommit: @Sendable (URL) throws -> Void
     private let recoveryDirectory: URL?
+    private let copyItem: @Sendable (URL, URL) throws -> Void
+    private let zipProcessHooks: ZIPProcessHooks?
     private let recoveryCheckpoint: @Sendable (String) throws -> Void
     private var busy = false
     private var history: [UndoRecord] = []
@@ -86,6 +88,8 @@ public actor FileOperationEngine {
         self.afterTransferCommit = { _ in }
         self.recoveryDirectory = recoveryDirectory
         self.recoveryCheckpoint = { _ in }
+        self.copyItem = { try FileManager().copyItem(at: $0, to: $1) }
+        self.zipProcessHooks = nil
     }
 
     // Deterministic fault injection for the commit/recovery boundary.
@@ -93,11 +97,15 @@ public actor FileOperationEngine {
          volumeID: @escaping @Sendable (URL) throws -> UInt64,
          afterTransferCommit: @escaping @Sendable (URL) throws -> Void,
          recoveryDirectory: URL? = nil,
-         recoveryCheckpoint: @escaping @Sendable (String) throws -> Void = { _ in }) {
+         recoveryCheckpoint: @escaping @Sendable (String) throws -> Void = { _ in },
+         copyItem: @escaping @Sendable (URL, URL) throws -> Void = { try FileManager().copyItem(at: $0, to: $1) },
+         zipProcessHooks: ZIPProcessHooks? = nil) {
         self.trashItem = trashItem; self.volumeID = volumeID
         self.afterTransferCommit = afterTransferCommit
         self.recoveryDirectory = recoveryDirectory
         self.recoveryCheckpoint = recoveryCheckpoint
+        self.copyItem = copyItem
+        self.zipProcessHooks = zipProcessHooks
     }
     public static func fileVolume(_ url: URL) throws -> UInt64 {
         let attributes = try FileManager().attributesOfItem(atPath: url.path)
@@ -286,7 +294,7 @@ public actor FileOperationEngine {
             let output = workspace.appendingPathComponent(extracting ? "contents" : "output.zip")
             for (source, original) in zip(sources, originals) { try requireUnchanged(source, original) }
             await progress(OperationProgress(title: title, item: destination.lastPathComponent, index: 1, total: 1))
-            if extracting { try await ZIPArchives.extract(sources[0], to: output, workspace: workspace) }
+            if extracting { try await ZIPArchives.extract(sources[0], to: output, workspace: workspace, hooks: zipProcessHooks) }
             else { try await ZIPArchives.compress(sources, to: output, workspace: workspace) }
             try Task.checkCancellation()
             for (source, original) in zip(sources, originals) { try requireUnchanged(source, original) }
@@ -401,7 +409,7 @@ public actor FileOperationEngine {
                                     destination: destination, replacing: replacing)
         do {
             if needsCopy {
-                try fm.copyItem(at: source, to: staging)
+                try copyItem(source, staging)
                 try recovery?.advance("staged")
                 try Task.checkCancellation()
                 // Refuse to commit a copy if the source changed during the copy.
@@ -481,7 +489,7 @@ public actor FileOperationEngine {
         do {
             let transaction = try RecoveryTransaction(root: recoveryDirectory, operation: operation,
                                                      sources: sources, destination: destination,
-                                                     checkpoint: recoveryCheckpoint)
+                                                     checkpoint: recoveryCheckpoint, copyItem: copyItem)
             for (index, source) in sources.enumerated() {
                 let expected = try snapshot(source)
                 let copy = try transaction.preserve(source, name: "source-\(index)")

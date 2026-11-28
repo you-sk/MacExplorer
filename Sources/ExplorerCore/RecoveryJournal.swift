@@ -101,9 +101,11 @@ final class RecoveryTransaction {
     private var entry: RecoveryJournal.Entry
     private let checkpoint: @Sendable (String) throws -> Void
     private let fm = FileManager()
+    private let copyItem: @Sendable (URL, URL) throws -> Void
 
     init(root: URL, operation: String, sources: [URL], destination: URL?,
-         checkpoint: @escaping @Sendable (String) throws -> Void) throws {
+         checkpoint: @escaping @Sendable (String) throws -> Void,
+         copyItem: @escaping @Sendable (URL, URL) throws -> Void = { try FileManager().copyItem(at: $0, to: $1) }) throws {
         let root = root.resolvingSymlinksInPath().standardizedFileURL
         // Do not let a recursive safety copy include its own recovery directory.
         for source in sources + (destination.map { [$0] } ?? []) {
@@ -117,6 +119,7 @@ final class RecoveryTransaction {
         entry = RecoveryJournal.Entry(id: id, operation: operation, sources: sources,
                                       destination: destination, created: Date(), phase: "prepared", savedItems: [])
         self.checkpoint = checkpoint
+        self.copyItem = copyItem
         try fm.createDirectory(at: directory, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
         try save()
         try checkpoint(entry.phase)
@@ -124,7 +127,7 @@ final class RecoveryTransaction {
 
     func preserve(_ source: URL, name: String) throws -> URL {
         let backup = directory.appendingPathComponent(name)
-        try fm.copyItem(at: source, to: backup)
+        try copyItem(source, backup)
         // The manifest marks a safety copy ready only after copying returned successfully.
         entry.savedItems.append(name)
         try advance("saved-" + name)
