@@ -18,12 +18,12 @@ final class FolderLocationLink: NSTextField {
         openFolder = onOpen; pressPoint = nil
         SearchHighlight.apply(text, to: self, query: query, color: onOpen == nil ? .secondaryLabelColor : .linkColor)
         normalValue = attributedStringValue
-        toolTip = "\(file.deletingLastPathComponent().path)\nOpen containing folder and select \(file.lastPathComponent)"
+        toolTip = file.deletingLastPathComponent().path + "\n" + L10n.format("Open containing folder and select %@", file.lastPathComponent)
         setAccessibilityElement(true)
         setAccessibilityRole(onOpen == nil ? .staticText : .link)
-        setAccessibilityLabel(onOpen == nil ? text : "Open containing folder for \(file.lastPathComponent)")
+        setAccessibilityLabel(onOpen == nil ? text : L10n.format("Open containing folder for %@", file.lastPathComponent))
         setAccessibilityValue(text)
-        setAccessibilityHelp(onOpen == nil ? nil : "Opens this folder in the current pane and selects \(file.lastPathComponent).")
+        setAccessibilityHelp(onOpen == nil ? nil : L10n.format("Opens this folder in the current pane and selects %@.", file.lastPathComponent))
         window?.invalidateCursorRects(for: self)
     }
     override func resetCursorRects() {

@@ -178,7 +178,7 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
         updateStatus.font = .systemFont(ofSize: 12); updateStatus.textColor = .secondaryLabelColor
         lastUpdateCheck.font = .systemFont(ofSize: 12); lastUpdateCheck.textColor = .secondaryLabelColor
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? L10n.text("Development")
-        return page(L10n.text("Keep Explorer up to date"), subtitle: "Explorer \(version)", content: [
+        return page(L10n.text("Keep Explorer up to date"), subtitle: "MacExplorer \(version)", content: [
             automaticChecks, automaticInstalls,
             note(L10n.text("Automatic installation is optional. Explorer waits for file operations to finish before restarting for an update.")),
             checkUpdates, lastUpdateCheck, updateStatus

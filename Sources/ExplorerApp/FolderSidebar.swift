@@ -11,7 +11,7 @@ final class FolderNode: NSObject {
     var finderColors = FinderColorSummary()
     var children: [FolderNode]?
     var loading: Task<[FileItem], Error>?
-    lazy var placeholder = FolderNode(title: "Loading…", url: nil, symbol: "", section: false, children: [])
+    lazy var placeholder = FolderNode(title: L10n.text("Loading…"), url: nil, symbol: "", section: false, children: [])
     init(title: String, url: URL?, symbol: String = "folder", section: Bool = false, children: [FolderNode]? = nil) {
         self.title = title; self.url = url; self.symbol = symbol; self.section = section; self.children = children
     }
@@ -49,7 +49,7 @@ final class FolderSidebar: NSViewController, NSOutlineViewDataSource, NSOutlineV
         outline.registerForDraggedTypes([.fileURL])
         outline.setDraggingSourceOperationMask([.copy, .move], forLocal: true)
         outline.setDraggingSourceOperationMask(.copy, forLocal: false)
-        outline.setAccessibilityLabel("Folder tree")
+        outline.setAccessibilityLabel(L10n.text("Folder tree"))
         let menu = NSMenu(); menu.delegate = self; outline.menu = menu
         scroll.documentView = outline
         scroll.translatesAutoresizingMaskIntoConstraints = false; view.addSubview(scroll)
@@ -90,9 +90,9 @@ final class FolderSidebar: NSViewController, NSOutlineViewDataSource, NSOutlineV
         let networks = locations.filter(\.isNetworkLocation).map {
             FolderNode(title: $0.title, url: $0.url, symbol: $0.kind == .network ? "network" : "cloud.fill")
         }
-        roots = [FolderNode(title: "Favorites", url: nil, section: true, children: pins),
-                 FolderNode(title: "This Mac", url: BrowserLocation.thisMac, symbol: "desktopcomputer", children: devices)]
-        if !networks.isEmpty { roots.append(FolderNode(title: "Network locations", url: nil, section: true, children: networks)) }
+        roots = [FolderNode(title: L10n.text("Favorites"), url: nil, section: true, children: pins),
+                 FolderNode(title: L10n.text("This Mac"), url: BrowserLocation.thisMac, symbol: "desktopcomputer", children: devices)]
+        if !networks.isEmpty { roots.append(FolderNode(title: L10n.text("Network locations"), url: nil, section: true, children: networks)) }
         syncing = true; outline.reloadData(); roots.forEach { outline.expandItem($0) }; syncing = false
         let colorGeneration = generation
         let colorNodes = roots.flatMap { $0.children ?? [] }.filter { $0.url?.isFileURL == true }
@@ -166,7 +166,7 @@ final class FolderSidebar: NSViewController, NSOutlineViewDataSource, NSOutlineV
         do { children = try await node.loading!.value }
         catch {
             guard self.generation == generation else { return }
-            node.children = [FolderNode(title: "Cannot read folder", url: nil, symbol: "lock", children: [])]
+            node.children = [FolderNode(title: L10n.text("Cannot read folder"), url: nil, symbol: "lock", children: [])]
             node.loading = nil; outline.reloadItem(node, reloadChildren: true); return
         }
         guard self.generation == generation, node.children == nil else { return }

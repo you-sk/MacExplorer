@@ -42,7 +42,7 @@ enum FileProperties {
         guard !urls.isEmpty, urls.allSatisfy(\.isFileURL) else { return }
         Task {
             if let error = await FinderInformation.shared.show(urls) {
-                let alert = NSAlert(); alert.messageText = "Couldn’t Open Properties"; alert.informativeText = error
+                let alert = NSAlert(); alert.messageText = L10n.text("Couldn’t Open Properties"); alert.informativeText = L10n.text(error)
                 if let window, window.attachedSheet == nil { await alert.beginSheetModal(for: window) }
                 else { alert.runModal() }
             }

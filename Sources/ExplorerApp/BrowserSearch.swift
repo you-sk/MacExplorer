@@ -3,7 +3,7 @@ import ExplorerCore
 
 extension BrowserViewController {
     func tabTitle(_ tab: BrowserTab) -> String {
-        tab.isRecursiveSearch ? "\(tab.query) — Search Results in \(title(for: tab.history.current))" : title(for: tab.history.current)
+        tab.isRecursiveSearch ? L10n.format("%@ — Search Results in %@", tab.query, title(for: tab.history.current)) : title(for: tab.history.current)
     }
 
     func updateSearchControls() {
@@ -14,13 +14,13 @@ extension BrowserViewController {
         tabChips[tab.id]?.update(title: tabTitle(tab), active: true)
         workspace?.updateWindowTitle()
         if tab.isThisMac {
-            search.placeholderString = "Search This Mac"; search.setAccessibilityLabel("Search drives and network locations")
-            search.toolTip = "Filter drives and cloud folders by name or account"; return
+            search.placeholderString = L10n.text("Search This Mac"); search.setAccessibilityLabel(L10n.text("Search drives and network locations"))
+            search.toolTip = L10n.text("Filter drives and cloud folders by name or account"); return
         }
         let recursive = tab.searchScope == .subfolders
-        search.placeholderString = "Search \(title(for: tab.history.current))"
-        search.setAccessibilityLabel(recursive ? "Search folder and subfolders" : "Filter this folder")
-        search.toolTip = recursive ? "Find names in \(tab.history.current.path) and its subfolders" : "Filter names in the current folder"
+        search.placeholderString = L10n.format("Search %@", title(for: tab.history.current))
+        search.setAccessibilityLabel(L10n.text(recursive ? "Search folder and subfolders" : "Filter this folder"))
+        search.toolTip = recursive ? L10n.format("Find names in %@ and its subfolders", tab.history.current.path) : L10n.text("Filter names in the current folder")
     }
 
     func searchOptionsMenu() -> NSMenu {
@@ -136,15 +136,15 @@ extension BrowserViewController {
     }
     func updateSearchStatus() {
         if tab.loading { progress.startAnimation(nil) } else { progress.stopAnimation(nil) }
-        let count = tab.visible.count.formatted(), scanned = tab.searchScanned.formatted()
-        if tab.error != nil { status.stringValue = "Search unavailable"; detail.stringValue = ""; return }
-        status.stringValue = "\(count) results"
-        if !selectedItems.isEmpty { status.stringValue += " · \(selectedItems.count) selected" }
-        if tab.loading { detail.stringValue = "Searching · \(scanned) checked" }
-        else if tab.searchStopped { detail.stringValue = "Stopped · partial results" }
-        else if tab.searchLimited { detail.stringValue = "20,000-result limit · refine search" }
-        else { detail.stringValue = tab.searchSkipped > 0 ? "\(tab.searchSkipped) folders unreadable" : "Search complete" }
-        if tab.loading, tab.searchSkipped > 0 { detail.stringValue += " · \(tab.searchSkipped) unreadable" }
+        let strings = DailyPresentation(), scanned = tab.searchScanned.formatted()
+        if tab.error != nil { status.stringValue = L10n.text("Search unavailable"); detail.stringValue = ""; return }
+        status.stringValue = strings.count(tab.visible.count, .results)
+        if !selectedItems.isEmpty { status.stringValue += " · " + strings.count(selectedItems.count, .selected) }
+        if tab.loading { detail.stringValue = L10n.format("Searching · %@ checked", scanned) }
+        else if tab.searchStopped { detail.stringValue = L10n.text("Stopped · partial results") }
+        else if tab.searchLimited { detail.stringValue = L10n.text("20,000-result limit · refine search") }
+        else { detail.stringValue = tab.searchSkipped > 0 ? strings.count(tab.searchSkipped, .unreadableFolders) : L10n.text("Search complete") }
+        if tab.loading, tab.searchSkipped > 0 { detail.stringValue += " · " + strings.count(tab.searchSkipped, .unreadable) }
     }
     func suspend() {
         closeQuickLook(); cancelSearchWork(); tab.loadTask?.cancel(); tab.sortTask?.cancel(); refreshTask?.cancel()

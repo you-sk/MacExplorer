@@ -1,0 +1,8 @@
+Search.txt dd694c4fed317b082bf350fa550fd2da549f698a013f64ecf0e4e98346ee13e1
+名前変更テスト.txt dd694c4fed317b082bf350fa550fd2da549f698a013f64ecf0e4e98346ee13e1
+日本語の長いファイル名と記号 %@ 100% をそのまま保つ検証用ファイル.txt dd694c4fed317b082bf350fa550fd2da549f698a013f64ecf0e4e98346ee13e1
+GUI create/rename literal name verified. Refused move left source unchanged and target absent.
+Dedicated GUI failure journal entries: ['source-0', 'operation.json']
+Journal source-0 SHA256 matches the unchanged original: dd694c4fed317b082bf350fa550fd2da549f698a013f64ecf0e4e98346ee13e1
+Moved ONLY the owned GUI failure journal into fixture for review: /private/tmp/macexplorer-issue6-ui-pdumt5x2/保全検証済み/21DAF206-C698-4F4F-9997-B2894FDAD771
+No pre-existing app recovery entries were changed.

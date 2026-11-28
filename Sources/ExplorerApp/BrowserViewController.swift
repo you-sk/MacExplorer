@@ -372,8 +372,8 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
     }
 
     func title(for url: URL) -> String {
-        if BrowserLocation.isThisMac(url) { return "This Mac" }
-        if url.path == FileManager.default.homeDirectoryForCurrentUser.path { return "Home" }
+        if BrowserLocation.isThisMac(url) { return L10n.text("This Mac") }
+        if url.path == FileManager.default.homeDirectoryForCurrentUser.path { return L10n.text("Home") }
         if url.path == "/" { return "Macintosh HD" }
         return url.lastPathComponent
     }
@@ -516,7 +516,7 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
     func chooseFolder() {
         guard let window = view.window else { return }
         let panel = NSOpenPanel(); panel.canChooseFiles = false; panel.canChooseDirectories = true
-        panel.allowsMultipleSelection = false; panel.directoryURL = tab.isThisMac ? FileManager.default.homeDirectoryForCurrentUser : tab.history.current; panel.prompt = "Open folder"
+        panel.allowsMultipleSelection = false; panel.directoryURL = tab.isThisMac ? FileManager.default.homeDirectoryForCurrentUser : tab.history.current; panel.prompt = L10n.text("Open folder")
         panel.beginSheetModal(for: window) { [weak self] response in
             if response == .OK, let url = panel.url { self?.navigate(url) }
         }
@@ -596,33 +596,32 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
         previewButton?.isEnabled = canQuickLook
         for (action, button) in operationButtons { button.isEnabled = canPerformFileAction(action) }
         operationButtons[.paste]?.toolTip = operations.cutPaths.isEmpty ? L10n.text("Paste copies (⌘V or Ctrl+V)") : L10n.text("Paste moves cut items (⌘V or Ctrl+V)")
-        operationButtons[.undo]?.toolTip = operations.undoTitle.map { L10n.format("Undo %@ (⌘Z or Ctrl+Z)", L10n.text($0)) } ?? L10n.text("Nothing to undo")
+        operationButtons[.undo]?.toolTip = operations.undoTitle.map { L10n.format("Undo %@ (⌘Z or Ctrl+Z)", OperationPresentation().title($0)) } ?? L10n.text("Nothing to undo")
         if operations.busy {
             progress.startAnimation(nil); status.stringValue = operations.statusText
-            detail.stringValue = "Escape to cancel"; return
+            detail.stringValue = L10n.text("Escape to cancel"); return
         }
         if tab.isThisMac {
             if StorageStore.shared.refreshing { progress.startAnimation(nil) } else { progress.stopAnimation(nil) }
-            status.stringValue = "\(thisMacView.itemCount) locations" + (thisMacView.selectedLocation == nil ? "" : " · 1 selected")
-            detail.stringValue = StorageStore.shared.refreshing ? "Updating storage…" : "This Mac"
+            status.stringValue = DailyPresentation().count(thisMacView.itemCount, .locations) + (thisMacView.selectedLocation == nil ? "" : " · " + DailyPresentation().count(1, .selected))
+            detail.stringValue = L10n.text(StorageStore.shared.refreshing ? "Updating storage…" : "This Mac")
             return
         }
         if tab.isRecursiveSearch {
             updateSearchStatus(); return
         }
-        if tab.loading { progress.startAnimation(nil); status.stringValue = "Loading \(title(for: tab.history.current))…" }
+        if tab.loading { progress.startAnimation(nil); status.stringValue = L10n.format("Loading %@…", title(for: tab.history.current)) }
         else {
             progress.stopAnimation(nil)
-            let count = tab.visible.count.formatted()
             let selected = selectedItems
-            status.stringValue = "\(count) \(tab.visible.count == 1 ? "item" : "items")"
-            if !tab.query.isEmpty { status.stringValue += " matching \"\(tab.query)\"" }
+            status.stringValue = DailyPresentation().count(tab.visible.count, .items)
+            if !tab.query.isEmpty { status.stringValue += L10n.format(" matching “%@”", tab.query) }
             if !selected.isEmpty {
-                status.stringValue += "  ·  \(selected.count) selected"
+                status.stringValue += "  ·  " + DailyPresentation().count(selected.count, .selected)
                 let sizes = selected.compactMap(\.size)
                 if sizes.count == selected.count { status.stringValue += "  ·  " + ByteCountFormatter.string(fromByteCount: sizes.reduce(0, +), countStyle: .file) }
             }
-            if tab.error != nil { status.stringValue = "Folder unavailable" }
+            if tab.error != nil { status.stringValue = L10n.text("Folder unavailable") }
         }
         detail.stringValue = operations.statusText.isEmpty ? (L10n.text(viewMode.title) + (showHidden ? L10n.text(" · Hidden files") : "")) : operations.statusText
     }
@@ -630,15 +629,15 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
         if tab.isThisMac { emptyStack.isHidden = true; return }
         emptyStack.isHidden = !tab.visible.isEmpty || tab.loading
         if let error = tab.error {
-            emptyTitle.stringValue = "This folder couldn’t be opened"
-            emptyDescription.stringValue = error + "\nChoose another folder or check its access permissions."
+            emptyTitle.stringValue = L10n.text("This folder couldn’t be opened")
+            emptyDescription.stringValue = error + "\n" + L10n.text("Choose another folder or check its access permissions.")
         } else if tab.isRecursiveSearch {
-            emptyTitle.stringValue = tab.searchStopped ? "Search stopped" : "No matching files"
-            emptyDescription.stringValue = "Search names in this folder and its subfolders. Try a different name or clear the search."
+            emptyTitle.stringValue = L10n.text(tab.searchStopped ? "Search stopped" : "No matching files")
+            emptyDescription.stringValue = L10n.text("Search names in this folder and its subfolders. Try a different name or clear the search.")
         } else if !tab.query.isEmpty {
-            emptyTitle.stringValue = "No matching files"; emptyDescription.stringValue = "Try another name or clear the folder filter."
+            emptyTitle.stringValue = L10n.text("No matching files"); emptyDescription.stringValue = L10n.text("Try another name or clear the folder filter.")
         } else {
-            emptyTitle.stringValue = "This folder is empty"; emptyDescription.stringValue = showHidden ? "There are no items in this folder." : "There are no visible items in this folder."
+            emptyTitle.stringValue = L10n.text("This folder is empty"); emptyDescription.stringValue = L10n.text(showHidden ? "There are no items in this folder." : "There are no visible items in this folder.")
         }
     }
 
@@ -674,7 +673,7 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
             }
         case "modified": cell.textField?.stringValue = item.modified.map(dateFormatter.string) ?? "—"
         case "created": cell.textField?.stringValue = item.created.map(dateFormatter.string) ?? "—"
-        case "kind": cell.textField?.stringValue = item.kind
+        case "kind": cell.textField?.stringValue = DailyPresentation().kind(item)
         case "size": cell.textField?.stringValue = item.size.map { ByteCountFormatter.string(fromByteCount: $0, countStyle: .file) } ?? "—"
         default: break
         }
@@ -758,7 +757,7 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
             menu.addItem(.separator())
         }
         for action in [FileAction.move, .newFolder, .undo] {
-            let title = action == .undo ? operations.undoTitle.map { L10n.format("Undo %@", L10n.text($0)) } ?? "Undo" : action.title
+            let title = action == .undo ? operations.undoTitle.map { L10n.format("Undo %@", OperationPresentation().title($0)) } ?? "Undo" : action.title
             menu.addItem(ContextMenu.item(title, symbol: action.menuSymbol, enabled: canPerformFileAction(action)) { [weak self] in self?.performFileAction(action) })
         }
         let terminalFolder = ExternalApplications.terminalDirectory(items: items, currentFolder: tab.history.current)
@@ -851,11 +850,11 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
             guard let archive = urls.first else { return }
             let panel = NSOpenPanel(); panel.canChooseFiles = false; panel.canChooseDirectories = true
             panel.allowsMultipleSelection = false; panel.canCreateDirectories = true
-            panel.title = "Extract All"; panel.prompt = "Extract"
+            panel.title = L10n.text("Extract All"); panel.prompt = L10n.text("Extract")
             panel.directoryURL = archive.deletingLastPathComponent()
             let stem = archive.deletingPathExtension().lastPathComponent
             let name = stem.isEmpty || stem == "." || stem == ".." ? "Archive" : stem
-            panel.message = "Choose where to create the “\(name)” folder for the extracted files."
+            panel.message = L10n.format("Choose where to create the “%@” folder for the extracted files.", name)
             panel.beginSheetModal(for: window) { [weak self] response in
                 if response == .OK, let parent = panel.url { self?.operations.run(.extract(archive, to: parent.appendingPathComponent(name)), window: window) }
             }
@@ -868,16 +867,14 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
                 self?.operations.run(.rename(item.url, to: name), window: window)
             }
         case .newFolder:
-            var name = "New folder", index = 2
-            let names = Set(tab.items.map { $0.name.lowercased() })
-            while names.contains(name.lowercased()) { name = "New folder (\(index))"; index += 1 }
+            let name = DailyPresentation().newFolderName(existing: tab.items.map(\.name))
             operations.askName(title: "New Folder", initial: name, selectStem: false, window: window) { [weak self] name in
                 self?.operations.run(.newFolder(in: folder, name: name), window: window)
             }
         case .move:
             let panel = NSOpenPanel(); panel.canChooseFiles = false; panel.canChooseDirectories = true
             panel.allowsMultipleSelection = false; panel.canCreateDirectories = false
-            panel.directoryURL = folder; panel.prompt = "Move here"; panel.message = "Choose the destination for \(urls.count) selected item(s)."
+            panel.directoryURL = folder; panel.prompt = L10n.text("Move here"); panel.message = L10n.format("Choose the destination for the selected %@.", DailyPresentation().count(urls.count, .items))
             panel.beginSheetModal(for: window) { [weak self] response in
                 if response == .OK, let target = panel.url { self?.operations.run(.move(urls, to: target), window: window) }
             }

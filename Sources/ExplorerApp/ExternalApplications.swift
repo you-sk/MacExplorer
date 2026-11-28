@@ -88,7 +88,7 @@ enum ExternalApplications {
     }
     private static func open(_ urls: [URL], role: ExternalApplicationRole, window: NSWindow?) {
         guard let app = url(for: role) else {
-            showError("\(name(for: role)) could not be found. Choose another application in Explorer Settings → Applications.", window: window)
+            showError(L10n.format("%@ could not be found. Choose another application in Explorer Settings → Applications.", name(for: role)), window: window)
             return
         }
         open(urls, with: app, window: window)
@@ -101,7 +101,7 @@ enum ExternalApplications {
         }
     }
     static func showError(_ message: String, window: NSWindow?) {
-        let alert = NSAlert(); alert.messageText = "Couldn’t Open Application"; alert.informativeText = message
+        let alert = NSAlert(); alert.messageText = L10n.text("Couldn’t Open Application"); alert.informativeText = message
         if let window, window.attachedSheet == nil { alert.beginSheetModal(for: window) }
         else { alert.runModal() }
     }

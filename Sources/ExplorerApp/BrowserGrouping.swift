@@ -19,13 +19,13 @@ final class FileGroupHeader: NSView, NSCollectionViewElement {
     }
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
     func configure(_ group: FileGroup, collapsed: Bool) {
-        configure(title: group.title, count: group.items.count, collapsed: collapsed)
+        configure(title: DailyPresentation().groupTitle(group), count: group.items.count, collapsed: collapsed)
     }
     func configure(title: String, count: Int, collapsed: Bool) {
         self.collapsed = collapsed
         button.title = "  \(title) (\(count.formatted()))"
         button.image = Palette.symbol(collapsed ? "chevron.right" : "chevron.down", size: 10)
-        button.setAccessibilityLabel("\(collapsed ? "Expand" : "Collapse") \(title) group, \(count) \(count == 1 ? "item" : "items")")
+        button.setAccessibilityLabel(L10n.format(collapsed ? "Expand %@ group, %@" : "Collapse %@ group, %@", title, DailyPresentation().count(count, .items)))
     }
     @objc private func toggle() { onToggle?() }
 }

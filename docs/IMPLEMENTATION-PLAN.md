@@ -28,11 +28,11 @@
 
 ## 現在の残件と推奨順序（2026-11-28）
 
-Issue #1・#2は専用ブランチ `codex/recovery-failures-ja` で実装・検証し、PR #7をmainへマージ済み。両Issueはクローズ済み。実ENOSPC・権限拒否・破損/欠落記録の保全と日本語エラー、再試行成功を確認した。[検証記録](validation/2026-11-28/issues-1-2/README.md)を参照。以下の順序1・2の作業結果。続いて `codex/crash-mid-operation` で[Issue #3](https://github.com/you-sk/MacExplorer/issues/3)の6シナリオを追加し、別プロセス回収までローカル検証済み（[記録](validation/2026-11-28/issue-3/README.md)）。PR #8をmainへマージし、Issue #3はクローズ済み。続いて `codex/transfer-integrity-races` でIssue #4の転送内容比較・検査直後の競合を実装し、専用fixture・実ENOSPCの回帰試験までローカル検証済み（[記録](validation/2026-11-28/issue-4/README.md)、[保証範囲](TRANSFER-INTEGRITY.md)）。PR #9をmainへマージ（`3ad57ee`）し、Issue #4はクローズ済み。続いて `codex/volume-failure-validation` でIssue #5の実異ボリューム転送・通常切断・読み取り専用/権限拒否・実OS Trash拒否と英日エラーを検証した（[記録](validation/2026-11-28/issue-5/README.md)、[仕様と制約](VOLUME-FAILURES.md)）。Issue #5の変更はローカルのみで、push・PR作成・クローズは行っていない。次の中心はIssue #6の日常表示と入力の日本語化。
+Issue #1・#2は専用ブランチ `codex/recovery-failures-ja` で実装・検証し、PR #7をmainへマージ済み。両Issueはクローズ済み。実ENOSPC・権限拒否・破損/欠落記録の保全と日本語エラー、再試行成功を確認した。[検証記録](validation/2026-11-28/issues-1-2/README.md)を参照。以下の順序1・2の作業結果。続いて `codex/crash-mid-operation` で[Issue #3](https://github.com/you-sk/MacExplorer/issues/3)の6シナリオを追加し、別プロセス回収までローカル検証済み（[記録](validation/2026-11-28/issue-3/README.md)）。PR #8をmainへマージし、Issue #3はクローズ済み。続いて `codex/transfer-integrity-races` でIssue #4の転送内容比較・検査直後の競合を実装し、専用fixture・実ENOSPCの回帰試験までローカル検証済み（[記録](validation/2026-11-28/issue-4/README.md)、[保証範囲](TRANSFER-INTEGRITY.md)）。PR #9をmainへマージ（`3ad57ee`）し、Issue #4はクローズ済み。続いて `codex/volume-failure-validation` でIssue #5の実異ボリューム転送・通常切断・読み取り専用/権限拒否・実OS Trash拒否と英日エラーを検証した（[記録](validation/2026-11-28/issue-5/README.md)、[仕様と制約](VOLUME-FAILURES.md)）。PR #10をmainへマージ（`d9bbf4d`）し、Issue #5はクローズ済み。続いて `codex/daily-ui-ja` でIssue #6の日常表示・入力・AX文言を実装し、英日自動テストと実画面確認を実施（[記録](validation/2026-11-28/issue-6/README.md)、[表示方針](JAPANESE-UI.md)）。この変更はローカルのみで、push・PR作成・Issue #6のクローズは行っていない。VoiceOverの実音声・読み上げ順の最終確認は残る。
 
 この節を最新の作業順序とする。下の初回監査表や過去の検証記録の「未実装」は、各記録の作成時点を示す。内容ハッシュと永続記録を再実装する必要はない。
 
-完了済みは、外部更新検知時のrollback/Undo拒否、同size/mtime改変のSHA-256検出、専用APFSイメージの実ENOSPC、失敗時の完了表示修正、操作前保全・永続記録・新規フォルダへの回収、SIGKILLの15ケース、日本語の復旧正常画面とGUI書き出し。PR #9のActionsも成功（[実行](https://github.com/you-sk/MacExplorer/actions/runs/46118461168)）し、mainはマージ後の `3ad57ee`。これはP0全体の完了を意味しない。
+完了済みは、外部更新検知時のrollback/Undo拒否、同size/mtime改変のSHA-256検出、専用APFSイメージの実ENOSPC、失敗時の完了表示修正、操作前保全・永続記録・新規フォルダへの回収、SIGKILLの15ケース、日本語の復旧正常画面とGUI書き出し。PR #10のActionsも成功（[実行](https://github.com/you-sk/MacExplorer/actions/runs/46124064623)）し、mainはマージ後の `d9bbf4d`。これはP0全体の完了を意味しない。
 
 | 順序 | 分類・残件 | 完了条件・テスト方針 | 主な変更対象 |
 | --- | --- | --- | --- |

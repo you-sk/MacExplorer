@@ -40,8 +40,8 @@ enum FileColors {
         }
     }
     static func description(_ info: FinderColorSummary) -> String {
-        let names = info.names.isEmpty ? info.colors.map(\.name) : info.names
-        return names.isEmpty ? "" : "Tags: " + names.joined(separator: ", ")
+        let names = info.names.isEmpty ? info.colors.map { L10n.text($0.name) } : info.names
+        return names.isEmpty ? "" : L10n.format("Tags: %@", names.joined(separator: ", "))
     }
 }
 

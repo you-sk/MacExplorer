@@ -76,9 +76,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     }
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         if FileOperationController.shared.busy {
-            let alert = NSAlert(); alert.messageText = "A file operation is still running"
-            alert.informativeText = "Let it finish, or cancel it with Escape before quitting Explorer."
-            alert.addButton(withTitle: "Keep Explorer Open"); alert.runModal(); return .terminateCancel
+            let alert = NSAlert(); alert.messageText = L10n.text("A file operation is still running")
+            alert.informativeText = L10n.text("Let it finish, or cancel it with Escape before quitting Explorer.")
+            alert.addButton(withTitle: L10n.text("Keep Explorer Open")); alert.runModal(); return .terminateCancel
         }
         return .terminateNow
     }

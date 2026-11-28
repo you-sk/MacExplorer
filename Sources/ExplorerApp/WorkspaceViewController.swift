@@ -206,12 +206,12 @@ final class WorkspaceViewController: NSViewController, NSSplitViewDelegate {
     }
     func updatePaneLabels() {
         for browser in [left, right].compactMap({ $0 }) where browser.isViewLoaded {
-            let side = browser === left ? "Left" : "Right", active = browser === activeBrowser
+            let side = L10n.text(browser === left ? "Left" : "Right"), active = browser === activeBrowser
             browser.paneBadge.stringValue = dualPane ? side : ""
             browser.paneBadge.textColor = active ? .controlAccentColor : .secondaryLabelColor
             browser.paneBadgeWidth?.constant = dualPane ? 43 : 0
             browser.paneHeader?.color = Palette.chrome
-            browser.view.setAccessibilityLabel(dualPane ? "\(side) browsing pane\(active ? ", active" : "")" : "File browser")
+            browser.view.setAccessibilityLabel(dualPane ? L10n.format(active ? "%@ browsing pane, active" : "%@ browsing pane", side) : L10n.text("File browser"))
             browser.dualButton?.active = dualPane
             browser.copyOtherButton?.isHidden = !dualPane; browser.moveOtherButton?.isHidden = !dualPane
             browser.updateStatus()

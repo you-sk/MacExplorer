@@ -1,0 +1,9 @@
+Temporary review bundle: /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/localization-review/MacExplorer English.app
+Bundle identifier: io.github.you-sk.MacExplorer.ui-review-en
+Launcher:
+#!/bin/zsh
+review_bin="${0:A:h}/Explorer"
+exec "$review_bin" -AppleLanguages '(en)' --folder '/private/tmp/macexplorer-issue6-ui-pdumt5x2'
+
+Both en.lproj and ja.lproj retained. Per-process -AppleLanguages only; no OS language setting changed.
+Signed locally with ad-hoc identity. Not distributed.
