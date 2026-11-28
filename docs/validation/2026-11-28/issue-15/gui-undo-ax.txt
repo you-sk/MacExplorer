@@ -1,0 +1,141 @@
+Window: "Source — MacExplorer", App: Issue15 Keyboard.
+0 標準ウインドウ Source — MacExplorer, Secondary Actions: Raise
+	1 ボタン 戻る（⌘[ または ⌥←）
+	2 ボタン (disabled) 進む（⌘] または ⌥→）
+	3 ボタン 親フォルダ（⌘↑ または ⌥↑）
+	4 ボタン 再読み込み（⌘R または F5）
+	5 ボタン /
+	6 ボタン …, Help: フルパスを編集
+	7 イメージ 進む
+	8 ボタン macexplorer-issue15-m01m6ft4, Help: /tmp/macexplorer-issue15-m01m6ft4
+	9 イメージ 進む
+	10 ボタン Source, Help: /tmp/macexplorer-issue15-m01m6ft4/Source
+	11 ボタン フォルダのパスを編集（⌘L）
+	12 テキストフィールド (settable) Sourceを検索
+	13 ボタン 検索
+	14 ボタン 新規, Help: 新規フォルダ（⇧⌘N または Ctrl+Shift+N）
+	15 ボタン カット（⌘X または Ctrl+X）
+	16 ボタン コピー（⌘C または Ctrl+C）
+	17 ボタン (disabled) Description: ペースト（⌘V または Ctrl+V）, Help: コピーした項目をペースト（⌘V または Ctrl+V）
+	18 ボタン 名前を変更… (⌃F)
+	19 ボタン フォルダへ移動（⇧⌘M）
+	20 ボタン ゴミ箱に入れる（Delete または ⌘Backspace）
+	21 ボタン (disabled) Description: 取り消す（⌘Z または Ctrl+Z）, Help: 取り消せる操作はありません
+	22 ボタン (disabled) 操作またはカットをキャンセル（Esc）
+	23 メニューボタン 並べ替え, Description: 並べ替えとグループ化
+	24 メニューボタン 表示, Description: 表示オプション
+	25 メニューボタン 検索オプション, Help: 現在のフォルダ・サブフォルダの検索と検索の停止
+	26 ボタン クイックルック（スペース）
+	27 ボタン Description: 現在のフォルダをよく使う項目にピン留め, Help: 現在のフォルダをピン留め（⌘D）
+	28 ボタン 2ペイン表示を切り替え（⇧⌘D）
+	29 ボタン 隠しファイルを表示（⇧⌘.）
+	30 グループを分割
+		31 スクロール領域
+			32 アウトライン フォルダツリー
+				33 row (selectable, expanded) Value: お気に入り, Secondary Actions: Collapse
+					34 開閉用三角ボタン 1
+				35 row (selectable, expanded) Value: Home, Secondary Actions: Collapse, Description: 移動
+ピン
+					36 開閉用三角ボタン 1
+				37 row (selectable, collapsed) Description: 移動, Value: Destination, Secondary Actions: Expand
+					38 開閉用三角ボタン 0
+				39 row (selected, expanded) Description: 移動, Value: Source, Secondary Actions: Collapse
+					40 開閉用三角ボタン 1
+				41 row (selectable, collapsed) Description: 移動, Value: Folder, Secondary Actions: Expand
+					42 開閉用三角ボタン 0
+				43 row (selectable, collapsed) Value: Projects, Secondary Actions: Expand, Description: 移動
+ピン
+					44 開閉用三角ボタン 0
+				45 row (selectable, collapsed) Value: Documents, Secondary Actions: Expand, Description: テキスト書類（塗りつぶし）
+ピン
+					46 開閉用三角ボタン 0
+				47 row (selectable, collapsed) Value: Pictures, Secondary Actions: Expand, Description: 写真
+ピン
+					48 開閉用三角ボタン 0
+				49 row (selectable, collapsed) Value: Downloads, Secondary Actions: Expand, Description: 丸下矢印
+ピン
+					50 開閉用三角ボタン 0
+				51 row (selectable, expanded) Description: コンピュータ, Value: このMac, Secondary Actions: Collapse
+					52 開閉用三角ボタン 1
+				53 row (selectable, collapsed) Description: 内蔵ハードドライブ, Value: Macintosh HD, Secondary Actions: Expand
+					54 開閉用三角ボタン 0
+				55 row (selectable, collapsed) Description: 外部ハード・ドライブ, Value: Studio SSD, Secondary Actions: Expand
+					56 開閉用三角ボタン 0
+				57 row (selectable, collapsed) Description: 外部ハード・ドライブ, Value: Archive, Secondary Actions: Expand
+					58 開閉用三角ボタン 0
+				59 row (selectable, expanded) Value: ネットワークの場所, Secondary Actions: Collapse
+					60 開閉用三角ボタン 1
+				61 row (selectable, collapsed) Description: 線で接続されたネットワークノード, Value: Shared Projects, Secondary Actions: Expand
+					62 開閉用三角ボタン 0
+				63 row (selectable, collapsed) Description: 曇り時々晴れ, Value: Google Drive, Secondary Actions: Expand
+					64 開閉用三角ボタン 0
+				65 row (selectable, collapsed) Description: 曇り時々晴れ, Value: OneDrive, Secondary Actions: Expand
+					66 開閉用三角ボタン 0
+		67 スプリッタ (disabled, settable, float) 210
+		68 スクロール領域
+			69 ひょう 現在のフォルダの項目
+				70 row (selectable)
+					71 セル
+						72 テキスト Folder
+						73 イメージ
+					74 セル
+						75 テキスト 2026/11/28 23:33
+					76 セル
+						77 テキスト フォルダ
+					78 セル
+						79 テキスト —
+				80 row (selected)
+					81 セル (selected)
+						82 テキスト a.txt
+						83 イメージ
+					84 セル (selected)
+						85 テキスト 2026/11/28 23:33
+					86 セル (selected)
+						87 テキスト TXTファイル
+					88 セル (selected)
+						89 テキスト 16 バイト
+				90 row (selectable)
+					91 セル
+						92 テキスト b.txt
+						93 イメージ
+					94 セル
+						95 テキスト 2026/11/28 23:33
+					96 セル
+						97 テキスト TXTファイル
+					98 セル
+						99 テキスト 5 バイト
+				100 container
+					101 並べ替えボタン 名前
+					102 並べ替えボタン 更新日時
+					103 並べ替えボタン 種類
+					104 並べ替えボタン サイズ
+		105 text 3件  ·  1件を選択  ·  16 バイト 取り消しが完了しました
+	106 スクロール領域
+		107 ボタン Description: Sourceタブ、選択中, Help: Source
+			108 イメージ 移動
+			109 テキスト Source
+			110 ボタン Sourceタブを閉じる
+		111 ボタン Description: Projectsタブ, Help: Projects
+			112 イメージ 移動
+			113 テキスト Projects
+			114 ボタン Projectsタブを閉じる
+		115 ボタン Description: Picturesタブ, Help: Pictures
+			116 イメージ 移動
+			117 テキスト Pictures
+			118 ボタン Picturesタブを閉じる
+	119 ボタン 新規タブ（⌘T）
+	120 閉じるボタン
+	121 フルスクリーンボタン Help: このボタンにはウインドウを拡大する操作もあります, Secondary Actions: ウインドウを拡大
+	122 しまうボタン
+123 menu bar
+	124 Issue15 Keyboard
+	125 ファイル
+	126 編集
+	127 表示
+	128 移動
+	129 ウインドウ
+
+Selected:
+	80 row (selected)
+
+Note: Pay special attention to the content selected by the user. If the user asks a question or refers to the content they are looking at on-screen, they might be referring to the selected content (but they might be referring to something else that's visible, too).

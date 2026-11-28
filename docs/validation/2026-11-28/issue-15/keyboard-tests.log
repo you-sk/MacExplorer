@@ -1,0 +1,64 @@
+Building for debugging...
+[Using on-disk description]
+[3 / 13] ExplorerApp
+[11 / 21] Explorer-product
+[14 / 29] ExplorerApp
+[15 / 29] ExplorerApp
+[16 / 29] ExplorerApp
+[20 / 31] ExplorerApp
+[24 / 35] Explorer-product
+[33 / 51] ExplorerApp
+[35 / 51] ExplorerApp
+[36 / 51] ExplorerApp
+[38 / 51] Explorer-product
+[40 / 51] ExplorerApp
+[42 / 53] Explorer-product
+[42 / 53] ExplorerApp
+[44 / 53] ExplorerApp
+[47 / 52] ExplorerAppTests-product
+[54 / 59] ExplorerAppTests-product
+[58 / 61] ExplorerAppTests-product
+[60 / 64] ExplorerAppTests-product
+Build complete! (7.07秒)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite KeyboardIntegrationTests started.
+◇ Suite FileKeyboardTests started.
+◇ Test deleteUsesOwnedTrashAndUndoRestoresContent(mode:) started.
+◇ Test ordinaryDeleteMustNotNavigateBackFromAFileList() started.
+◇ Test case passing 1 argument mode → .extraLarge to deleteUsesOwnedTrashAndUndoRestoresContent(mode:) started.
+✔ Test ordinaryDeleteMustNotNavigateBackFromAFileList() passed after 0.241 seconds.
+◇ Test defaultBindingsAndIncidentalFnFlagsAreConsistent() started.
+✔ Test defaultBindingsAndIncidentalFnFlagsAreConsistent() passed after 0.078 seconds.
+◇ Test remappingPersistsRejectsConflictsAndPreservesNativeAliases() started.
+✔ Test remappingPersistsRejectsConflictsAndPreservesNativeAliases() passed after 0.070 seconds.
+◇ Test recorderCancelsAndInvalidAssignmentsKeepPreviousJapaneseStatus() started.
+✔ Test recorderCancelsAndInvalidAssignmentsKeepPreviousJapaneseStatus() passed after 0.024 seconds.
+✔ Suite FileKeyboardTests passed after 0.414 seconds.
+◇ Test case passing 1 argument mode → .large to deleteUsesOwnedTrashAndUndoRestoresContent(mode:) started.
+◇ Test case passing 1 argument mode → .medium to deleteUsesOwnedTrashAndUndoRestoresContent(mode:) started.
+◇ Test case passing 1 argument mode → .small to deleteUsesOwnedTrashAndUndoRestoresContent(mode:) started.
+◇ Test case passing 1 argument mode → .details to deleteUsesOwnedTrashAndUndoRestoresContent(mode:) started.
+◇ Test case passing 1 argument mode → .content to deleteUsesOwnedTrashAndUndoRestoresContent(mode:) started.
+✔ Test deleteUsesOwnedTrashAndUndoRestoresContent(mode:) with 6 test cases passed after 1.620 seconds.
+◇ Test editorsSheetsVoiceOverAndRepeatedDeleteAreProtected() started.
+KEYBOARD sheetAttached=true browserInWindow=true
+✔ Test editorsSheetsVoiceOverAndRepeatedDeleteAreProtected() passed after 0.698 seconds.
+◇ Test enterRenameNewFolderAndNavigationUseTheSameRouting() started.
+✔ Test enterRenameNewFolderAndNavigationUseTheSameRouting() passed after 1.451 seconds.
+◇ Test customPrimaryAndLegacyDeleteTakeEffectWithoutRestart() started.
+✔ Test customPrimaryAndLegacyDeleteTakeEffectWithoutRestart() passed after 0.240 seconds.
+◇ Test partialCutFailureKeepsRemainingCutAndUndoPreservesBothSources() started.
+sandbox_extension_consume failed: 1 (Operation not permitted)
+sandbox_extension_consume failed: 1 (Operation not permitted)
+sandbox_extension_consume failed: 1 (Operation not permitted)
+✔ Test partialCutFailureKeepsRemainingCutAndUndoPreservesBothSources() passed after 0.850 seconds.
+◇ Test controlCopyPasteSelectAllAndTabCyclingKeepSourceData() started.
+sandbox_extension_consume failed: 1 (Operation not permitted)
+sandbox_extension_consume failed: 1 (Operation not permitted)
+✔ Test controlCopyPasteSelectAllAndTabCyclingKeepSourceData() passed after 0.333 seconds.
+◇ Test treeArrowsAndTabKeepFocusAndExpansionIndependent() started.
+✔ Test treeArrowsAndTabKeepFocusAndExpansionIndependent() passed after 0.233 seconds.
+✔ Suite KeyboardIntegrationTests passed after 5.429 seconds.
+✔ Test run with 11 tests in 2 suites passed after 5.430 seconds.

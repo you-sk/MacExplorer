@@ -26,7 +26,9 @@ final class FileOperationController {
     static let shared = FileOperationController()
     static let changed = Notification.Name("ExplorerFileOperationsChanged")
     static let finished = Notification.Name("ExplorerFileOperationsFinished")
-    private let engine = FileOperationEngine(recoveryDirectory: RecoveryJournal.applicationDirectory)
+    private let engine: FileOperationEngine
+    let pasteboard: NSPasteboard
+    let notifications: NotificationCenter
     private var task: Task<Void, Never>?
     private var cutChangeCount: Int?
     private var cutURLs: [URL] = []
@@ -36,7 +38,7 @@ final class FileOperationController {
     private(set) var undoTitle: String?
     var canPaste: Bool { !busy && !clipboardURLs.isEmpty }
     var cutPaths: Set<String> {
-        guard cutChangeCount == NSPasteboard.general.changeCount else { return [] }
+        guard cutChangeCount == pasteboard.changeCount else { return [] }
         return Set(cutURLs.map(\.path))
     }
     static func itemPath(_ url: URL) -> String {
@@ -44,15 +46,16 @@ final class FileOperationController {
         return item.deletingLastPathComponent().resolvingSymlinksInPath().appendingPathComponent(item.lastPathComponent).path
     }
     private var clipboardURLs: [URL] {
-        (NSPasteboard.general.readObjects(forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL] ?? []).filter(\.isFileURL)
+        (pasteboard.readObjects(forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL] ?? []).filter(\.isFileURL)
     }
-    private init() {
+    init(engine: FileOperationEngine = FileOperationEngine(recoveryDirectory: RecoveryJournal.applicationDirectory),
+         pasteboard: NSPasteboard = .general, notifications: NotificationCenter = .default) {
+        self.engine = engine; self.pasteboard = pasteboard; self.notifications = notifications
         // NSPasteboard has no change notification. Poll only while a cut is pending.
     }
-    private func notify() { NotificationCenter.default.post(name: Self.changed, object: nil) }
+    private func notify() { notifications.post(name: Self.changed, object: nil) }
     func copy(_ urls: [URL], cut: Bool) {
         guard !busy, !urls.isEmpty else { return }
-        let pasteboard = NSPasteboard.general
         pasteboard.clearContents(); pasteboard.writeObjects(urls as [NSURL])
         cutURLs = cut ? urls : []; cutChangeCount = cut ? pasteboard.changeCount : nil
         clipboardTimer?.invalidate(); clipboardTimer = nil
@@ -60,7 +63,7 @@ final class FileOperationController {
             clipboardTimer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in
                 MainActor.assumeIsolated {
                     guard let self else { return }
-                    if self.cutChangeCount != NSPasteboard.general.changeCount { self.clearCut() }
+                    if self.cutChangeCount != self.pasteboard.changeCount { self.clearCut() }
                 }
             }
         }
@@ -77,14 +80,14 @@ final class FileOperationController {
     func paste(into folder: URL, window: NSWindow) {
         let urls = clipboardURLs
         guard !busy, !urls.isEmpty else { return }
-        let cut = cutChangeCount == NSPasteboard.general.changeCount
-        let clipboardVersion = NSPasteboard.general.changeCount
+        let cut = cutChangeCount == pasteboard.changeCount
+        let clipboardVersion = pasteboard.changeCount
         run(cut ? .move(urls, to: folder) : .copy(urls, to: folder), window: window) { [weak self] report in
             guard let self, cut, self.cutChangeCount == clipboardVersion,
-                  NSPasteboard.general.changeCount == clipboardVersion else { return }
+                  self.pasteboard.changeCount == clipboardVersion else { return }
             let remaining = Self.remainingCutURLs(urls, after: report)
             if remaining.isEmpty {
-                NSPasteboard.general.clearContents(); self.clearCut()
+                self.pasteboard.clearContents(); self.clearCut()
             } else if remaining.count != urls.count { self.copy(remaining, cut: true) }
         }
     }
@@ -144,7 +147,7 @@ final class FileOperationController {
     private func finish(_ report: OperationReport, title: String, window: NSWindow) {
         statusText = Self.resultStatus(report, title: title)
         notify()
-        NotificationCenter.default.post(name: Self.finished, object: nil,
+        notifications.post(name: Self.finished, object: nil,
                                         userInfo: ["completed": report.completed, "metadataOnly": report.metadataOnly])
         if report.error != nil { Self.failureAlert(report, title: title).beginSheetModal(for: window) }
     }

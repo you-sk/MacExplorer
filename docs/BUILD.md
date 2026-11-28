@@ -104,3 +104,7 @@ zsh scripts/release.shで、build/releases/<version>へUniversal開発用ZIPとc
 ## ボリューム異常系の追加試験（Issue #5）
 
 通常CIでは切断試験を行わない。所有トークン付き256 MiB APFSイメージを明示して実行する手順と安全ガードは[VOLUME-FAILURES.md](VOLUME-FAILURES.md)を参照。切断・読み取り専用化・実OS Trash拒否を扱うので、普段使いのボリュームを指定しない。`scripts/test.sh`は`--filter`等を`swift test`へ渡せるが、最終検証では全テストを実行する。
+
+### Issue #15のローカルAppKit試験
+
+macOS 27.0.1の今回の操作環境では、実シートが必要なKeyboardIntegrationTestsと、既存のwindow.sendEventを使う入力試験を異なる実行権限で確認した。`zsh scripts/test.sh --skip KeyboardIntegrationTests`と、通常のmacOS実行環境での`zsh scripts/test.sh --filter KeyboardIntegrationTests`の両方で全件を網羅する。終了コード0だけでなく最終のテスト件数・サマリーも確認する。[実際の制約と記録](validation/2026-11-28/issue-15/runner-notes.md)を参照。CIの既定の全テスト実行は維持している。

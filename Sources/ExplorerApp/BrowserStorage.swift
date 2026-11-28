@@ -11,6 +11,7 @@ extension BrowserViewController {
             if newTab { self?.newTab(url: url) } else { self?.navigate(url) }
         }
         thisMacView.onOtherPane = { [weak self] url in self?.workspace?.openOtherPane(url) }
+        thisMacView.collection.onKeyEvent = { [weak self] in self?.handleFileShortcut($0) == true }
         thisMacView.onBack = { [weak self] in self?.goBack() }
         thisMacView.onSelection = { [weak self] in self?.updateStatus() }
         thisMacView.collection.onFileAction = { [weak self] in self?.performFileAction($0) }

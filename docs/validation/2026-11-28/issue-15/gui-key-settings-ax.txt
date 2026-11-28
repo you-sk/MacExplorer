@@ -1,0 +1,29 @@
+Window: "MacExplorerの設定", App: Issue15 Keyboard.
+0 標準ウインドウ MacExplorerの設定, Secondary Actions: Raise
+	1 container
+		2 text ファイル操作のキー設定 設定したキーはファイル一覧で有効です。標準のメニューショートカットも引き続き使えます。未使用のファンクションキー、Control＋文字、Command＋Option＋文字を指定できます。Escで記録をキャンセルします。
+		3 ポップアップボタン Description: ファイル操作, Value: 名前を変更…
+		4 ボタン ⌃F, Description: ファイル操作キーを記録
+		5 ボタン このキーを既定に戻す
+		6 チェックボックス Deleteで戻る（従来の動作）, Value: 0
+		7 テキスト 既定ではDeleteで選択項目をゴミ箱へ移動します。完全削除は行いません。Control＋Optionと文字入力用のキーは予約済みです。macOSの設定によってはファンクションキーにFnが必要です。
+		8 ボタン すべての操作キーを既定に戻す
+		9 テキスト Description: キー設定の状態, Value: このキーは予約済みか、別の操作に割り当てられています。以前の設定を維持しました。
+	10 ツールバー
+		11 ボタン 一般, Secondary Actions: 次に移動, ツールバーから削除
+		12 ボタン アプリケーション, Secondary Actions: 前に移動, 次に移動, ツールバーから削除
+		13 ボタン ショートカット, Secondary Actions: 前に移動, 次に移動, ツールバーから削除
+		14 ボタン ファイル操作キー, Secondary Actions: 前に移動, 次に移動, ツールバーから削除
+		15 ボタン アップデート, Secondary Actions: 前に移動, ツールバーから削除
+	16 閉じるボタン
+	17 拡大/縮小ボタン (disabled)
+	18 テキスト MacExplorerの設定
+19 menu bar
+	20 Issue15 Keyboard
+	21 ファイル
+	22 編集
+	23 表示
+	24 移動
+	25 ウインドウ
+
+The focused UI element is 4 ボタン ⌃F, Description: ファイル操作キーを記録

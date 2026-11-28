@@ -128,6 +128,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         for controller in windows {
             controller.workspace.left.applyHiddenPreference()
             controller.workspace.right?.applyHiddenPreference()
+            controller.workspace.left.updateStatus()
+            controller.workspace.right?.updateStatus()
         }
     }
 
@@ -200,7 +202,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         if item.action == #selector(showAbout) || item.action == #selector(showSettings) || item.action == #selector(newWindowAction) { return true }
         if NSApp.keyWindow === settings?.window || NSApp.keyWindow === about?.window { return item.action == #selector(closeTab) }
         if item.action == #selector(fileOperation), let raw = item.representedObject as? String, let action = FileAction(rawValue: raw) {
-            if NSApp.keyWindow?.firstResponder is NSTextView, action == .trash || action == .rename { return false }
+            if NSApp.keyWindow?.firstResponder is NSTextView || NSApp.keyWindow?.attachedSheet != nil { return false }
+            if action == .rename {
+                let chord = AppPreferences.shared.fileKeyMap.primary(.rename)
+                item.keyEquivalent = chord.menuEquivalent; item.keyEquivalentModifierMask = NSEvent.ModifierFlags(rawValue: chord.modifiers)
+            }
+            // Menu equivalents must not operate on an inactive list while editing or in the tree.
+            if [.trash, .rename].contains(action), current?.browser.fileListHasFocus != true { return false }
             return current?.browser.canPerformFileAction(action) == true
         }
         if item.action == #selector(toggleDual) { item.state = current?.workspace.dualPane == true ? .on : .off }
@@ -379,20 +387,24 @@ final class ExplorerWindow: NSWindow {
     override func performKeyEquivalent(with event: NSEvent) -> Bool {
         if attachedSheet == nil, browser?.handleFileShortcut(event) == true { return true }
         if attachedSheet != nil { return super.performKeyEquivalent(with: event) }
-        // Arrow and function keys also carry .numericPad/.function on macOS.
-        let flags = event.modifierFlags.intersection([.command, .option, .control, .shift])
-        if flags == .option {
-            switch event.keyCode {
-            case 123: browser?.goBack(); return true
-            case 124: browser?.goForward(); return true
-            case 126: browser?.goUp(); return true
-            default: break
+        let flags = event.modifierFlags.intersection(FileKeyChord.modifierMask)
+        let treeFocused = workspace.map { firstResponder === $0.sidebar.outline } == true
+        let filesFocused = browser?.fileListHasFocus == true
+        // These commands belong to browsing surfaces, never text editors or VO chords.
+        if treeFocused, let command = browser?.keyboardPreferences.fileKeyMap.command(for: event), command.isNavigation {
+            browser?.performKeyboardCommand(command)
+            if let outline = workspace?.sidebar.outline { _ = makeFirstResponder(outline) }
+            return true
+        }
+        if treeFocused || filesFocused {
+            if event.keyCode == 48, flags.isEmpty || flags == .shift, let workspace {
+                _ = makeFirstResponder(treeFocused ? workspace.activeBrowser.activeFileView : workspace.sidebar.outline)
+                return true
+            }
+            if event.keyCode == 48, flags == .control || flags == [.control, .shift] {
+                browser?.cycleTab(flags == .control ? 1 : -1); return true
             }
         }
-        if event.keyCode == 48 && flags.contains(.control) {
-            browser?.cycleTab(flags.contains(.shift) ? -1 : 1); return true
-        }
-        if event.keyCode == 96 && flags.isEmpty { browser?.refresh(); return true }
         return super.performKeyEquivalent(with: event)
     }
 }
