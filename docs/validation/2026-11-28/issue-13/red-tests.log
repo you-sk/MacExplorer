@@ -1,0 +1,60 @@
+Building for debugging...
+[Constructing description]
+[Planning 1 / 184]
+[Planning deferred tasks]
+[Starting]
+[7 / 38] ExplorerCore
+[9 / 39] ExplorerCore
+[16 / 27] ExplorerAppTests-product
+[18 / 29] ExplorerAppTests-product
+[22 / 28] ExplorerAppTests-product
+[24 / 28] ExplorerAppTests-product
+Build complete! (2.92秒)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite PathInputTests started.
+◇ Test browserPathEditingSurvivesWindowIntegration() started.
+◇ Test beginningPathEditingKeepsTheFieldVisibleAndFocused() started.
+2026-11-28 22:08:16.720 swiftpm-testing-helper[41683:1376295] id createVolumeObserverSubsystem(NSWorkspaceNotificationCenter *): Failed to create volume observer.
+2026-11-28 22:08:16.720 swiftpm-testing-helper[41683:1376295] id createVolumeObserverSubsystem(NSWorkspaceNotificationCenter *): Failed to create volume observer.
+2026-11-28 22:08:16.720 swiftpm-testing-helper[41683:1376295] id createVolumeObserverSubsystem(NSWorkspaceNotificationCenter *): Failed to create volume observer.
+2026-11-28 22:08:16.955 swiftpm-testing-helper[41683:1376299] Connection Invalid error for service com.apple.hiservices-xpcservice.
+2026-11-28 22:08:16.955 swiftpm-testing-helper[41683:1376295] Error received in message reply handler: Connection invalid
+2026-11-28 22:08:16.960 swiftpm-testing-helper[41683:1376295] +[NSXPCSharedListener endpointForReply:withListenerName:replyErrorCode:]: an error occurred while attempting to obtain endpoint for listener 'ClientCallsAuxiliary': Connection invalid
+2026-11-28 22:08:16.960 swiftpm-testing-helper[41683:1376298] +[NSXPCSharedListener endpointForReply:withListenerName:replyErrorCode:]: an error occurred while attempting to obtain endpoint for listener 'com.apple.view-bridge': Connection invalid
+PATH_BEGIN hidden=true firstResponder=Optional(<NSTextView: 0x76d4f8a800>
+    Frame = {{0.00, 0.00}, {754.00, 15.00}}, Bounds = {{0.00, 0.00}, {754.00, 15.00}}
+    Horizontally resizable: NO, Vertically resizable: YES
+    MinSize = {754.00, 15.00}, MaxSize = {40000.00, 40000.00}
+) editor=Optional(<NSTextView: 0x76d4f8a800>
+    Frame = {{0.00, 0.00}, {754.00, 15.00}}, Bounds = {{0.00, 0.00}, {754.00, 15.00}}
+    Horizontally resizable: NO, Vertically resizable: YES
+    MinSize = {754.00, 15.00}, MaxSize = {40000.00, 40000.00}
+)
+✘ Test beginningPathEditingKeepsTheFieldVisibleAndFocused() recorded an issue at PathInputTests.swift:21:9: Expectation failed: !field.isHidden
+↳ !field.isHidden → true
+↳   field.isHidden → false
+↳     field → <NSTextField: 0x76d53a1500>
+↳     isHidden → true
+2026-11-28 22:08:17.030 swiftpm-testing-helper[41683:1376302] +[NSXPCSharedListener endpointForReply:withListenerName:replyErrorCode:]: an error occurred while attempting to obtain endpoint for listener 'com.apple.view-bridge': Connection invalid
+✘ Test beginningPathEditingKeepsTheFieldVisibleAndFocused() failed after 0.401 seconds with 1 issue.
+PATH_BROWSER hidden=true firstResponder=Optional(<NSTextView: 0x76d4f89e00>
+    Frame = {{0.00, 0.00}, {425.00, 15.00}}, Bounds = {{0.00, 0.00}, {425.00, 15.00}}
+    Horizontally resizable: NO, Vertically resizable: YES
+    MinSize = {425.00, 15.00}, MaxSize = {40000.00, 40000.00}
+) editor=Optional(<NSTextView: 0x76d4f89e00>
+    Frame = {{0.00, 0.00}, {425.00, 15.00}}, Bounds = {{0.00, 0.00}, {425.00, 15.00}}
+    Horizontally resizable: NO, Vertically resizable: YES
+    MinSize = {425.00, 15.00}, MaxSize = {40000.00, 40000.00}
+)
+✘ Test browserPathEditingSurvivesWindowIntegration() recorded an issue at PathInputTests.swift:41:9: Expectation failed: !field.isHidden
+↳ !field.isHidden → true
+↳   field.isHidden → false
+↳     field → <NSTextField: 0x1049edad0>
+↳     isHidden → true
+✘ Test browserPathEditingSurvivesWindowIntegration() failed after 0.438 seconds with 1 issue.
+✘ Suite PathInputTests failed after 0.438 seconds with 2 issues.
+✘ Test run with 2 tests in 1 suite failed after 0.439 seconds with 2 issues.
+Note: Some test targets reported failures:
+  - ExplorerAppTests (Swift Testing)

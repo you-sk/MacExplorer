@@ -1,0 +1,33 @@
+Building for debugging...
+[Using on-disk description]
+[2 / 7] ExplorerAppTests-product
+[4 / 9] ExplorerAppTests-product
+[7 / 10] ExplorerAppTests-product
+[9 / 13] ExplorerAppTests-product
+Build complete! (2.09秒)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite PathInputTests started.
+◇ Test beginningPathEditingKeepsTheFieldVisibleAndFocused() started.
+PATH_BEGIN fieldVisible=true editorFocused=true
+2026-11-28 22:13:29.811 swiftpm-testing-helper[42874:1382518] Connection Invalid error for service com.apple.hiservices-xpcservice.
+2026-11-28 22:13:29.811 swiftpm-testing-helper[42874:1382508] Error received in message reply handler: Connection invalid
+✔ Test beginningPathEditingKeepsTheFieldVisibleAndFocused() passed after 0.231 seconds.
+◇ Test editButtonAndRepeatedEntryPreserveTheDraftAndSelection() started.
+✔ Test editButtonAndRepeatedEntryPreserveTheDraftAndSelection() passed after 0.134 seconds.
+◇ Test escapeCancelsWithoutCommittingAndAllowsReentry() started.
+✔ Test escapeCancelsWithoutCommittingAndAllowsReentry() passed after 0.028 seconds.
+◇ Test returnCommitsTheCompleteLiteralDraftOnce() started.
+✔ Test returnCommitsTheCompleteLiteralDraftOnce() passed after 0.020 seconds.
+◇ Test browserPathEditingSurvivesWindowIntegration(searching:) started.
+◇ Test case passing 1 argument searching → false to browserPathEditingSurvivesWindowIntegration(searching:) started.
+2026-11-28 22:13:30.058 swiftpm-testing-helper[42874:1382508] +[NSXPCSharedListener endpointForReply:withListenerName:replyErrorCode:]: an error occurred while attempting to obtain endpoint for listener 'ClientCallsAuxiliary': Connection invalid
+2026-11-28 22:13:30.059 swiftpm-testing-helper[42874:1382516] +[NSXPCSharedListener endpointForReply:withListenerName:replyErrorCode:]: an error occurred while attempting to obtain endpoint for listener 'com.apple.view-bridge': Connection invalid
+PATH_BROWSER searching=false literalDestination=日本語 %@ 100% navigation=success
+◇ Test case passing 1 argument searching → true to browserPathEditingSurvivesWindowIntegration(searching:) started.
+2026-11-28 22:13:30.154 swiftpm-testing-helper[42874:1382518] +[NSXPCSharedListener endpointForReply:withListenerName:replyErrorCode:]: an error occurred while attempting to obtain endpoint for listener 'com.apple.view-bridge': Connection invalid
+PATH_BROWSER searching=true literalDestination=日本語 %@ 100% navigation=success
+✔ Test browserPathEditingSurvivesWindowIntegration(searching:) with 2 test cases passed after 0.531 seconds.
+✔ Suite PathInputTests passed after 0.946 seconds.
+✔ Test run with 5 tests in 1 suite passed after 0.946 seconds.

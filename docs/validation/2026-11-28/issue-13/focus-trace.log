@@ -1,0 +1,43 @@
+Building for debugging...
+[Using on-disk description]
+[2 / 4] Explorer-product
+[4 / 6] Explorer-product
+[5 / 6] Explorer-product
+[6 / 6] Explorer-product
+[10 / 18] ExplorerApp
+[12 / 20] ExplorerApp
+[16 / 24] ExplorerApp
+[18 / 19] ExplorerAppTests-product
+Build complete! (3.92秒)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite PathInputTests started.
+◇ Test beginningPathEditingKeepsTheFieldVisibleAndFocused() started.
+PATH_TRACE before makeFirstResponder hidden=false
+PATH_TRACE after makeFirstResponder hidden=false
+PATH_TRACE didEndEditing movement=Optional(0) stack=["0   ExplorerAppTests                    0x000000010a099034 $s11ExplorerApp7PathBarC24controlTextDidEndEditingyy10Foundation12NotificationVF + 596", "1   ExplorerAppTests                    0x000000010a09959c $s11ExplorerApp7PathBarC24controlTextDidEndEditingyy10Foundation12NotificationVFTo + 264", "2   CoreFoundation                      0x00000001902171a0 __CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ + 148", "3   CoreFoundation                      0x00000001902a6394 ___CFXRegistrationPost_block_invoke + 92", "4   CoreFoundation                      0x00000001902a62d8 _CFXRegistrationPost + 440", "5   CoreFoundation                      0x00000001901e33d0 _CFXNotificationPost + 688", "6   Foundation                          0x00000001918d438c -[NSNotificationCenter postNotificationName:object:userInfo:] + 88", "7   AppKit                              0x0000000194a10b28 -[NSTextField textDidEndEditing:] + 264", "8   CoreFoundation                      0x00000001902171a0 __CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ + 148", "9   CoreFoundation                      0x00000001902a6394 ___CFXRegistrationPost_block_invoke + 92", "10  CoreFoundation                      0x00000001902a62d8 _CFXRegistrationPost + 440", "11  CoreFoundation                      0x00000001901e33d0 _CFXNotificationPost + 688"]
+PATH_TRACE after selectText hidden=true
+PATH_BEGIN hidden=true firstResponder=Optional(<NSTextView: 0x7c14fd8500>
+    Frame = {{0.00, 0.00}, {754.00, 15.00}}, Bounds = {{0.00, 0.00}, {754.00, 15.00}}
+    Horizontally resizable: NO, Vertically resizable: YES
+    MinSize = {754.00, 15.00}, MaxSize = {40000.00, 40000.00}
+) editor=Optional(<NSTextView: 0x7c14fd8500>
+    Frame = {{0.00, 0.00}, {754.00, 15.00}}, Bounds = {{0.00, 0.00}, {754.00, 15.00}}
+    Horizontally resizable: NO, Vertically resizable: YES
+    MinSize = {754.00, 15.00}, MaxSize = {40000.00, 40000.00}
+)
+✘ Test beginningPathEditingKeepsTheFieldVisibleAndFocused() recorded an issue at PathInputTests.swift:21:9: Expectation failed: !field.isHidden
+↳ !field.isHidden → true
+↳   field.isHidden → false
+↳     field → <NSTextField: 0x1054950c0>
+↳     isHidden → true
+2026-11-28 22:08:55.521 swiftpm-testing-helper[41861:1377134] Error received in message reply handler: Connection invalid
+2026-11-28 22:08:55.521 swiftpm-testing-helper[41861:1377140] Connection Invalid error for service com.apple.hiservices-xpcservice.
+2026-11-28 22:08:55.524 swiftpm-testing-helper[41861:1377134] +[NSXPCSharedListener endpointForReply:withListenerName:replyErrorCode:]: an error occurred while attempting to obtain endpoint for listener 'ClientCallsAuxiliary': Connection invalid
+2026-11-28 22:08:55.525 swiftpm-testing-helper[41861:1377138] +[NSXPCSharedListener endpointForReply:withListenerName:replyErrorCode:]: an error occurred while attempting to obtain endpoint for listener 'com.apple.view-bridge': Connection invalid
+✘ Test beginningPathEditingKeepsTheFieldVisibleAndFocused() failed after 0.256 seconds with 1 issue.
+✘ Suite PathInputTests failed after 0.256 seconds with 1 issue.
+✘ Test run with 1 test in 1 suite failed after 0.256 seconds with 1 issue.
+Note: Some test targets reported failures:
+  - ExplorerAppTests (Swift Testing)

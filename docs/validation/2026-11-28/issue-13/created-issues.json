@@ -1,0 +1,37 @@
+[
+  {
+    "priority": "1",
+    "title": "[P1・優先1] Cmd+Lのパス入力が維持されない問題を切り分ける",
+    "url": "https://github.com/you-sk/MacExplorer/issues/13"
+  },
+  {
+    "priority": "2",
+    "title": "[P1・優先2] 左ツリーの展開・選択状態を独立管理する",
+    "url": "https://github.com/you-sk/MacExplorer/issues/14"
+  },
+  {
+    "priority": "3",
+    "title": "[P2・優先3] Windows風キー操作と変更可能なキーマップを整備する",
+    "url": "https://github.com/you-sk/MacExplorer/issues/15"
+  },
+  {
+    "priority": "4",
+    "title": "[安全運用・優先4] 保全領域の容量表示と確認付き整理を整備する",
+    "url": "https://github.com/you-sk/MacExplorer/issues/16"
+  },
+  {
+    "priority": "5",
+    "title": "[性能・優先5] 大量ファイルと大容量転送の応答性を検証する",
+    "url": "https://github.com/you-sk/MacExplorer/issues/17"
+  },
+  {
+    "priority": "6",
+    "title": "[P4・優先6] ツリー・ペイン幅・表示列の設定保存を整備する",
+    "url": "https://github.com/you-sk/MacExplorer/issues/18"
+  },
+  {
+    "priority": "7",
+    "title": "[配布・優先7] 配布向け署名・公証と対応環境の検証を準備する",
+    "url": "https://github.com/you-sk/MacExplorer/issues/19"
+  }
+]

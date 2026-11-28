@@ -28,7 +28,7 @@
 
 ## 現在の残件と推奨順序（2026-11-28、PR #12マージ後）
 
-PR #12をmainへマージ（`3bf8ca49ed8ef1b7104fab1b1f106a6259d9ffc7`）し、Issue #6はCLOSED。GitHubの未完了Issue・未マージPRはいずれも0件と確認した。以下の新しい候補はまだIssue化していない。この節を最新の作業順序とし、冒頭の初回計画や過去の検証記録の「未実装」「次回」を現在の残件と混同しない。
+PR #12をmainへマージ（`3bf8ca49ed8ef1b7104fab1b1f106a6259d9ffc7`）し、Issue #6はCLOSED。GitHubの未完了Issue・未マージPRはいずれも0件と確認した。以下の残課題はその後Issue #13〜#19として登録した（Issue化前の証跡はremaining-workの記録を参照）。この節を最新の作業順序とし、冒頭の初回計画や過去の検証記録の「未実装」「次回」を現在の残件と混同しない。
 
 ### 完了済みの範囲
 
@@ -47,13 +47,13 @@ PR #12の[Actions](https://github.com/you-sk/MacExplorer/actions/runs/4614670896
 
 | 順序 | 項目・優先区分 | 状態と理由 | 完了条件・検証 | 主な変更対象・依存 |
 | --- | --- | --- | --- | --- |
-| 1 | アドレス入力のフォーカス切り分け（P1、不具合候補） | VoiceOver検証中、Cmd+Lで入力欄が維持されない観測があり、オフでも同様。原因や一般ユーザー操作での再現は未確定。日常移動に直結するため最初に限定調査 | Cmd+L/編集ボタン、通常/検索表示、VOオン/オフ、実キー/ツール操作を比較。再現時は入力文字列とフォーカスを維持し、Enter/Esc、無効/日本語パスを回帰確認。ツールだけの問題ならアプリは変更せず記録 | PathBar.beginEditing/update/controlTextDidEndEditing、Browser.editPath/updateSearchControls、ExplorerWindow.makeFirstResponder、Workspace.activatePane。小〜中 |
-| 2 | 左ツリーの展開・選択状態を独立管理（P1、中心課題） | 基本の展開と選択の分離は動作確認済み。しかしrebuildはノードを作り直し、複数枝の展開状態を保存/復元するモデルがない | 未選択枝の展開で右一覧を変えない。お気に入り/隠し設定/ボリューム更新後も存続する枝を復元。非同期読込の逆転や消失項目で選択を誤らない。祖先折畳時の選択表示を仕様化 | FolderSidebar、Workspace同期、状態モデル。中。1のフォーカス問題を切り分けてから |
-| 3 | Windows風キーの統一と設定可能化（P2） | Enter/F2/Cmd+C/X/V等は既存。MacのDelete/Backspaceは現在「戻る」で、Forward DeleteがTrash。希望仕様との差が残る。キー割り当ては主にハードコード | 通常DeleteをTrashへ変更する既定/設定を決める。入力欄・シート・VOコマンドを奪わない。ツリー上下左右・Tab、一覧details/icons/content、JIS/US/Fn、部分失敗後cut/Undoをfixtureで検証 | コマンドID/キーマップ、ExplorerWindow、FileTableView、FileCollectionView、FolderOutlineView、設定。中〜大。2のフォーカス/選択仕様に依存 |
-| 4 | 保全領域の容量表示と確認付き整理（安全運用） | 保全・書き出しはあるが、失敗記録の中身はJSON中心で容量表示/整理UIがない。保全を残す設計による容量増加を扱う | 元/先/保全日時/状態/使用量を表示し、新規フォルダへの書き出しを確認できる。壊れた/オフラインの記録を誤って成功扱いしない。整理は対象・確認・失敗時の保全方針を先に決める。自動期限削除は先行させない | RecoveryJournal、RecoveryUI。中〜大。既存P0の保全条件を維持 |
-| 5 | 大量ファイル/大容量の応答性（性能・P1/P4） | SHA-256・再帰snapshot・操作前保全の追加I/Oがある。64 MiB参考測定はあるが、巨大な木の上限評価はない | 上限付きfixtureで列挙/ツリー/検索/転送の時間、メモリ、キャンセル待ちを測定。UIが応答し、途中出力の保全条件を保つ。測定前に検査を省く最適化をしない | FileOperations/snapshot、FolderSidebar、DirectorySearch、表示更新。中 |
-| 6 | 表示と保存設定（P4） | ツリー永続化、ペイン幅、列構成等の整備・検証が残る。既存のタブ/セッション/ウインドウ保存を再実装しない | 再起動、画面変更、破損設定、消失パスで安全な復元。列幅/順序/表示、サイドバー幅、隠し設定の整合を確認 | SessionStore、WorkspaceSession、Sidebarモデル、BrowserPresentation、ExplorerWindow。中。2の状態モデルを再利用 |
-| 7 | 配布準備と対応環境の実測（配布段階） | Universal生成は成功しているが、Intel実機・macOS最小対応版・ネットワーク/クラウドの障害挙動は未検証。独立したDeveloper ID署名/公証と自動更新は未設定 | 配布対象を決めて動作/権限/回収/アップグレードを確認。一般配布前に署名・公証を用意。自動更新は別の鍵/署名feedと検証後に有効化 | [RELEASING.md](RELEASING.md)、scripts/release/sign、Info.plist、Sparkle設定。所有者の認証準備が必要になる段階で調整 |
+| 1（[#13](https://github.com/you-sk/MacExplorer/issues/13)） | アドレス入力のフォーカス切り分け（P1、不具合候補） | VoiceOver検証中、Cmd+Lで入力欄が維持されない観測があり、オフでも同様。Issue #13の修正前GUIとAppKitテストで再現。makeFirstResponder後のselectTextによる編集終了通知で入力欄が隠れる経路を特定し、専用ブランチで局所修正・回帰/実画面検証済み。未push・Issueは開いたまま（[記録](validation/2026-11-28/issue-13/README.md)）。 | Cmd+L/編集ボタン、通常/検索表示、VOオン/オフ、実キー/ツール操作を比較。再現時は入力文字列とフォーカスを維持し、Enter/Esc、無効/日本語パスを回帰確認。ツールだけの問題ならアプリは変更せず記録 | PathBar.beginEditing/update/controlTextDidEndEditing、Browser.editPath/updateSearchControls、ExplorerWindow.makeFirstResponder、Workspace.activatePane。小〜中 |
+| 2（[#14](https://github.com/you-sk/MacExplorer/issues/14)） | 左ツリーの展開・選択状態を独立管理（P1、中心課題） | 基本の展開と選択の分離は動作確認済み。しかしrebuildはノードを作り直し、複数枝の展開状態を保存/復元するモデルがない | 未選択枝の展開で右一覧を変えない。お気に入り/隠し設定/ボリューム更新後も存続する枝を復元。非同期読込の逆転や消失項目で選択を誤らない。祖先折畳時の選択表示を仕様化 | FolderSidebar、Workspace同期、状態モデル。中。1のフォーカス問題を切り分けてから |
+| 3（[#15](https://github.com/you-sk/MacExplorer/issues/15)） | Windows風キーの統一と設定可能化（P2） | Enter/F2/Cmd+C/X/V等は既存。MacのDelete/Backspaceは現在「戻る」で、Forward DeleteがTrash。希望仕様との差が残る。キー割り当ては主にハードコード | 通常DeleteをTrashへ変更する既定/設定を決める。入力欄・シート・VOコマンドを奪わない。ツリー上下左右・Tab、一覧details/icons/content、JIS/US/Fn、部分失敗後cut/Undoをfixtureで検証 | コマンドID/キーマップ、ExplorerWindow、FileTableView、FileCollectionView、FolderOutlineView、設定。中〜大。2のフォーカス/選択仕様に依存 |
+| 4（[#16](https://github.com/you-sk/MacExplorer/issues/16)） | 保全領域の容量表示と確認付き整理（安全運用） | 保全・書き出しはあるが、失敗記録の中身はJSON中心で容量表示/整理UIがない。保全を残す設計による容量増加を扱う | 元/先/保全日時/状態/使用量を表示し、新規フォルダへの書き出しを確認できる。壊れた/オフラインの記録を誤って成功扱いしない。整理は対象・確認・失敗時の保全方針を先に決める。自動期限削除は先行させない | RecoveryJournal、RecoveryUI。中〜大。既存P0の保全条件を維持 |
+| 5（[#17](https://github.com/you-sk/MacExplorer/issues/17)） | 大量ファイル/大容量の応答性（性能・P1/P4） | SHA-256・再帰snapshot・操作前保全の追加I/Oがある。64 MiB参考測定はあるが、巨大な木の上限評価はない | 上限付きfixtureで列挙/ツリー/検索/転送の時間、メモリ、キャンセル待ちを測定。UIが応答し、途中出力の保全条件を保つ。測定前に検査を省く最適化をしない | FileOperations/snapshot、FolderSidebar、DirectorySearch、表示更新。中 |
+| 6（[#18](https://github.com/you-sk/MacExplorer/issues/18)） | 表示と保存設定（P4） | ツリー永続化、ペイン幅、列構成等の整備・検証が残る。既存のタブ/セッション/ウインドウ保存を再実装しない | 再起動、画面変更、破損設定、消失パスで安全な復元。列幅/順序/表示、サイドバー幅、隠し設定の整合を確認 | SessionStore、WorkspaceSession、Sidebarモデル、BrowserPresentation、ExplorerWindow。中。2の状態モデルを再利用 |
+| 7（[#19](https://github.com/you-sk/MacExplorer/issues/19)） | 配布準備と対応環境の実測（配布段階） | Universal生成は成功しているが、Intel実機・macOS最小対応版・ネットワーク/クラウドの障害挙動は未検証。独立したDeveloper ID署名/公証と自動更新は未設定 | 配布対象を決めて動作/権限/回収/アップグレードを確認。一般配布前に署名・公証を用意。自動更新は別の鍵/署名feedと検証後に有効化 | [RELEASING.md](RELEASING.md)、scripts/release/sign、Info.plist、Sparkle設定。所有者の認証準備が必要になる段階で調整 |
 
 既存タブ・お気に入り・検索は利用可能で、未実装機能として一から追加する対象ではない。パス履歴の専用UIや検索条件拡張等のP5は、上記の基本操作が安定してから個別に選定する。左ツリー＋右一覧を主軸とし、2つの独立一覧の拡張を優先しない。
 
