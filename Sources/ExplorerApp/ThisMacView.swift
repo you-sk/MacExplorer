@@ -89,22 +89,22 @@ private final class StorageCard: NSCollectionViewItem {
     func configure(_ location: StorageLocation, query: String, onSelect: @escaping () -> Void) {
         loadViewIfNeeded()
         SearchHighlight.apply(location.title, to: name, query: query)
-        SearchHighlight.apply(location.detail, to: subtitle, query: query, color: .secondaryLabelColor)
+        SearchHighlight.apply(DailyPresentation().storageDetail(location), to: subtitle, query: query, color: .secondaryLabelColor)
         picture.image = StorageArtwork.icon(location.kind)
         bar.capacity = location.capacity; bar.isHidden = location.capacity == nil
         if let capacity = location.capacity {
-            capacityLabel.stringValue = "\(ByteCountFormatter.string(fromByteCount: capacity.available, countStyle: .file)) free of \(ByteCountFormatter.string(fromByteCount: capacity.total, countStyle: .file))"
+            capacityLabel.stringValue = L10n.format("%@ free of %@", ByteCountFormatter.string(fromByteCount: capacity.available, countStyle: .file), ByteCountFormatter.string(fromByteCount: capacity.total, countStyle: .file))
             capacityLabel.textColor = capacity.lowSpace ? .systemRed : .secondaryLabelColor
         } else {
-            capacityLabel.stringValue = location.kind == .googleDrive || location.kind == .cloud ? "Cloud storage" : "Storage information unavailable"
+            capacityLabel.stringValue = L10n.text(location.kind == .googleDrive || location.kind == .cloud ? "Cloud storage" : "Storage information unavailable")
             capacityLabel.textColor = .secondaryLabelColor
         }
         let tile = view as! StorageTile
         tile.onPress = onSelect
         tile.dropDestination = location.readOnly ? nil : { location.url }
         view.toolTip = location.url.path + "\n" + capacityLabel.stringValue
-        view.setAccessibilityLabel("\(location.title), \(location.detail), \(capacityLabel.stringValue)")
-        view.setAccessibilityHelp("Double-click or press Return to open this location.")
+        view.setAccessibilityLabel("\(location.title), \(subtitle.stringValue), \(capacityLabel.stringValue)")
+        view.setAccessibilityHelp(L10n.text("Double-click or press Return to open this location."))
         view.needsLayout = true
     }
 }
@@ -131,7 +131,7 @@ final class ThisMacView: NSView, NSCollectionViewDataSource, NSCollectionViewDel
         collection.dataSource = self; collection.delegate = self
         collection.register(StorageCard.self, forItemWithIdentifier: StorageCard.identifier)
         collection.register(FileGroupHeader.self, forSupplementaryViewOfKind: NSCollectionView.elementKindSectionHeader, withIdentifier: FileGroupHeader.identifier)
-        collection.setAccessibilityLabel("This Mac drives and network locations")
+        collection.setAccessibilityLabel(L10n.text("This Mac drives and network locations"))
         collection.onOpen = { [weak self] in self?.openSelection(newTab: NSApp.currentEvent?.modifierFlags.contains(.command) == true) }
         collection.onBack = { [weak self] in self?.onBack?() }
         collection.onContext = { [weak self] path in self?.collection.selectionIndexPaths = path.map { [$0] } ?? []; self?.onSelection?() }
@@ -158,7 +158,7 @@ final class ThisMacView: NSView, NSCollectionViewDataSource, NSCollectionViewDel
     func update(_ locations: [StorageLocation], query: String, loading: Bool) {
         self.query = query
         let selected = selectedLocation?.id
-        let values = StorageDiscovery.overview(locations, query: query)
+        let values = DailyPresentation().storageOverview(locations, query: query)
         sections = [("Devices and drives", values.filter { !$0.isNetworkLocation }), ("Network locations", values.filter(\.isNetworkLocation))].filter { !$0.1.isEmpty }
         collection.reloadData(); flow.invalidateLayout()
         if let selected {
@@ -166,7 +166,7 @@ final class ThisMacView: NSView, NSCollectionViewDataSource, NSCollectionViewDel
                 if let item = entry.1.firstIndex(where: { $0.id == selected }) { collection.selectionIndexPaths = [IndexPath(item: item, section: section)] }
             }
         }
-        empty.stringValue = loading ? "Discovering drives and cloud folders…" : query.isEmpty ? "No storage locations are available." : "No locations match “\(query)”."
+        empty.stringValue = loading ? L10n.text("Discovering drives and cloud folders…") : query.isEmpty ? L10n.text("No storage locations are available.") : L10n.format("No locations match “%@”.", query)
         empty.isHidden = !values.isEmpty
     }
     func location(_ path: IndexPath) -> StorageLocation? {
@@ -190,7 +190,7 @@ final class ThisMacView: NSView, NSCollectionViewDataSource, NSCollectionViewDel
     func collectionView(_ collectionView: NSCollectionView, viewForSupplementaryElementOfKind kind: String, at path: IndexPath) -> NSView {
         let header = collectionView.makeSupplementaryView(ofKind: kind, withIdentifier: FileGroupHeader.identifier, for: path) as! FileGroupHeader
         let section = sections[path.section]
-        header.configure(title: section.0, count: section.1.count, collapsed: collapsed.contains(section.0))
+        header.configure(title: L10n.text(section.0), count: section.1.count, collapsed: collapsed.contains(section.0))
         header.onToggle = { [weak self] in
             guard let self else { return }
             if self.collapsed.contains(section.0) { self.collapsed.remove(section.0) } else { self.collapsed.insert(section.0) }

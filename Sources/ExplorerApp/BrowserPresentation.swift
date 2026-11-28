@@ -14,7 +14,7 @@ extension BrowserViewController: NSCollectionViewDataSource, NSCollectionViewDel
         collection.register(FileGroupHeader.self, forSupplementaryViewOfKind: NSCollectionView.elementKindSectionHeader, withIdentifier: FileGroupHeader.identifier)
         collection.dataSource = self; collection.delegate = self
         collection.autoresizingMask = [.width]
-        collection.setAccessibilityLabel("Files, icon view")
+        collection.setAccessibilityLabel(L10n.text("Files, icon view"))
         collection.registerForDraggedTypes([.fileURL])
         collection.setDraggingSourceOperationMask([.copy, .move], forLocal: true)
         collection.setDraggingSourceOperationMask(.copy, forLocal: false)

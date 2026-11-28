@@ -37,9 +37,9 @@ final class ContentResultCell: NSTableCellView {
         let path = item.url.deletingLastPathComponent().path
         SearchHighlight.apply(item.name, to: nameLabel, query: query)
         locationLabel.configure(path, query: query, file: item.url, onOpen: onReveal)
-        modifiedLabel.stringValue = "Date modified: \(modified)"
-        sizeLabel.stringValue = "Size: " + (item.size.map { ByteCountFormatter.string(fromByteCount: $0, countStyle: .file) } ?? "—")
-        kindLabel.stringValue = "Type: \(item.kind)"
+        modifiedLabel.stringValue = L10n.format("Date modified: %@", modified)
+        sizeLabel.stringValue = L10n.format("Size: %@", item.size.map { ByteCountFormatter.string(fromByteCount: $0, countStyle: .file) } ?? "—")
+        kindLabel.stringValue = L10n.format("Type: %@", DailyPresentation().kind(item))
         picture.image = icon
         alphaValue = dimmed ? 0.35 : item.isHidden ? 0.6 : 1
         nameLabel.toolTip = item.name
@@ -100,7 +100,7 @@ extension BrowserViewController {
             default: column.isHidden = content
             }
         }
-        table.setAccessibilityLabel(content ? (tab.hasSearchQuery ? "Search results, Content view" : "Files, Content view") : "Files in current folder")
+        table.setAccessibilityLabel(L10n.text(content ? (tab.hasSearchQuery ? "Search results, Content view" : "Files, Content view") : "Files in current folder"))
         fitContentTable()
     }
 

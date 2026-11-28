@@ -17,13 +17,16 @@ public struct StorageLocation: Identifiable, Equatable, Sendable {
     public let url: URL
     public var title: String
     public var detail: String
+    /// Only app-owned descriptions carry a localization key; provider/account text stays literal.
+    public var detailLocalizationKey: String?
     public var kind: Kind
     public var capacity: StorageCapacity?
     public var readOnly: Bool
     public var children: [StorageLocation]
     public var isNetworkLocation: Bool { kind == .network || kind == .googleDrive || kind == .cloud }
-    public init(url: URL, title: String, detail: String = "", kind: Kind, capacity: StorageCapacity? = nil, readOnly: Bool = false, children: [StorageLocation] = []) {
+    public init(url: URL, title: String, detail: String = "", kind: Kind, capacity: StorageCapacity? = nil, readOnly: Bool = false, children: [StorageLocation] = [], detailLocalizationKey: String? = nil) {
         self.url = url; self.title = title; self.detail = detail; self.kind = kind
+        self.detailLocalizationKey = detailLocalizationKey
         self.capacity = capacity; self.readOnly = readOnly; self.children = children
     }
 }
@@ -49,9 +52,10 @@ public enum StorageDiscovery {
         let capacityURL = url.path == "/" && FileManager().fileExists(atPath: "/System/Volumes/Data") ? URL(fileURLWithPath: "/System/Volumes/Data") : url
         let capacity = try? capacityURL.resourceValues(forKeys: [.volumeTotalCapacityKey, .volumeAvailableCapacityKey, .volumeIsReadOnlyKey])
         let readOnly = values?.volumeIsReadOnly ?? false
+        let detail = kind == .network ? "Network drive" : url.path == "/" ? "Local disk" : readOnly ? "Read-only volume" : kind == .internalDrive ? "Local disk" : "External volume"
         return StorageLocation(url: url, title: values?.volumeName ?? (url.path == "/" ? "Macintosh HD" : url.lastPathComponent),
-            detail: kind == .network ? "Network drive" : url.path == "/" ? "Local disk" : readOnly ? "Read-only volume" : kind == .internalDrive ? "Local disk" : "External volume", kind: kind,
-            capacity: StorageCapacity(total: capacity?.volumeTotalCapacity.map(Int64.init), available: capacity?.volumeAvailableCapacity.map(Int64.init)), readOnly: readOnly)
+            detail: detail, kind: kind,
+            capacity: StorageCapacity(total: capacity?.volumeTotalCapacity.map(Int64.init), available: capacity?.volumeAvailableCapacity.map(Int64.init)), readOnly: readOnly, detailLocalizationKey: detail)
     }
     /// Only enumerate provider roots and familiar entry folders, never their file contents.
     public static func cloudRoots(home: URL, mounted: [URL]) -> [URL] {

@@ -176,19 +176,32 @@ final class FileOperationController {
         return alert
     }
 
+    static func nameAlert(title: String, initial: String, bundle: Bundle = L10n.bundle) -> (NSAlert, NSTextField) {
+        let strings = DailyPresentation(bundle: bundle)
+        let alert = NSAlert(); alert.messageText = strings.text(title)
+        alert.addButton(withTitle: strings.text(title == "New Folder" ? "Create" : "Rename"))
+        alert.addButton(withTitle: strings.text("Cancel"))
+        alert.buttons[0].keyEquivalent = "\r"; alert.buttons[1].keyEquivalent = "\u{1b}"
+        let field = NSTextField(string: initial); field.frame = NSRect(x: 0, y: 0, width: 340, height: 26)
+        field.setAccessibilityLabel(strings.text("Name")); alert.accessoryView = field; alert.window.initialFirstResponder = field
+        return (alert, field)
+    }
+    static func invalidNameAlert(_ error: Error, bundle: Bundle = L10n.bundle) -> NSAlert {
+        let alert = NSAlert(); alert.messageText = DailyPresentation(bundle: bundle).text("That name can’t be used")
+        alert.informativeText = OperationPresentation(bundle: bundle).error(error)
+        alert.addButton(withTitle: DailyPresentation(bundle: bundle).text("OK"))
+        return alert
+    }
+
     func askName(title: String, initial: String, selectStem: Bool, window: NSWindow,
                  submit: @escaping (String) -> Void) {
         guard !busy, window.attachedSheet == nil else { return }
-        let alert = NSAlert(); alert.messageText = L10n.text(title)
-        alert.addButton(withTitle: L10n.text(title == "New Folder" ? "Create" : "Rename")); alert.addButton(withTitle: L10n.text("Cancel"))
-        let field = NSTextField(string: initial); field.frame = NSRect(x: 0, y: 0, width: 340, height: 26)
-        field.setAccessibilityLabel(L10n.text("Name")); alert.accessoryView = field; alert.window.initialFirstResponder = field
+        let (alert, field) = Self.nameAlert(title: title, initial: initial)
         alert.beginSheetModal(for: window) { response in
             guard response == .alertFirstButtonReturn else { return }
             do { try FileOperationEngine.validateName(field.stringValue); submit(field.stringValue) }
             catch {
-                let errorAlert = NSAlert(); errorAlert.messageText = L10n.text("That name can’t be used")
-                errorAlert.informativeText = OperationPresentation().error(error); errorAlert.beginSheetModal(for: window)
+                Self.invalidNameAlert(error).beginSheetModal(for: window)
             }
         }
         field.selectText(nil)
