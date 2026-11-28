@@ -49,5 +49,7 @@ Restoration:
 - Closed the utility/settings windows and returned the app to the fixture folder with search closed.
 - No file creation/rename/Trash/transfer committed during this verification.
 
-Pending listening confirmation:
-A follow-up question asked whether New Folder and Search control announcements matched the observed Tab order. No answer recorded yet. Do not mark per-control spoken order passed from AX focus alone.
+Follow-up manual confirmation (2026-11-28 JST):
+After receiving steps for dialog/search speech order, VO+arrows/group traversal and the invalid-name error, the user replied:
+「気になる点はなかったよ、意図通りに説明された」
+Record this as user-performed verification of the guided representative workflow. The agent did not capture speech/caption output or an item-by-item transcript. AX focus alone is not the basis for the spoken-order result.
