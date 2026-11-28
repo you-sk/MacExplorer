@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Search.txt",
+    "sha256": "dd694c4fed317b082bf350fa550fd2da549f698a013f64ecf0e4e98346ee13e1",
+    "expectedContentMatches": true
+  },
+  {
+    "name": "名前変更テスト.txt",
+    "sha256": "dd694c4fed317b082bf350fa550fd2da549f698a013f64ecf0e4e98346ee13e1",
+    "expectedContentMatches": true
+  },
+  {
+    "name": "Folder/検索テスト.txt",
+    "sha256": "e8f9dd05350c4ccf39d2474cc2045812639ee5c2cfe458f367117cb4951c1586",
+    "expectedContentMatches": true
+  }
+]

@@ -1,0 +1,53 @@
+2026-11-28 JST / macOS 27.0.1 / MacExplorer 0.11.3 (28)
+Artifact: build/MacExplorer.app (code from PR #11)
+Fixture: /private/tmp/macexplorer-issue6-ui-pdumt5x2 (dedicated prior localization fixture)
+
+Native System Settings > Accessibility > VoiceOver:
+- Initial switch: off.
+- Switched temporarily: on.
+VoiceOver Utility > Visuals > Panels and Menus:
+- Show caption panel: already 1; not changed.
+General:
+- Allow VoiceOver to be controlled with AppleScript: already 0; not changed.
+
+User listening observation (direct chat reply):
+「日本語の読み上げが聞こえる」
+This confirms audible Japanese output, not every individual utterance/order.
+
+Actual keyboard focus observed via CUA AX state with VoiceOver on:
+New Folder sheet:
+  Initial: text field Name, value 新しいフォルダ (selected).
+  Tab 1: button キャンセル.
+  Tab 2: button 作成.
+  Tab 3: text field Name (selected text).
+  Escape: returned to browser; no item created.
+Search:
+  text field macexplorer-issue6-ui-pdumt5x2を検索, value 検索.
+  Tab 1: button 検索をクリア.
+  Tab 2: button 検索.
+  Tab 3: button 検索を閉じる.
+  Tab 4: menu button 並べ替え, description 並べ替えとグループ化.
+Search results:
+  検索テスト.txt / TXTファイル / 1件の検索結果 / 検索が完了しました.
+  Selecting result: 1件の検索結果 · 1件を選択.
+Rename sheet opened using F2:
+  Initial: text field Name, value 検索テスト.txt (stem selected).
+  Tab 1: button キャンセル.
+  Tab 2: button 名前を変更.
+  Shift-Tab: button キャンセル.
+  Escape: returned to selected search result; no file renamed.
+
+Limitations observed:
+- CUA getApp(com.apple.VoiceOver) times out; caption text cannot be extracted through that binding.
+- VO+Right / VO+Shift+Escape did not produce an observable cursor/caption result through the tool. This is not a verified VoiceOver traversal pass.
+- Some early actions while utility/settings were open had no observable result. After closing those windows and rebinding MacExplorer, normal search/input actions worked. A process sample showed the app main thread waiting for events, not a stuck app frame. This does not prove there can never be a hang.
+- Cmd+L path editing failed to remain observable both with VoiceOver on and after restoring it off (search view and normal folder). Not classified as a VoiceOver-specific regression; further app/tool focus isolation is needed.
+
+Restoration:
+- Native System Settings VoiceOver switch observed on, clicked once, observed off.
+- Utility caption checkbox, speech options, AppleScript control permission and system audio settings were not changed.
+- Closed the utility/settings windows and returned the app to the fixture folder with search closed.
+- No file creation/rename/Trash/transfer committed during this verification.
+
+Pending listening confirmation:
+A follow-up question asked whether New Folder and Search control announcements matched the observed Tab order. No answer recorded yet. Do not mark per-control spoken order passed from AX focus alone.

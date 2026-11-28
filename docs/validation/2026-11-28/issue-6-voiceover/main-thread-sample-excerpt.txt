@@ -1,0 +1,65 @@
+Excerpt from a 3-second /usr/bin/sample of only the test app. No process was stopped.
+Analysis of sampling Explorer (pid 38727) every 1 millisecond
+Process:         Explorer [38727]
+Path:            /Users/USER/Documents/*/MacExplorer.app/Contents/MacOS/Explorer
+Load Address:    0x1029e0000
+Identifier:      io.github.you-sk.MacExplorer
+Version:         0.11.3 (28)
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  launchd [1]
+Target Type:     live task
+
+Date/Time:       2026-11-28 18:05:41.848 +0900
+Launch Time:     2026-11-28 18:01:37.952 +0900
+OS Version:      macOS 27.0.1 (26A434)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         109.8M
+Physical footprint (peak):  111.5M
+Idle exit:                  untracked
+----
+
+Call graph:
+    2610 Thread_1199211   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 2610 start  (in dyld) + 6688  [0x18fd8be80]
+    +   2610 main  (in Explorer) + 12  [0x1029f23f4]
+    +     2610 specialized static ExplorerMain.main()  (in Explorer) + 96  [0x1029f2460]
+    +       2610 -[NSApplication run]  (in AppKit) + 396  [0x1947cb90c]
+    +         2610 -[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:]  (in AppKit) + 292  [0x19505026c]
+    +           2610 -[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:]  (in AppKit) + 780  [0x195050748]
+    +             2610 _DPSNextEvent  (in AppKit) + 580  [0x1947d84fc]
+    +               2610 _DPSBlockUntilNextEventMatchingListInMode  (in AppKit) + 292  [0x194b1b29c]
+    +                 2610 _BlockUntilNextEventMatchingListInMode  (in HIToolbox) + 48  [0x19d7da380]
+    +                   2610 ReceiveNextEventCommon  (in HIToolbox) + 492  [0x19d65791c]
+    +                     2610 RunCurrentEventLoopInMode  (in HIToolbox) + 320  [0x19d654590]
+    +                       2610 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 536  [0x1902fb82c]
+    +                         2610 __CFRunLoopRun  (in CoreFoundation) + 1172  [0x190221334]
+    +                           2610 __CFRunLoopServiceMachPort  (in CoreFoundation) + 160  [0x190222aec]
+    +                             2610 mach_msg  (in libsystem_kernel.dylib) + 24  [0x19011cfac]
+    +                               2610 mach_msg_overwrite  (in libsystem_kernel.dylib) + 480  [0x190125a28]
+    +                                 2610 mach_msg2_internal  (in libsystem_kernel.dylib) + 76  [0x19012f8e0]
+    +                                   2610 mach_msg2_trap  (in libsystem_kernel.dylib) + 8  [0x19011cc20]
+    2610 Thread_1199276: com.apple.NSEventThread
+    + 2610 thread_start  (in libsystem_pthread.dylib) + 8  [0x19015ccec]
+    +   2610 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x190161d00]
+    +     2610 _NSEventThread  (in AppKit) + 184  [0x1948fc844]
+    +       2610 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 536  [0x1902fb82c]
+    +         2610 __CFRunLoopRun  (in CoreFoundation) + 1172  [0x190221334]
+    +           2610 __CFRunLoopServiceMachPort  (in CoreFoundation) + 160  [0x190222aec]
+    +             2610 mach_msg  (in libsystem_kernel.dylib) + 24  [0x19011cfac]
+    +               2610 mach_msg_overwrite  (in libsystem_kernel.dylib) + 480  [0x190125a28]
+    +                 2610 mach_msg2_internal  (in libsystem_kernel.dylib) + 76  [0x19012f8e0]
+    +                   2610 mach_msg2_trap  (in libsystem_kernel.dylib) + 8  [0x19011cc20]
+    2610 Thread_1206291
+      2610 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x19015cce0]
+        2610 _pthread_wqthread  (in libsystem_pthread.dylib) + 368  [0x19015dfe8]
+          2610 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x19011e9ec]
+
+Total number in stack (recursive counted multiple, when >=5):
+
+Sort by top of stack, same collapsed (when >= 5):
+        mach_msg2_trap  (in libsystem_kernel.dylib)        5220
+        __workq_kernreturn  (in libsystem_kernel.dylib)        2610
+
