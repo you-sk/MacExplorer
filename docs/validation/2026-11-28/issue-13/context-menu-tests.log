@@ -1,0 +1,23 @@
+Building for debugging...
+[Using on-disk description]
+[3 / 25] ExplorerCore
+[5 / 26] ExplorerCore
+[9 / 14] ExplorerAppTests-product
+[11 / 16] ExplorerAppTests-product
+[14 / 17] ExplorerAppTests-product
+[16 / 20] ExplorerAppTests-product
+Build complete! (2.45秒)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ContextActionsTests started.
+◇ Test openWithIntersectsHandlersAndMarksOnlyASharedDefault() started.
+◇ Test fileMenus() started.
+◇ Test propertiesPassesLiteralPathsAsData() started.
+2026-11-28 22:28:18.959 swiftpm-testing-helper[44114:1398381] Connection Invalid error for service com.apple.hiservices-xpcservice.
+2026-11-28 22:28:18.959 swiftpm-testing-helper[44114:1398377] Error received in message reply handler: Connection invalid
+✔ Test openWithIntersectsHandlersAndMarksOnlyASharedDefault() passed after 0.207 seconds.
+✔ Test propertiesPassesLiteralPathsAsData() passed after 0.207 seconds.
+✔ Test fileMenus() passed after 0.248 seconds.
+✔ Suite ContextActionsTests passed after 0.248 seconds.
+✔ Test run with 3 tests in 1 suite passed after 0.248 seconds.
