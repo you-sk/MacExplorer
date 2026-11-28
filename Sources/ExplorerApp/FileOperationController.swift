@@ -82,12 +82,15 @@ final class FileOperationController {
         run(cut ? .move(urls, to: folder) : .copy(urls, to: folder), window: window) { [weak self] report in
             guard let self, cut, self.cutChangeCount == clipboardVersion,
                   NSPasteboard.general.changeCount == clipboardVersion else { return }
-            let consumed = Set(report.consumedSources.map(Self.itemPath))
-            let remaining = urls.filter { !consumed.contains(Self.itemPath($0)) }
+            let remaining = Self.remainingCutURLs(urls, after: report)
             if remaining.isEmpty {
                 NSPasteboard.general.clearContents(); self.clearCut()
             } else if remaining.count != urls.count { self.copy(remaining, cut: true) }
         }
+    }
+    static func remainingCutURLs(_ urls: [URL], after report: OperationReport) -> [URL] {
+        let consumed = Set(report.consumedSources.map(itemPath))
+        return urls.filter { !consumed.contains(itemPath($0)) }
     }
     func cancel() {
         guard busy else { clearCut(); return }

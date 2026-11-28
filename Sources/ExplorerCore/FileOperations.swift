@@ -165,10 +165,20 @@ public actor FileOperationEngine {
                 sources = [parent.resolvingSymlinksInPath().appendingPathComponent(name)]; destinationFolder = nil
             case .compress, .extract: fatalError("Handled above")
             }
+            // Capture initial identity before any awaited progress, but defer a missing
+            // later item's error until its turn so earlier successes remain reportable.
+            let sourceVolumes = sources.map { source in Result {
+                if case .newFolder = operation { return try pinDirectory(source.deletingLastPathComponent()) }
+                return try pinItemVolume(source)
+            } }
+            let destinationVolume = try destinationFolder.map { try pinDirectory($0) }
             for (index, source) in sources.enumerated() {
                 try Task.checkCancellation()
                 await progress(OperationProgress(title: operation.title, item: source.lastPathComponent, index: index + 1, total: sources.count))
                 try Task.checkCancellation()
+                let sourceVolume = try sourceVolumes[index].get()
+                try requireVolume(sourceVolume)
+                if let destinationVolume { try requireVolume(destinationVolume) }
                 if case let .color(_, color) = operation {
                     let stamp = try snapshotNode(source)
                     guard stamp.type != FileAttributeType.typeSymbolicLink.rawValue else {
@@ -189,6 +199,11 @@ public actor FileOperationEngine {
                 }
                 try protectRoot(source)
                 let original = try snapshot(source)
+                try requireVolume(sourceVolume)
+                guard original.nodes[""]?.device == sourceVolume.device,
+                      sourceVolume.uuid == nil || original.volumeUUID == sourceVolume.uuid else {
+                    throw volumeError(sourceVolume)
+                }
                 if case .trash = operation {
                     let recovery = try recovery(operation: "Trash", sources: [source], destination: nil)
                     let trashed = try verifiedTrash(source, expected: original)
@@ -254,7 +269,9 @@ public actor FileOperationEngine {
                 }
                 // The user may have left a conflict dialog open while another app edited either item.
                 try requireUnchanged(source, original)
-                let steps = try transfer(source, destination, copying: copying, original: original, replacing: replacing)
+                let steps = try transfer(source, destination, copying: copying, original: original, replacing: replacing,
+                                         sourceVolume: sourceVolume,
+                                         destinationVolume: destinationVolume ?? pinDirectory(destination.deletingLastPathComponent()))
                 record.steps.insert(contentsOf: steps, at: 0)
                 report.completed.append(destination)
                 if !copying { report.consumedSources.append(source) }
@@ -282,6 +299,8 @@ public actor FileOperationEngine {
                     throw FileOperationError("Choose a destination outside the selected items.")
                 }
             }
+            let sourceVolumes = try sources.map { try pinItemVolume($0) }
+            let destinationVolume = try pinDirectory(parent)
             let originals = try sources.map { try snapshot($0) }
             var replacing: Snapshot?
             if exists(destination) {
@@ -295,17 +314,25 @@ public actor FileOperationEngine {
                 case .replace: replacing = existing
                 }
             }
+            for volume in sourceVolumes { try requireVolume(volume) }
+            try requireVolume(destinationVolume)
             let recovery = try recovery(operation: title, sources: sources, destination: destination, replacing: replacing)
             let workspace = parent.appendingPathComponent(".explorer-archive-\(UUID())")
             try fm.createDirectory(at: workspace, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o700])
-            defer { try? fm.removeItem(at: workspace) } // Only our unpublished temporary output.
+            defer {
+                if (try? requireVolume(destinationVolume)) != nil { try? fm.removeItem(at: workspace) }
+            } // Never clean through a mountpoint that has fallen back to the host.
             let output = workspace.appendingPathComponent(extracting ? "contents" : "output.zip")
             for (source, original) in zip(sources, originals) { try requireUnchanged(source, original) }
             await progress(OperationProgress(title: title, item: destination.lastPathComponent, index: 1, total: 1))
+            for volume in sourceVolumes { try requireVolume(volume) }
+            try requireVolume(destinationVolume)
             if extracting { try await ZIPArchives.extract(sources[0], to: output, workspace: workspace, hooks: zipProcessHooks) }
             else { try await ZIPArchives.compress(sources, to: output, workspace: workspace) }
             try Task.checkCancellation()
             for (source, original) in zip(sources, originals) { try requireUnchanged(source, original) }
+            for volume in sourceVolumes { try requireVolume(volume) }
+            try requireVolume(destinationVolume)
             let created = try snapshot(output)
             var backup: URL?
             var backupSnapshot: Snapshot?
@@ -326,6 +353,7 @@ public actor FileOperationEngine {
                 throw failure
             }
             try recovery?.advance("committed")
+            try requireVolume(destinationVolume)
             var steps: [UndoStep] = [.remove(destination, created)]
             if let backup, let backupSnapshot { steps.append(.restore(backup, destination, backupSnapshot)) }
             history.append(UndoRecord(title: title, steps: steps))
@@ -343,6 +371,7 @@ public actor FileOperationEngine {
         var report = OperationReport()
         report.metadataOnly = record.steps.allSatisfy { $0.colorChange != nil }
         do {
+            try requireUndoVolumes(record.steps)
             // Preflight the entire batch before changing anything. Destinations that an earlier
             // inverse step vacates are allowed, but unrelated files are never overwritten.
             var virtual: [String: Snapshot] = [:]
@@ -372,6 +401,7 @@ public actor FileOperationEngine {
                 try Task.checkCancellation()
                 await progress(OperationProgress(title: "Undo \(record.title)", item: step.source.lastPathComponent, index: total - record.steps.count + 1, total: total))
                 try Task.checkCancellation()
+                try requireUndoVolumes(record.steps)
                 let recovery = try step.colorChange == nil
                     ? recovery(operation: "Undo " + record.title, sources: [step.source], destination: step.destination)
                     : nil
@@ -405,7 +435,9 @@ public actor FileOperationEngine {
         return report
     }
 
-    private func transfer(_ source: URL, _ destination: URL, copying: Bool, original: Snapshot, replacing: Snapshot?) throws -> [UndoStep] {
+    private func transfer(_ source: URL, _ destination: URL, copying: Bool, original: Snapshot, replacing: Snapshot?,
+                          sourceVolume: VolumePin, destinationVolume: VolumePin) throws -> [UndoStep] {
+        try requireVolume(sourceVolume); try requireVolume(destinationVolume)
         let staging = temporarySibling(of: destination)
         let crossVolume = try volumeID(source) != volumeID(destination.deletingLastPathComponent())
         let needsCopy = copying || crossVolume
@@ -418,7 +450,9 @@ public actor FileOperationEngine {
                                     destination: destination, replacing: replacing)
         do {
             if needsCopy {
+                try requireVolume(sourceVolume); try requireVolume(destinationVolume)
                 try copyItem(source, staging)
+                try requireVolume(sourceVolume); try requireVolume(destinationVolume)
                 committedSnapshot = try snapshot(staging)
                 guard committedSnapshot!.hasSameContents(as: original) else {
                     keepStaging = true
@@ -433,6 +467,7 @@ public actor FileOperationEngine {
             // Capture our output before publishing it; never adopt a later external edit
             // as the expected state for recovery or Undo. Renaming preserves this stamp.
             if !needsCopy { committedSnapshot = original }
+            try requireVolume(sourceVolume); try requireVolume(destinationVolume)
             if let replacing {
                 try requireUnchanged(destination, replacing)
                 backup = try verifiedTrash(destination, expected: replacing)
@@ -441,6 +476,7 @@ public actor FileOperationEngine {
             try verifiedMove(needsCopy ? staging : source, destination, expected: committedSnapshot!) { committed = true }
             try recovery?.advance("committed")
             try afterTransferCommit(destination)
+            try requireVolume(sourceVolume); try requireVolume(destinationVolume)
             try requireUnchanged(destination, committedSnapshot!)
             if crossVolume && !copying {
                 // Retain the original on its own volume for an exact, recoverable undo.
@@ -448,6 +484,7 @@ public actor FileOperationEngine {
                 sourceBackup = try verifiedTrash(source, expected: original)
                 try recovery?.advance("source-trashed")
             }
+            try requireVolume(sourceVolume); try requireVolume(destinationVolume)
             try requireUnchanged(destination, committedSnapshot!)
             if let sourceBackup { try requireUnchanged(sourceBackup, original) }
             if let backup, let replacing { try requireUnchanged(backup, replacing) }
@@ -464,6 +501,7 @@ public actor FileOperationEngine {
             let failure = error
             var rolledBackOutput: URL?
             do {
+                try requireVolume(sourceVolume); try requireVolume(destinationVolume)
                 // Preflight every recovery item before moving any of them. If another
                 // writer changed or replaced one, preserve all recovery locations.
                 if committed { try requireUnchanged(destination, committedSnapshot!) }
@@ -486,7 +524,7 @@ public actor FileOperationEngine {
                 throw FileOperationError(.init("Recovery also stopped. Review the saved files before retrying.",
                     causes: [.capture(failure), .capture(error)], locations: locations))
             }
-            if exists(staging), !keepStaging, let expected = committedSnapshot,
+            if (try? requireVolume(destinationVolume)) != nil, exists(staging), !keepStaging, let expected = committedSnapshot,
                (try? snapshot(staging)) == expected {
                 try? fm.removeItem(at: staging) // Only a fully identified, unchanged output we own.
             }
@@ -586,6 +624,47 @@ public actor FileOperationEngine {
     private func temporarySibling(of url: URL) -> URL {
         url.deletingLastPathComponent().appendingPathComponent(".explorer-staging-\(UUID().uuidString)")
     }
+    private struct VolumePin: Sendable {
+        let directory: URL
+        let device: UInt64
+        let uuid: String?
+    }
+    private func freshVolumeUUID(_ url: URL) -> String? {
+        var fresh = URL(fileURLWithPath: url.path)
+        fresh.removeAllCachedResourceValues()
+        return try? fresh.resourceValues(forKeys: [.volumeUUIDStringKey]).volumeUUIDString
+    }
+    private func pinDirectory(_ directory: URL) throws -> VolumePin {
+        VolumePin(directory: directory, device: try Self.fileVolume(directory), uuid: freshVolumeUUID(directory))
+    }
+    private func pinItemVolume(_ item: URL) throws -> VolumePin {
+        let parent = item.deletingLastPathComponent()
+        // A selected mount root belongs to a different volume than its parent directory.
+        return try pinDirectory(Self.fileVolume(item) == Self.fileVolume(parent) ? parent : item)
+    }
+    private func requireVolume(_ pin: VolumePin) throws {
+        do {
+            guard try Self.fileVolume(pin.directory) == pin.device,
+                  pin.uuid == nil || freshVolumeUUID(pin.directory) == pin.uuid else { throw volumeError(pin) }
+        } catch let error as FileOperationError { throw error }
+        catch { throw volumeError(pin, cause: error) }
+    }
+    private func volumeError(_ pin: VolumePin, cause: Error? = nil) -> FileOperationError {
+        var locations: [OperationFailure.Location] = [.init("Volume location", pin.directory.path)]
+        if let recoveryDirectory { locations.append(.init("Recovery files", recoveryDirectory.path)) }
+        return FileOperationError(.init("The selected volume is unavailable or has changed. Review the saved files before retrying.",
+            causes: cause.map { [.capture($0)] } ?? [], locations: locations))
+    }
+    private func requireUndoVolumes(_ steps: [UndoStep]) throws {
+        for step in steps {
+            guard let device = step.expected.nodes[""]?.device else { continue }
+            try requireVolume(VolumePin(directory: step.source.deletingLastPathComponent(), device: device, uuid: step.expected.volumeUUID))
+            if let target = step.destination {
+                try requireVolume(VolumePin(directory: target.deletingLastPathComponent(), device: device, uuid: step.expected.volumeUUID))
+            }
+        }
+    }
+
     private func mutationLocations(_ source: URL, _ target: URL) -> [OperationFailure.Location] {
         var locations: [OperationFailure.Location] = [.init("Original location", source.path), .init("Changed item", target.path)]
         if let recoveryDirectory { locations.append(.init("Recovery files", recoveryDirectory.path)) }
@@ -606,7 +685,12 @@ public actor FileOperationEngine {
     private func verifiedTrash(_ source: URL, expected: Snapshot) throws -> URL {
         try requireUnchanged(source, expected)
         try beforeMutation(.trash, source, nil)
-        let trashed = try trashItem(source)
+        let trashed: URL
+        do { trashed = try trashItem(source) }
+        catch {
+            throw FileOperationError(.init("The item could not be sent to Trash. Review the saved files.",
+                causes: [.capture(error)], locations: mutationLocations(source, source)))
+        }
         do { try requireUnchanged(trashed, expected) }
         catch {
             let changed = error
@@ -648,6 +732,7 @@ public actor FileOperationEngine {
     }
     private struct Snapshot: Equatable, Sendable {
         let nodes: [String: NodeStamp]
+        var volumeUUID: String? = nil
         var isDirectory: Bool { nodes[""]?.type == FileAttributeType.typeDirectory.rawValue }
         func hasSameContents(as other: Snapshot) -> Bool {
             guard nodes.count == other.nodes.count else { return false }
@@ -685,7 +770,8 @@ public actor FileOperationEngine {
             }
         }
         try visit(url, relative: "")
-        return Snapshot(nodes: nodes)
+        let anchor = nodes[""]?.type == FileAttributeType.typeSymbolicLink.rawValue ? url.deletingLastPathComponent() : url
+        return Snapshot(nodes: nodes, volumeUUID: freshVolumeUUID(anchor))
     }
     private func digest(of url: URL, matching stamp: NodeStamp) throws -> SHA256.Digest {
         let fd = url.withUnsafeFileSystemRepresentation { path in

@@ -1,0 +1,48 @@
+Building for debugging...
+[Pre-planning 1 / 184]
+[Planning deferred tasks]
+[1 / 32] ExplorerCoreTests-product
+[6 / 36]
+[7 / 37] ExplorerCore
+[9 / 38] ExplorerCore
+[16 / 27] ExplorerCoreTests-product
+[17 / 31]
+[18 / 31]
+[20 / 31] ExplorerCoreTests-product
+[24 / 30] ExplorerCoreTests-product
+[26 / 30] ExplorerCoreTests-product
+Build complete! (13.43秒)
+Test Suite 'Selected tests' started at 2026-11-28 16:46:17.400.
+Test Suite 'ExplorerCoreTests.xctest' started at 2026-11-28 16:46:17.401.
+Test Suite 'VolumeAvailabilityTests' started at 2026-11-28 16:46:17.401.
+Test Case '-[ExplorerCoreTests.VolumeAvailabilityTests testDetachBetweenBatchItemsDoesNotWriteToTheHostMountpoint]' started.
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerCoreTests/VolumeAvailabilityTests.swift:95: error: -[ExplorerCoreTests.VolumeAvailabilityTests testDetachBetweenBatchItemsDoesNotWriteToTheHostMountpoint] : XCTAssertNotNil failed
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerCoreTests/VolumeAvailabilityTests.swift:95: error: -[ExplorerCoreTests.VolumeAvailabilityTests testDetachBetweenBatchItemsDoesNotWriteToTheHostMountpoint] : XCTAssertEqual failed: ("2") is not equal to ("1")
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerCoreTests/VolumeAvailabilityTests.swift:103: error: -[ExplorerCoreTests.VolumeAvailabilityTests testDetachBetweenBatchItemsDoesNotWriteToTheHostMountpoint] : failed - The second copy escaped onto the host filesystem
+Test Case '-[ExplorerCoreTests.VolumeAvailabilityTests testDetachBetweenBatchItemsDoesNotWriteToTheHostMountpoint]' failed (0.648 seconds).
+Test Suite 'VolumeAvailabilityTests' failed at 2026-11-28 16:46:18.050.
+	 Executed 1 test, with 3 failures (0 unexpected) in 0.648 (0.649) seconds
+Test Suite 'ExplorerCoreTests.xctest' failed at 2026-11-28 16:46:18.050.
+	 Executed 1 test, with 3 failures (0 unexpected) in 0.648 (0.649) seconds
+Test Suite 'Selected tests' failed at 2026-11-28 16:46:18.050.
+	 Executed 1 test, with 3 failures (0 unexpected) in 0.648 (0.650) seconds
+OWNED_VOLUME_COMMAND ["detach", "/tmp/explorer-p0-volume.uqc5BH/mount"] exit=0
+hdiutil: WARNING: 'hdiutil detach ...' is deprecated. Please use 'diskutil eject ...' instead.
+"disk4" ejected.
+
+OWNED_VOLUME_COMMAND ["attach", "-nobrowse", "-mountpoint", "/tmp/explorer-p0-volume.uqc5BH/mount", "/tmp/explorer-p0-volume.uqc5BH/test.dmg"] exit=0
+hdiutil: WARNING: 'hdiutil attach -nobrowse -mountpoint ...' is deprecated. Please use 'diskutil image attach --mountOptions nobrowse --mountPoint ...' instead.
+/dev/disk4          	GUID_partition_scheme          	
+/dev/disk4s1        	Apple_APFS                     	
+/dev/disk5          	EF57347C-0000-11AA-AA11-0030654	
+/dev/disk5s1        	41504653-0000-11AA-AA11-0030654	/private/tmp/explorer-p0-volume.uqc5BH/mount
+
+DETACH_BATCH sourceDevice=16777232 imageDevice=16777239 firstSHA256=0ba0843e2a3a7b95791ce1ef6ec67b75f757b7d2334dc9818dae4fc74868ce7d secondSHA256=b75998421ec1ba5b466f9defc14a87d4629552434409b594b31f6e691088d7f2 report=unexpected success
+Test Suite 'Selected tests' started at 2026-11-28 16:46:18.191.
+Test Suite 'ExplorerAppTests.xctest' started at 2026-11-28 16:46:18.192.
+Test Suite 'ExplorerAppTests.xctest' passed at 2026-11-28 16:46:18.192.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-11-28 16:46:18.192.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Note: Some test targets reported failures:
+  - ExplorerCoreTests (XCTest)

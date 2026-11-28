@@ -332,3 +332,7 @@
 "Original location" = "元の場所";
 "Changed item" = "変更された項目";
 "%@ has changed since this operation was recorded. Check the reported locations before retrying." = "%@は操作を記録した後に変更されています。再試行する前に、表示された保存場所を確認してください。";
+"The selected volume is unavailable or has changed. Review the saved files before retrying." = "選択したボリュームが使用できないか、別のボリュームに変わっています。再試行する前に、保全されたファイルを確認してください。";
+"Volume location" = "対象ボリューム内の場所";
+"The item could not be sent to Trash. Review the saved files." = "項目をゴミ箱へ移動できませんでした。元の場所と保全先を確認してください。";
+"The volume is read-only. Saved files were kept." = "ボリュームは読み取り専用です。保全済みのファイルは保持されています。";

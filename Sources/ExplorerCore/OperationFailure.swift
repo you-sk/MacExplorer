@@ -28,6 +28,11 @@ public struct OperationFailure: Sendable {
                 return OperationFailure("There is not enough free space. Saved files were kept.",
                                         causes: [.init("System details: %@", arguments: [ns.localizedDescription])])
             }
+            if (current.domain == NSPOSIXErrorDomain && current.code == 30) ||
+                (current.domain == NSCocoaErrorDomain && current.code == NSFileWriteVolumeReadOnlyError) {
+                return OperationFailure("The volume is read-only. Saved files were kept.",
+                                        causes: [.init("System details: %@", arguments: [ns.localizedDescription])])
+            }
             if (current.domain == NSPOSIXErrorDomain && [1, 13, 30].contains(current.code)) ||
                 (current.domain == NSCocoaErrorDomain && [257, 513, 642].contains(current.code)) {
                 return OperationFailure("Access was denied. Check the folder permissions. Saved files were kept.",

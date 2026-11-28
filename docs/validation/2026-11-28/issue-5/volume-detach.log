@@ -1,0 +1,5 @@
+mount contents: ['.macexplorer-test-owner']
+Ownership, device and capacity guards passed. Normal detach only.
+hdiutil: WARNING: 'hdiutil detach ...' is deprecated. Please use 'diskutil eject ...' instead.
+"disk4" ejected.
+Detached. Dedicated image retained: /private/tmp/explorer-p0-volume.uqc5BH/test.dmg
