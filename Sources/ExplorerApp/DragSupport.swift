@@ -5,7 +5,16 @@ import ExplorerCore
 @MainActor protocol ExplorerDragSource: AnyObject {}
 extension FileTableView: ExplorerDragSource {}
 
-@MainActor final class FolderOutlineView: NSOutlineView, ExplorerDragSource {}
+@MainActor final class FolderOutlineView: NSOutlineView, ExplorerDragSource {
+    var onTreeKey: ((UInt16) -> Void)?
+    override func keyDown(with event: NSEvent) {
+        if window?.attachedSheet == nil, event.modifierFlags.intersection(FileKeyChord.modifierMask).isEmpty,
+           [UInt16(123), 124, 125, 126, 36, 76].contains(event.keyCode), let onTreeKey {
+            onTreeKey(event.keyCode); return
+        }
+        super.keyDown(with: event)
+    }
+}
 
 @MainActor
 enum FileDrag {

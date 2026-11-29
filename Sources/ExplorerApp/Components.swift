@@ -371,6 +371,7 @@ final class PathBar: Surface, NSTextFieldDelegate {
 
 @MainActor
 final class FileTableView: NSTableView {
+    var onKeyEvent: ((NSEvent) -> Bool)?
     var onOpen: (() -> Void)?
     var onBack: (() -> Void)?
     var onPreview: (() -> Void)?
@@ -396,11 +397,7 @@ final class FileTableView: NSTableView {
         return true
     }
     override func keyDown(with event: NSEvent) {
-        if event.modifierFlags.intersection([.command, .control, .option]).isEmpty {
-            if event.keyCode == 36 || event.keyCode == 76 { onOpen?(); return }
-            if event.keyCode == 51 { onBack?(); return }
-            if event.keyCode == 49 { onPreview?(); return }
-        }
+        if window?.attachedSheet == nil, onKeyEvent?(event) == true { return }
         super.keyDown(with: event)
     }
 }

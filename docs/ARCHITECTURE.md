@@ -50,3 +50,11 @@ snapshotはinode/device/size/mtime/permission/link等であり、ハッシュや
 現在はメニュー、ダイアログ、Coreエラーの英語直書き。Package.swiftに翻訳resourcesの宣言はない。String Catalog等と安定したエラーコードを導入し、UIで翻訳する構成が必要。
 
 Tests/ExplorerCoreTestsはXCTestでファイル操作・履歴・検索・ZIP・保存・表示を検証。Tests/ExplorerAppTestsはSwift Testingを使いAppKitのメニュー、タブhit test、設定、検索、更新等。ファイル操作テストはUUID付きtemporaryDirectoryと注入したTrashディレクトリを使用する。Tests/ReleaseTestsはPython unittest。SidebarStateTestsは実NSOutlineViewに専用一時データと遅延列挙を注入し、展開・選択・再構築・古い応答を検証する。ツリーのGUI操作は検証記録に別記し、全イベントの自動UI試験とは区別する。
+
+## Issue #15：キー操作の層
+
+`FileKeyMap.swift`が14コマンドID・優先キー・標準別キー・予約/重複検査を持ち、`AppPreferences.fileKeyMap`が検証付きでJSONを保存する。`FileKeyboardSettings.swift`はローカルのキー記録とリセットの日本語UI。起動用GlobalShortcutとは独立する。`ExplorerWindow`が一覧/ツリー/入力/シートの文脈を確認し、`BrowserViewController.handleFileShortcut`→`performKeyboardCommand`→既存ファイル操作へ送る。FileTableView/FileCollectionViewも同じ経路を使う。
+
+`FolderOutlineView`は修飾なしの上下左右/EnterのみSidebarへ送り、Workspaceはツリー選択後のフォーカスを維持する。Tab/Shift+Tabは閲覧面間、Ctrl+Tabはタブ間で処理する。厳密な修飾照合でVOのControl+Optionを除外。入力中とシート中はファイル操作メニューも無効にする。
+
+安全判断は既存Engineを維持。FileOperationControllerのengine/Pasteboard/通知、WorkspaceのSidebar/セッション保存関数、Browserの操作Controllerを注入可能にし、キー統合試験からユーザーのファイル・一般クリップボード・保存セッションを分離する。既定の本番構成は共有Engine・一般Pasteboard・標準通知・SessionStoreのまま。[仕様](KEYBOARD.md)と[試験環境の制約](validation/2026-11-28/issue-15/runner-notes.md)を参照。

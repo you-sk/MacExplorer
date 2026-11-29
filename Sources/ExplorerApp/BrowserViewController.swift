@@ -109,7 +109,10 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
     var upButton: ActionButton!
     var hiddenButton: ActionButton!
     var operationButtons: [FileAction: ActionButton] = [:]
-    let operations = FileOperationController.shared
+    private var navigationKeyHints: [FileCommand: (ActionButton, String)] = [:]
+    private var defaultOperationHints: [FileAction: String] = [:]
+    var keyboardPreferences = AppPreferences.shared
+    let operations: FileOperationController
     var watcher: DirectoryWatcher?
     var watcherURL: URL?
     var watcherTabID: UUID?
@@ -120,7 +123,8 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
         let formatter = DateFormatter(); formatter.dateStyle = .medium; formatter.timeStyle = .short; return formatter
     }()
 
-    init(urls: [URL], active: Int) {
+    init(urls: [URL], active: Int, operations: FileOperationController = .shared) {
+        self.operations = operations
         let urls = urls.isEmpty ? [BrowserLocation.thisMac] : urls
         self.tabs = urls.map { BrowserTab(url: $0) }; self.activeIndex = min(max(active, 0), urls.count - 1)
         super.init(nibName: nil, bundle: nil)
@@ -170,8 +174,8 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
             guard let self, let url = FolderPath.resolve(text, relativeTo: self.tab.history.current) else { return }
             self.navigate(url); self.view.window?.makeFirstResponder(self.activeFileView)
         }
-        NotificationCenter.default.addObserver(self, selector: #selector(operationsChanged), name: FileOperationController.changed, object: nil)
-        NotificationCenter.default.addObserver(self, selector: #selector(operationsFinished(_:)), name: FileOperationController.finished, object: nil)
+        operations.notifications.addObserver(self, selector: #selector(operationsChanged), name: FileOperationController.changed, object: nil)
+        operations.notifications.addObserver(self, selector: #selector(operationsFinished(_:)), name: FileOperationController.finished, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(operationsChanged), name: NSApplication.didBecomeActiveNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(favoritesChanged), name: FavoriteStore.changed, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(storageChanged), name: StorageStore.changed, object: nil)
@@ -225,7 +229,7 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
         let bar = Surface(); bar.color = .controlBackgroundColor; bar.border = true
         func button(_ action: FileAction, _ symbol: String, _ tooltip: String, title: String = "") -> ActionButton {
             let button = ActionButton(L10n.text(title), symbol: symbol, tooltip: L10n.text(tooltip)) { [weak self] in self?.performFileAction(action) }
-            operationButtons[action] = button; return button
+            operationButtons[action] = button; defaultOperationHints[action] = button.toolTip; return button
         }
         let new = button(.newFolder, "folder.badge.plus", "New folder (⇧⌘N or Ctrl+Shift+N)", title: "New")
         let cut = button(.cut, "scissors", "Cut (⌘X or Ctrl+X)")
@@ -238,6 +242,7 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
         let cancel = button(.cancel, "xmark.circle", "Cancel operation or pending cut (Escape)")
         hiddenButton = ActionButton(symbol: "eye.slash", tooltip: L10n.text("Show hidden files (⇧⌘.)")) { [weak self] in self?.toggleHidden() }
         previewButton = ActionButton(symbol: "eye", tooltip: L10n.text("Quick Look (Space)")) { [weak self] in self?.toggleQuickLook() }
+        navigationKeyHints[.preview] = (previewButton, previewButton.toolTip ?? "")
         viewPicker.menu = presentationMenu(); viewPicker.font = .systemFont(ofSize: 12)
         viewPicker.setAccessibilityLabel(L10n.text("View options")); viewPicker.widthAnchor.constraint(equalToConstant: 86).isActive = true
         viewPicker.menu?.items.first?.image = Palette.buttonSymbol("list.bullet", size: 14, canvas: 18)
@@ -278,6 +283,9 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
         forwardButton = ActionButton(symbol: "arrow.right", tooltip: L10n.text("Forward (⌘] or ⌥→)")) { [weak self] in self?.goForward() }
         upButton = ActionButton(symbol: "arrow.up", tooltip: L10n.text("Parent folder (⌘↑ or ⌥↑)")) { [weak self] in self?.goUp() }
         let refresh = ActionButton(symbol: "arrow.clockwise", tooltip: L10n.text("Refresh (⌘R or F5)")) { [weak self] in self?.refresh() }
+        for (command, button) in [(FileCommand.back, backButton!), (.forward, forwardButton!), (.up, upButton!), (.refresh, refresh)] {
+            navigationKeyHints[command] = (button, button.toolTip ?? "")
+        }
         let buttons = NSStackView(views: [backButton, forwardButton, upButton, refresh]); buttons.spacing = 2
         search.onChange = { [weak self] in self?.searchQueryChanged() }
         search.onSubmit = { [weak self] in self?.submitSearch() }
@@ -341,6 +349,7 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
         table.sortDescriptors = [NSSortDescriptor(key: tab.sort.key.rawValue, ascending: tab.sort.ascending)]
         table.dataSource = self; table.delegate = self
         table.onOpen = { [weak self] in self?.openSelected() }
+        table.onKeyEvent = { [weak self] in self?.handleFileShortcut($0) == true }
         table.onBack = { [weak self] in self?.goBack() }
         table.onPreview = { [weak self] in self?.toggleQuickLook() }
         table.onFileAction = { [weak self] in self?.performFileAction($0) }
@@ -597,6 +606,7 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
         for (action, button) in operationButtons { button.isEnabled = canPerformFileAction(action) }
         operationButtons[.paste]?.toolTip = operations.cutPaths.isEmpty ? L10n.text("Paste copies (⌘V or Ctrl+V)") : L10n.text("Paste moves cut items (⌘V or Ctrl+V)")
         operationButtons[.undo]?.toolTip = operations.undoTitle.map { L10n.format("Undo %@ (⌘Z or Ctrl+Z)", OperationPresentation().title($0)) } ?? L10n.text("Nothing to undo")
+        updateKeyboardHints()
         if operations.busy {
             progress.startAnimation(nil); status.stringValue = operations.statusText
             detail.stringValue = L10n.text("Escape to cancel"); return
@@ -782,20 +792,15 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
     var fileListHasFocus: Bool { view.window?.firstResponder === activeFileView }
     func handleFileShortcut(_ event: NSEvent) -> Bool {
         guard fileListHasFocus, view.window?.attachedSheet == nil else { return false }
-        if tab.isThisMac { return false }
-        let flags = event.modifierFlags.intersection([.command, .control, .option, .shift])
-        let character = event.charactersIgnoringModifiers?.lowercased()
-        var action: FileAction?
-        if flags == .control {
-            switch character {
-            case "c": action = .copy
-            case "x": action = .cut
-            case "v": action = .paste
-            case "z": action = .undo
-            case "a": if viewMode.usesTable { table.selectAll(nil) } else { collection.selectAll(nil) }; return true
-            default: break
-            }
+        let map = keyboardPreferences.fileKeyMap
+        if let command = map.command(for: event) {
+            if !event.isARepeat || ![FileCommand.trash, .rename, .newFolder, .cut, .undo].contains(command) { performKeyboardCommand(command) }
+            return true
         }
+        if map.manages(event) { return true }
+        let flags = event.modifierFlags.intersection(FileKeyChord.modifierMask)
+        let character = event.charactersIgnoringModifiers?.lowercased()
+        if tab.isThisMac { return false }
         if flags == [.control, .shift], let mode = FileViewMode.allCases.first(where: { $0.shortcutNumber == event.characters(byApplyingModifiers: []) }) {
             setViewMode(mode); return true
         }
@@ -806,15 +811,47 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
         if flags == [.control, .shift], character == "c" { transferToOtherPane(move: false); return true }
         if flags == [.control, .shift], character == "m" { transferToOtherPane(move: true); return true }
         if flags.isEmpty, event.keyCode == 53, tab.searchTask != nil { stopSearch(); return true }
-        if flags == [.control, .shift], character == "n" { action = .newFolder }
-        if flags.isEmpty {
-            if event.keyCode == 49 { toggleQuickLook(); return true }
-            if event.keyCode == 120 { action = .rename } // F2
-            if event.keyCode == 117 { action = .trash } // Forward Delete / Fn-Backspace
-            if event.keyCode == 53 { action = .cancel }
-        }
-        if let action { performFileAction(action); return true }
+        if flags.isEmpty, event.keyCode == 53 { performFileAction(.cancel); return true }
         return false
+    }
+    func updateKeyboardHints() {
+        let map = keyboardPreferences.fileKeyMap
+        for (command, entry) in navigationKeyHints {
+            let hint = map.overrides[command.rawValue] != nil || (command == .back && map.deleteGoesBack)
+                ? L10n.format("%@ (%@)", L10n.text(command.title), map.hint(command)) : entry.1
+            entry.0.toolTip = hint; entry.0.setAccessibilityLabel(hint)
+        }
+        for (action, button) in operationButtons where action != .paste && action != .undo {
+            if let hint = defaultOperationHints[action] {
+                button.toolTip = hint; if button.title.isEmpty { button.setAccessibilityLabel(hint) }
+            }
+        }
+        for command in FileCommand.allCases {
+            guard let action = command.fileAction, let button = operationButtons[action] else { continue }
+            // Preserve the richer standard paste/Undo descriptions until customized.
+            guard map.overrides[command.rawValue] != nil || (command == .trash && map.deleteGoesBack) else { continue }
+            let hint = L10n.format("%@ (%@)", L10n.text(command.title), map.hint(command))
+            button.toolTip = hint
+            if button.title.isEmpty { button.setAccessibilityLabel(hint) }
+        }
+    }
+    func performKeyboardCommand(_ command: FileCommand) {
+        if let action = command.fileAction {
+            if !tab.isThisMac { performFileAction(action) }
+            return
+        }
+        switch command {
+        case .open:
+            if tab.isThisMac, let location = thisMacView.selectedLocation { navigate(location.url) }
+            else { openSelected(inNewTab: false) }
+        case .selectAll: if viewMode.usesTable && !tab.isThisMac { table.selectAll(nil) } else { (tab.isThisMac ? thisMacView.collection : collection).selectAll(nil) }
+        case .back: goBack()
+        case .forward: goForward()
+        case .up: goUp()
+        case .refresh: refresh()
+        case .preview: if !tab.isThisMac { toggleQuickLook() }
+        default: break
+        }
     }
     func canPerformFileAction(_ action: FileAction) -> Bool {
         if action == .cancel { return operations.busy || !operations.cutPaths.isEmpty }

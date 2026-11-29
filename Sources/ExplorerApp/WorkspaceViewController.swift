@@ -7,7 +7,7 @@ final class WorkspaceViewController: NSViewController, NSSplitViewDelegate {
     var right: BrowserViewController?
     private(set) var activeBrowser: BrowserViewController
     private(set) var dualPane: Bool
-    let sidebar = FolderSidebar()
+    let sidebar: FolderSidebar
     let titlebarTabs = TitlebarSurface()
     private let outer = ExplorerSplitView()
     private let panes = ExplorerSplitView()
@@ -19,8 +19,10 @@ final class WorkspaceViewController: NSViewController, NSSplitViewDelegate {
     private var displayedToolbar: NSView?
     private let restoreRight: Bool
     private var ready = false
+    private let persistSession: @MainActor (WorkspaceSession) -> Void
 
-    init(session: WorkspaceSession, initialBrowser: BrowserViewController? = nil) {
+    init(session: WorkspaceSession, initialBrowser: BrowserViewController? = nil, sidebar: FolderSidebar = FolderSidebar(), persistSession: @escaping @MainActor (WorkspaceSession) -> Void = SessionStore.save) {
+        self.sidebar = sidebar; self.persistSession = persistSession
         let session = session.sanitized
         left = initialBrowser ?? BrowserViewController(session: session.left)
         right = session.right.map { BrowserViewController(session: $0) }
@@ -45,7 +47,12 @@ final class WorkspaceViewController: NSViewController, NSSplitViewDelegate {
         outer.isVertical = true; outer.dividerStyle = .thin; outer.delegate = self
         panes.isVertical = true; panes.dividerStyle = .thin; panes.delegate = self
         addChild(sidebar)
-        sidebar.onNavigate = { [weak self] in self?.activeBrowser.navigate($0) }
+        sidebar.onNavigate = { [weak self] url in
+            guard let self else { return }
+            let treeFocused = self.view.window?.firstResponder === self.sidebar.outline
+            self.activeBrowser.navigate(url)
+            if treeFocused { self.view.window?.makeFirstResponder(self.sidebar.outline) }
+        }
         sidebar.onNewTab = { [weak self] in self?.activeBrowser.newTab(url: $0) }
         sidebar.onOtherPane = { [weak self] in self?.openOtherPane($0) }
         outer.addArrangedSubview(sidebar.view); outer.addArrangedSubview(panes)
@@ -236,7 +243,7 @@ final class WorkspaceViewController: NSViewController, NSSplitViewDelegate {
     }
     func saveSession() {
         guard ready else { return }
-        SessionStore.save(WorkspaceSession(left: left.session, right: right?.session, dualPane: dualPane, activeRight: activeBrowser === right))
+        persistSession(WorkspaceSession(left: left.session, right: right?.session, dualPane: dualPane, activeRight: activeBrowser === right))
     }
     func shutdown() { sidebar.suspend(); left.suspend(); right?.suspend() }
     func splitView(_ splitView: NSSplitView, constrainMinCoordinate proposedMinimumPosition: CGFloat, ofSubviewAt dividerIndex: Int) -> CGFloat { splitView === outer ? 165 : 420 }

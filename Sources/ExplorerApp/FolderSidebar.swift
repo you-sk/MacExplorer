@@ -62,6 +62,7 @@ final class FolderSidebar: NSViewController, NSOutlineViewDataSource, NSOutlineV
         let column = NSTableColumn(identifier: NSUserInterfaceItemIdentifier("folder")); column.width = 215
         outline.addTableColumn(column); outline.outlineTableColumn = column
         outline.dataSource = self; outline.delegate = self
+        outline.onTreeKey = { [weak self] in self?.handleTreeKey($0) }
         outline.registerForDraggedTypes([.fileURL])
         outline.setDraggingSourceOperationMask([.copy, .move], forLocal: true)
         outline.setDraggingSourceOperationMask(.copy, forLocal: false)
@@ -282,6 +283,37 @@ final class FolderSidebar: NSViewController, NSOutlineViewDataSource, NSOutlineV
         guard let node = item as? FolderNode else { return roots[index] }
         if let children = node.children { return children[index] }
         return node.placeholder
+    }
+    private func handleTreeKey(_ code: UInt16) {
+        let row = outline.selectedRow
+        let node = row >= 0 ? outline.item(atRow: row) as? FolderNode : nil
+        func select(_ target: FolderNode) {
+            let index = outline.row(forItem: target)
+            guard index >= 0, target.url != nil else { return }
+            outline.selectRowIndexes(IndexSet(integer: index), byExtendingSelection: false)
+            outline.scrollRowToVisible(index)
+        }
+        if code == 125 || code == 126 {
+            let step = code == 125 ? 1 : -1
+            var next = row < 0 ? (step == 1 ? 0 : outline.numberOfRows - 1) : row + step
+            while next >= 0 && next < outline.numberOfRows {
+                if let target = outline.item(atRow: next) as? FolderNode, target.url != nil { select(target); break }
+                next += step
+            }
+            return
+        }
+        guard let node else { return }
+        switch code {
+        case 124:
+            if !outline.isItemExpanded(node) { outline.expandItem(node) }
+            else if let child = node.children?.first(where: { $0.url != nil }) { select(child) }
+        case 123:
+            if outline.isItemExpanded(node) { outline.collapseItem(node) }
+            else if let parent = outline.parent(forItem: node) as? FolderNode { select(parent) }
+        case 36, 76:
+            if let url = node.url { onNavigate?(url) }
+        default: break
+        }
     }
     func outlineViewItemDidExpand(_ notification: Notification) {
         guard !syncing, let node = notification.userInfo?["NSObject"] as? FolderNode else { return }

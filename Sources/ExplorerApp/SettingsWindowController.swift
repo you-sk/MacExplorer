@@ -6,7 +6,9 @@ import UniformTypeIdentifiers
 @MainActor
 private final class SettingsWindow: NSWindow {
     weak var recorder: ShortcutRecorder?
+    weak var fileKeyRecorder: FileKeyRecorder?
     override func performKeyEquivalent(with event: NSEvent) -> Bool {
+        if fileKeyRecorder?.isRecording == true { fileKeyRecorder?.capture(event); return true }
         if recorder?.isRecording == true { recorder?.capture(event); return true }
         return super.performKeyEquivalent(with: event)
     }
@@ -66,6 +68,7 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
     private let lastUpdateCheck = NSTextField(labelWithString: "")
     private let checkUpdates = NSButton(title: L10n.text("Check for Updates…"), target: nil, action: nil)
     private let recorder = ShortcutRecorder()
+    private var fileKeySettings: FileKeyboardSettingsView?
     private let shortcutEnabled = NSButton(checkboxWithTitle: L10n.text("Enable global shortcut"), target: nil, action: nil)
     private let shortcutStatus = NSTextField(wrappingLabelWithString: "")
     private let launchAtLogin = NSButton(checkboxWithTitle: L10n.text("Open Explorer at login"), target: nil, action: nil)
@@ -88,9 +91,13 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
         let general = NSViewController(); general.view = generalView()
         let keyboard = SettingsPageController(); keyboard.view = keyboardView()
         keyboard.onDisappear = { [weak self] in self?.recorder.cancel() }
+        let fileKeys = SettingsPageController()
+        let editor = FileKeyboardSettingsView(preferences: preferences); fileKeySettings = editor
+        fileKeys.view = editor; window.fileKeyRecorder = editor.recorder
+        fileKeys.onDisappear = { [weak editor] in editor?.recorder.cancel() }
         let updatePage = NSViewController(); updatePage.view = updatesView()
         let applications = NSViewController(); applications.view = applicationsView()
-        for (controller, title, symbol) in [(general, L10n.text("General"), "gearshape"), (applications, L10n.text("Applications"), "app.badge"), (keyboard, L10n.text("Shortcut"), "keyboard"), (updatePage, L10n.text("Updates"), "arrow.triangle.2.circlepath")] {
+        for (controller, title, symbol) in [(general, L10n.text("General"), "gearshape"), (applications, L10n.text("Applications"), "app.badge"), (keyboard, L10n.text("Shortcut"), "keyboard"), (fileKeys, L10n.text("File keys"), "keyboard.badge.ellipsis"), (updatePage, L10n.text("Updates"), "arrow.triangle.2.circlepath")] {
             let item = NSTabViewItem(viewController: controller); item.label = title
             item.image = NSImage(systemSymbolName: symbol, accessibilityDescription: title); tabs.addTabViewItem(item)
         }
@@ -332,6 +339,6 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
         }
     }
     @objc private func openLoginSettings() { SMAppService.openSystemSettingsLoginItems() }
-    func windowWillClose(_ notification: Notification) { recorder.cancel() }
-    func windowDidResignKey(_ notification: Notification) { recorder.cancel() }
+    func windowWillClose(_ notification: Notification) { recorder.cancel(); fileKeySettings?.recorder.cancel() }
+    func windowDidResignKey(_ notification: Notification) { recorder.cancel(); fileKeySettings?.recorder.cancel() }
 }

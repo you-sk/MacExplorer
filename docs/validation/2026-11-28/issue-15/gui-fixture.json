@@ -1,0 +1,8 @@
+{
+  "root": "/private/tmp/macexplorer-issue15-m01m6ft4",
+  "app": "/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/Issue15 Keyboard.app",
+  "sha256": {
+    "Source/b.txt": "f2c82decdd7181cf98945929a62598db7e6b477e11f6e0eb0ae97020eff151ad",
+    "Source/a.txt": "cbe61cbadc62a3a10a03f9bf8c408954e47e35198429a9761ee96c9d98a90bea"
+  }
+}

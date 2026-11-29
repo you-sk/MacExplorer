@@ -20,6 +20,7 @@ extension BrowserViewController: NSCollectionViewDataSource, NSCollectionViewDel
         collection.setDraggingSourceOperationMask(.copy, forLocal: false)
         let menu = NSMenu(); menu.delegate = self; collection.menu = menu
         collection.onOpen = { [weak self] in self?.openSelected(inNewTab: NSApp.currentEvent?.modifierFlags.contains(.command) == true) }
+        collection.onKeyEvent = { [weak self] in self?.handleFileShortcut($0) == true }
         collection.onBack = { [weak self] in self?.goBack() }
         collection.onPreview = { [weak self] in self?.toggleQuickLook() }
         collection.onFileAction = { [weak self] in self?.performFileAction($0) }

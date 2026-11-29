@@ -1,0 +1,27 @@
+$ git diff --check
+$ codesign --verify --deep --strict --verbose=2 build/MacExplorer.app
+--prepared:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/.
+--prepared:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/Autoupdate
+--validated:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/Autoupdate
+--prepared:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/Updater.app
+--validated:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/Updater.app
+--prepared:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/XPCServices/Installer.xpc
+--prepared:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/XPCServices/Downloader.xpc
+--validated:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/XPCServices/Installer.xpc
+--validated:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/XPCServices/Downloader.xpc
+--validated:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/.
+build/MacExplorer.app: valid on disk
+build/MacExplorer.app: satisfies its Designated Requirement
+$ lipo -archs build/MacExplorer.app/Contents/MacOS/Explorer
+x86_64 arm64
+Sources/ExplorerApp/Resources/en.lproj/Localizable.strings: OK
+Sources/ExplorerApp/Resources/ja.lproj/Localizable.strings: OK
+All shell/resource checks passed
+GUI data SHA-256 unchanged after Delete/Undo: {"Source/b.txt": "f2c82decdd7181cf98945929a62598db7e6b477e11f6e0eb0ae97020eff151ad", "Source/a.txt": "cbe61cbadc62a3a10a03f9bf8c408954e47e35198429a9761ee96c9d98a90bea"}
+Removed only the owned GUI fixture and test .app; evidence retained
+Final rebuild after navigation hint regression:
+$ git diff --check
+$ codesign --verify --deep --strict build/MacExplorer.app
+$ lipo -archs build/MacExplorer.app/Contents/MacOS/Explorer
+x86_64 arm64
+Final checks passed

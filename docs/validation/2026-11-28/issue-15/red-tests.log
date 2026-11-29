@@ -1,0 +1,74 @@
+Reinstated the original unmodified Delete→onBack routing for the baseline regression, then restored the fix.
+Building for debugging...
+[Using on-disk description]
+[3 / 13] Explorer-product
+[12 / 27] ExplorerApp
+[13 / 35] ExplorerApp
+[15 / 43] ExplorerApp
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Sources/ExplorerApp/App.swift:389:59: warning: result of call to 'makeFirstResponder' is unused [#NoUsage]
+387 |         if treeFocused, let command = browser?.keyboardPreferences.fileKeyMap.command(for: event), command.isNavigation {
+388 |             browser?.performKeyboardCommand(command)
+389 |             if let outline = workspace?.sidebar.outline { makeFirstResponder(outline) }
+    |                                                           `- warning: result of call to 'makeFirstResponder' is unused [#NoUsage]
+390 |             return true
+391 |         }
+
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Sources/ExplorerApp/App.swift:394:17: warning: result of call to 'makeFirstResponder' is unused [#NoUsage]
+392 |         if treeFocused || filesFocused {
+393 |             if event.keyCode == 48, flags.isEmpty || flags == .shift, let workspace {
+394 |                 makeFirstResponder(treeFocused ? workspace.activeBrowser.activeFileView : workspace.sidebar.outline)
+    |                 `- warning: result of call to 'makeFirstResponder' is unused [#NoUsage]
+395 |                 return true
+396 |             }
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+[16 / 43] ExplorerApp
+[19 / 43] Explorer-product
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Sources/ExplorerApp/App.swift:389:59: warning: result of call to 'makeFirstResponder' is unused [#NoUsage]
+387 |         if treeFocused, let command = browser?.keyboardPreferences.fileKeyMap.command(for: event), command.isNavigation {
+388 |             browser?.performKeyboardCommand(command)
+389 |             if let outline = workspace?.sidebar.outline { makeFirstResponder(outline) }
+    |                                                           `- warning: result of call to 'makeFirstResponder' is unused [#NoUsage]
+390 |             return true
+391 |         }
+
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Sources/ExplorerApp/App.swift:394:17: warning: result of call to 'makeFirstResponder' is unused [#NoUsage]
+392 |         if treeFocused || filesFocused {
+393 |             if event.keyCode == 48, flags.isEmpty || flags == .shift, let workspace {
+394 |                 makeFirstResponder(treeFocused ? workspace.activeBrowser.activeFileView : workspace.sidebar.outline)
+    |                 `- warning: result of call to 'makeFirstResponder' is unused [#NoUsage]
+395 |                 return true
+396 |             }
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+[21 / 43] ExplorerApp
+[23 / 44] ExplorerApp
+[24 / 44] ExplorerApp
+[27 / 44] Explorer-product
+[29 / 47] ExplorerApp
+[33 / 49] ExplorerApp
+[38 / 51] Explorer-product
+[39 / 51] ExplorerApp
+[40 / 51] Explorer-product
+[42 / 51] ExplorerApp
+[42 / 51] Explorer-product
+[44 / 53] Explorer-product
+[47 / 52] ExplorerAppTests-product
+[56 / 61] ExplorerAppTests-product
+[57 / 61] ExplorerAppTests-product
+[58 / 61] ExplorerAppTests-product
+[60 / 64] ExplorerAppTests-product
+Build complete! (8.93秒)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite FileKeyboardTests started.
+◇ Test ordinaryDeleteMustNotNavigateBackFromAFileList() started.
+✘ Test ordinaryDeleteMustNotNavigateBackFromAFileList() recorded an issue at FileKeyboardTests.swift:17:9: Expectation failed: backs == 0
+↳ backs == 0 → false
+↳   backs → 2
+✘ Test ordinaryDeleteMustNotNavigateBackFromAFileList() failed after 0.026 seconds with 1 issue.
+✘ Suite FileKeyboardTests failed after 0.026 seconds with 1 issue.
+✘ Test run with 1 test in 1 suite failed after 0.026 seconds with 1 issue.
+Note: Some test targets reported failures:
+  - ExplorerAppTests (Swift Testing)

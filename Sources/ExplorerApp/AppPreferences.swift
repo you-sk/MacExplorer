@@ -35,6 +35,14 @@ final class AppPreferences {
         defaults.set(value, forKey: key)
         NotificationCenter.default.post(name: Self.changed, object: self)
     }
+    var fileKeyMap: FileKeyMap {
+        get {
+            guard let data = defaults.data(forKey: "explorer.fileKeys.v1"),
+                  let map = try? JSONDecoder().decode(FileKeyMap.self, from: data), map.isValid else { return FileKeyMap() }
+            return map
+        }
+        set { if newValue.isValid, let data = try? JSONEncoder().encode(newValue) { set(data, for: "explorer.fileKeys.v1") } }
+    }
     var shortcutEnabled: Bool {
         get { defaults.object(forKey: "explorer.shortcut.enabled") as? Bool ?? true }
         set { set(newValue, for: "explorer.shortcut.enabled") }

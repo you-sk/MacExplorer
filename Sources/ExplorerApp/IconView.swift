@@ -3,6 +3,7 @@ import ExplorerCore
 
 @MainActor
 final class FileCollectionView: NSCollectionView, ExplorerDragSource, NSUserInterfaceValidations {
+    var onKeyEvent: ((NSEvent) -> Bool)?
     var onOpen: (() -> Void)?
     var onBack: (() -> Void)?
     var onPreview: (() -> Void)?
@@ -40,13 +41,8 @@ final class FileCollectionView: NSCollectionView, ExplorerDragSource, NSUserInte
         return super.menu(for: event)
     }
     override func keyDown(with event: NSEvent) {
+        if window?.attachedSheet == nil, onKeyEvent?(event) == true { return }
         if event.modifierFlags.intersection([.command, .control, .option]).isEmpty {
-            switch event.keyCode {
-            case 36, 76: onOpen?(); return
-            case 51: onBack?(); return
-            case 49: onPreview?(); return
-            default: break
-            }
             if let characters = event.characters, characters.unicodeScalars.allSatisfy({ !CharacterSet.controlCharacters.contains($0) && $0.value < 0xF700 }) {
                 if Date().timeIntervalSince(typedAt) > 1 { typed = "" }
                 typed += characters; typedAt = Date(); onTypeSelect?(typed); return
