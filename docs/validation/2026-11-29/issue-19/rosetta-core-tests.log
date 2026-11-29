@@ -1,0 +1,55 @@
+Building for debugging...
+[Pre-planning 1 / 184]
+[Planning 1 / 184]
+[Planning deferred tasks]
+[Starting]
+[27 / 81] ExplorerCore
+[36 / 128]
+[39 / 128]
+[45 / 128]
+[48 / 128]
+[51 / 128]
+[53 / 128]
+[55 / 128]
+[58 / 128]
+[61 / 128]
+[63 / 128]
+[64 / 128]
+[74 / 128] ExplorerCore
+[75 / 128] ExplorerCore
+[83 / 126] ExplorerCore
+[86 / 126] ExplorerCoreTests-product
+[97 / 165]
+[103 / 196]
+[109 / 196]
+[112 / 196]
+[114 / 196]
+[118 / 196]
+[120 / 196]
+[126 / 196]
+[129 / 196]
+[137 / 196] Explorer-product
+[142 / 196] ExplorerApp
+[153 / 196] ExplorerCoreTests-product
+[157 / 196] ExplorerCoreTests-product
+[158 / 196] ExplorerCoreTests-product
+[158 / 196] ExplorerApp
+[161 / 196] Explorer-product
+[163 / 196] Explorer-product
+[165 / 196] ExplorerAppTests-product
+[167 / 194] ExplorerCoreTests-product
+[169 / 194] ExplorerCoreTests-product
+[170 / 194] ExplorerCoreTests-product
+[172 / 192] ExplorerApp
+[174 / 192] ExplorerApp
+[174 / 192] Explorer-product
+[176 / 192] Explorer-product
+[181 / 192] ExplorerAppTests-product
+[184 / 204]
+[193 / 204] ExplorerAppTests-product
+[198 / 204] ExplorerAppTests-product
+[200 / 204] ExplorerAppTests-product
+warning: The x86_64 architecture is deprecated for your deployment target (macOS 27.2). You should update your ARCHS build setting to remove the x86_64 architecture.
+Build complete! (21.94秒)
+error: terminated(1): /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-xctest-helper /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/out/Products/Debug/ExplorerCoreTests.xctest /var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/TemporaryFile.Qrx8H0 output:
+    error: Error Domain=NSCocoaErrorDomain Code=3585 "dlopen_preflight(/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/out/Products/Debug/ExplorerCoreTests.xctest/Contents/MacOS/ExplorerCoreTests) => false, tried: '/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/out/Products/Debug/ExplorerCoreTests' (no such file), '/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/ExplorerCoreTests' (no such file)" UserInfo={NSLocalizedFailureReason=The bundle doesn’t contain a version for the current architecture., NSLocalizedRecoverySuggestion=Try installing a universal version of the bundle., NSFilePath=/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/out/Products/Debug/ExplorerCoreTests.xctest/Contents/MacOS/ExplorerCoreTests, NSDebugDescription=dlopen_preflight(/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/out/Products/Debug/ExplorerCoreTests.xctest/Contents/MacOS/ExplorerCoreTests) => false, tried: '/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/out/Products/Debug/ExplorerCoreTests' (no such file), '/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/ExplorerCoreTests' (no such file), NSBundlePath=/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/out/Products/Debug/ExplorerCoreTests.xctest, NSLocalizedDescription=The bundle “ExplorerCoreTests” couldn’t be loaded because it doesn’t contain a version for the current architecture.}

@@ -29,7 +29,7 @@ macOSの言語設定に従って表示言語を選びます。アプリ単位で
 
 ### ビルド・起動
 
-**macOS 14以降、Swift 6に対応したXcodeまたはCommand Line Tools**が必要です。
+**macOS 14以降、Swift 6に対応したXcodeまたはCommand Line Tools**が必要です。これは宣言上の最低要件で、Intel実機・macOS 14・NAS/クラウドを含む実測状況は[配布候補の検証表](docs/DISTRIBUTION-VALIDATION.md)を参照してください。
 
 ```sh
 git clone https://github.com/you-sk/MacExplorer.git
@@ -97,7 +97,7 @@ Two panes make it easy to work across folders, with independent tabs and views.
 
 ## Build and run
 
-You need **macOS 14 or later** and a **Swift 6 toolchain** from Xcode or Xcode Command Line Tools.
+You need **macOS 14 or later** and a **Swift 6 toolchain** from Xcode or Xcode Command Line Tools. This is the declared minimum; see the [validation matrix](docs/DISTRIBUTION-VALIDATION.md) for actual hardware/OS coverage.
 
 ```sh
 git clone https://github.com/you-sk/MacExplorer.git
@@ -160,7 +160,7 @@ To create safe screenshots of your own, see [the demo guide](docs/SCREENSHOTS.md
 
 ## Releases and updates
 
-The manually triggered packaging workflow runs tests, produces a universal development ZIP with checksums, and stores it as a GitHub Actions artifact. Maintainers can review that artifact before publishing a GitHub Release. See [release preparation](docs/RELEASING.md).
+The manually triggered packaging workflow runs tests, produces a development-only universal ZIP with checksums and an extraction verification report, and stores it as a GitHub Actions artifact. Maintainers can review that artifact before publishing a GitHub Release. See [release preparation](docs/RELEASING.md).
 
 Sparkle and its bundled components retain their [third-party licenses](Support/Licenses/Sparkle.txt).
 

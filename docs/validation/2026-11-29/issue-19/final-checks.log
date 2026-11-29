@@ -1,0 +1,29 @@
+lipo -archs build/MacExplorer.app/Contents/MacOS/Explorer
+x86_64 arm64
+exit=0
+codesign --verify --deep --strict build/MacExplorer.app
+exit=0
+plutil -lint Support/Info.plist Support/Explorer.entitlements
+Support/Info.plist: OK
+Support/Explorer.entitlements: OK
+exit=0
+zsh -n scripts/build.sh
+exit=0
+zsh -n scripts/ci-keychain.sh
+exit=0
+zsh -n scripts/demo.sh
+exit=0
+zsh -n scripts/release.sh
+exit=0
+zsh -n scripts/sign-app.sh
+exit=0
+zsh -n scripts/test.sh
+exit=0
+git diff --check
+exit=0
+Python AST parsed. Final summaries, archive SHA-256, source content manifest and old artifact hashes verified.
+codesign --verify --deep --strict build/MacExplorer.app
+exit=0
+git diff --check
+exit=0
+Final Python 36 tests, flat/Contents resources, archive/source manifest and old release integrity verified.

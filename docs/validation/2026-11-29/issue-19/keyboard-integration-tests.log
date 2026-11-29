@@ -1,0 +1,36 @@
+Building for debugging...
+[Using on-disk description]
+[1 / 1]
+Build complete! (8.40秒)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite KeyboardIntegrationTests started.
+◇ Test deleteUsesOwnedTrashAndUndoRestoresContent(mode:) started.
+◇ Test case passing 1 argument mode → .extraLarge to deleteUsesOwnedTrashAndUndoRestoresContent(mode:) started.
+◇ Test case passing 1 argument mode → .large to deleteUsesOwnedTrashAndUndoRestoresContent(mode:) started.
+◇ Test case passing 1 argument mode → .medium to deleteUsesOwnedTrashAndUndoRestoresContent(mode:) started.
+◇ Test case passing 1 argument mode → .small to deleteUsesOwnedTrashAndUndoRestoresContent(mode:) started.
+◇ Test case passing 1 argument mode → .details to deleteUsesOwnedTrashAndUndoRestoresContent(mode:) started.
+◇ Test case passing 1 argument mode → .content to deleteUsesOwnedTrashAndUndoRestoresContent(mode:) started.
+✔ Test deleteUsesOwnedTrashAndUndoRestoresContent(mode:) with 6 test cases passed after 1.553 seconds.
+◇ Test editorsSheetsVoiceOverAndRepeatedDeleteAreProtected() started.
+KEYBOARD sheetAttached=true browserInWindow=true
+✔ Test editorsSheetsVoiceOverAndRepeatedDeleteAreProtected() passed after 0.715 seconds.
+◇ Test enterRenameNewFolderAndNavigationUseTheSameRouting() started.
+✔ Test enterRenameNewFolderAndNavigationUseTheSameRouting() passed after 1.450 seconds.
+◇ Test customPrimaryAndLegacyDeleteTakeEffectWithoutRestart() started.
+✔ Test customPrimaryAndLegacyDeleteTakeEffectWithoutRestart() passed after 0.230 seconds.
+◇ Test partialCutFailureKeepsRemainingCutAndUndoPreservesBothSources() started.
+sandbox_extension_consume failed: 1 (Operation not permitted)
+sandbox_extension_consume failed: 1 (Operation not permitted)
+sandbox_extension_consume failed: 1 (Operation not permitted)
+✔ Test partialCutFailureKeepsRemainingCutAndUndoPreservesBothSources() passed after 0.850 seconds.
+◇ Test controlCopyPasteSelectAllAndTabCyclingKeepSourceData() started.
+sandbox_extension_consume failed: 1 (Operation not permitted)
+sandbox_extension_consume failed: 1 (Operation not permitted)
+✔ Test controlCopyPasteSelectAllAndTabCyclingKeepSourceData() passed after 0.333 seconds.
+◇ Test treeArrowsAndTabKeepFocusAndExpansionIndependent() started.
+✔ Test treeArrowsAndTabKeepFocusAndExpansionIndependent() passed after 0.238 seconds.
+✔ Suite KeyboardIntegrationTests passed after 5.374 seconds.
+✔ Test run with 7 tests in 1 suite passed after 5.374 seconds.

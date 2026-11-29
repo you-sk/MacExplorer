@@ -74,3 +74,7 @@ Tests/ExplorerCoreTestsはXCTestでファイル操作・履歴・検索・ZIP・
 ## Issue #18：既存セッションへの表示設定追加
 
 `ViewSettings.swift`が列・ツリーのCodable DTOと上限補正を定義する。WorkspaceSession/PaneSessionのoptionalフィールドとして保存し、型が壊れた追加設定はタブ復元から分離する。FolderSidebarはSidebarStateとの変換だけを行い、状態変更をWorkspaceへ通知する。WorkspaceViewControllerはsplitの保存/初回復元、BrowserColumnsはペインの列幅・順序・可視性とヘッダーメニューを担当する。WindowPlacementは既存AppKit frame autosaveの復元後と画面変更時の補正を扱う。隠し設定はAppPreferencesの既存値を再利用する。[仕様と制限](PERSISTENT-VIEW-SETTINGS.md)。
+
+## Issue #19：ローカル配布準備の検査層
+
+`release.sh`が既存Universal生成と`prepare_development.py`を接続する。`inspect_app.py`はbundle/全Mach-O/最低OS/署名/ライセンス/更新無効を検査し、配布モードだけDeveloper ID/team/runtime/timestamp/entitlements/ticket/Gatekeeperを要求する。`prepare_development.py`は新規stagingでコピー/ZIP化/展開/manifest照合を行い、旧成果物を置換せず開発用reportを作る。両者はAppleへの送信や更新有効化を行わない。Python unitはnative tool呼び出しを注入し、opt-in実梱包試験は専用一時領域を使う。[配布準備](RELEASING.md)と[環境別の未確認範囲](DISTRIBUTION-VALIDATION.md)を参照。

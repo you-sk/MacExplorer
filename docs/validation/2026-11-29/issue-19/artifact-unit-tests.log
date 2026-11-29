@@ -1,0 +1,20 @@
+test_development_report_does_not_claim_distribution_or_runtime (test_artifact.ArtifactTests.test_development_report_does_not_claim_distribution_or_runtime) ... ok
+test_distribution_refuses_ad_hoc_before_ticket_or_gatekeeper_checks (test_artifact.ArtifactTests.test_distribution_refuses_ad_hoc_before_ticket_or_gatekeeper_checks) ... ok
+test_expected_team_runtime_timestamp_ticket_and_gatekeeper_are_required (test_artifact.ArtifactTests.test_expected_team_runtime_timestamp_ticket_and_gatekeeper_are_required) ... ok
+test_external_links_and_changes_during_check_are_retained_and_rejected (test_artifact.ArtifactTests.test_external_links_and_changes_during_check_are_retained_and_rejected) ... ok
+test_flat_swiftpm_resource_bundle_is_also_verified (test_artifact.ArtifactTests.test_flat_swiftpm_resource_bundle_is_also_verified) ... ok
+test_legacy_load_command_is_parsed_without_treating_linker_version_as_minimum (test_artifact.ArtifactTests.test_legacy_load_command_is_parsed_without_treating_linker_version_as_minimum) ... ok
+test_missing_license_or_invalid_signature_is_not_success (test_artifact.ArtifactTests.test_missing_license_or_invalid_signature_is_not_success) ... ok
+test_missing_runtime_or_japanese_resources_cannot_pass (test_artifact.ArtifactTests.test_missing_runtime_or_japanese_resources_cannot_pass) ... ok
+test_nested_code_must_also_use_the_expected_distribution_signature (test_artifact.ArtifactTests.test_nested_code_must_also_use_the_expected_distribution_signature) ... ok
+test_packaging_copy_failure_does_not_change_source_or_publish_success (test_artifact.ArtifactTests.test_packaging_copy_failure_does_not_change_source_or_publish_success) ... ok
+test_preexisting_output_is_never_overwritten (test_artifact.ArtifactTests.test_preexisting_output_is_never_overwritten) ... ok
+test_real_development_zip_roundtrip_and_existing_output_preservation (test_artifact.ArtifactTests.test_real_development_zip_roundtrip_and_existing_output_preservation) ... skipped 'Opt in to package the owned local development app'
+test_thin_binary_and_newer_helper_cannot_pass (test_artifact.ArtifactTests.test_thin_binary_and_newer_helper_cannot_pass) ... ok
+test_wrong_identity_updater_and_demo_metadata_are_rejected (test_artifact.ArtifactTests.test_wrong_identity_updater_and_demo_metadata_are_rejected) ... ok
+test_zip_rejects_traversal_escaping_links_duplicate_paths_and_link_children (test_artifact.ArtifactTests.test_zip_rejects_traversal_escaping_links_duplicate_paths_and_link_children) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.185s
+
+OK (skipped=1)

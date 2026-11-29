@@ -1,0 +1,6 @@
+{
+  "command": "security find-identity -v -p codesigning",
+  "exit": 0,
+  "validIdentityCount": 0,
+  "identityNamesOmitted": true
+}

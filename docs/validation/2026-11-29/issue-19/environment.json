@@ -1,0 +1,7 @@
+{
+  "macOS": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0.1\nBuildVersion:\t\t26A434",
+  "architecture": "arm64",
+  "xcode": "Xcode 27.2\nBuild version 27B52",
+  "python": "Python 3.14.9",
+  "mainSourceCommit": "10efd35b286a0ec185715e033482a90dd32b6a3a"
+}
