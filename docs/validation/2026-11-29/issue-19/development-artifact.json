@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "verificationMode": "development",
+  "bundleID": "io.github.you-sk.MacExplorer",
+  "version": "0.11.3",
+  "build": "28",
+  "declaredMinimumOS": "14.0",
+  "adHoc": true,
+  "updatesEnabled": false,
+  "notarization": "not-checked",
+  "runtimeCompatibility": "not-tested-by-this-tool",
+  "contentManifestSHA256": "dcbfff80a4436fc62b3d4c949df3cb0efc86f9481bffa7e6d56ca91a43d722fd",
+  "code": [
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Autoupdate",
+      "architectures": [
+        "x86_64",
+        "arm64"
+      ],
+      "minimumOSValues": [
+        "12.0",
+        "12.0"
+      ],
+      "sha256": "f96b14a5173a00febe7dc9f7a0107499a9d66977f6c82c92a0dbd0bc43fccbb4"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Sparkle",
+      "architectures": [
+        "x86_64",
+        "arm64"
+      ],
+      "minimumOSValues": [
+        "12.0",
+        "12.0"
+      ],
+      "sha256": "9d1b1133403817aa9414e5d672d3181d0f24c1af0122a7ae29b8fa8564ec8389"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Updater.app/Contents/MacOS/Updater",
+      "architectures": [
+        "x86_64",
+        "arm64"
+      ],
+      "minimumOSValues": [
+        "12.0",
+        "12.0"
+      ],
+      "sha256": "6b49df23f97d01967926b9cdee4b2e88b5540770fa572ed9ca88c9fd9c00dd53"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Downloader.xpc/Contents/MacOS/Downloader",
+      "architectures": [
+        "x86_64",
+        "arm64"
+      ],
+      "minimumOSValues": [
+        "12.0",
+        "12.0"
+      ],
+      "sha256": "a2ac3e145291a8f539a2c41b20ea3d7b92a8523105c2802295237b5fd5a1bd0f"
+    },
+    {
+      "path": "Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Installer.xpc/Contents/MacOS/Installer",
+      "architectures": [
+        "x86_64",
+        "arm64"
+      ],
+      "minimumOSValues": [
+        "12.0",
+        "12.0"
+      ],
+      "sha256": "2fb1b5709111825801670b0553f7d3af918a4fcea5f4e7a558602b0ecd86d437"
+    },
+    {
+      "path": "Contents/MacOS/Explorer",
+      "architectures": [
+        "x86_64",
+        "arm64"
+      ],
+      "minimumOSValues": [
+        "14.0",
+        "14.0"
+      ],
+      "sha256": "9b48c3fbf14bed3ba6c59cc22297cee1c5e6ab458588facbccdd85728a9ab993"
+    }
+  ]
+}

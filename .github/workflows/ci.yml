@@ -10,14 +10,22 @@ env:
 jobs:
   test:
     runs-on: macos-15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Record build environment
+        run: |
+          sw_vers
+          uname -m
+          xcodebuild -version
       - name: Test Swift and release behavior
         run: |
           zsh scripts/test.sh
           python3 -m unittest discover -s Tests/ReleaseTests -v
       - name: Build universal development app
         run: zsh scripts/build.sh --universal
+      - name: Inspect development app
+        run: python3 scripts/release/inspect_app.py build/MacExplorer.app
       - name: Validate shell scripts
         run: |
           for script in scripts/*.sh; do zsh -n "$script"; done

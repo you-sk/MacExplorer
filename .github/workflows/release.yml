@@ -24,5 +24,6 @@ jobs:
           path: |
             build/releases/*/MacExplorer-*-macos-universal.zip
             build/releases/*/checksums.txt
+            build/releases/*/verification.json
           retention-days: 1
           if-no-files-found: error

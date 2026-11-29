@@ -1,0 +1,3 @@
+Artifact verification failed: Developer ID, team, runtime or timestamp check failed: Contents/Frameworks/Sparkle.framework/Versions/B/Autoupdate
+exit=1
+Expected: no successful distribution report, no notarization submit.

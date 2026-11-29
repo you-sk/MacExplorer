@@ -108,3 +108,7 @@ zsh scripts/release.shで、build/releases/<version>へUniversal開発用ZIPとc
 ### Issue #15のローカルAppKit試験
 
 macOS 27.0.1の今回の操作環境では、実シートが必要なKeyboardIntegrationTestsと、既存のwindow.sendEventを使う入力試験を異なる実行権限で確認した。`zsh scripts/test.sh --skip KeyboardIntegrationTests`と、通常のmacOS実行環境での`zsh scripts/test.sh --filter KeyboardIntegrationTests`の両方で全件を網羅する。終了コード0だけでなく最終のテスト件数・サマリーも確認する。[実際の制約と記録](validation/2026-11-28/issue-15/runner-notes.md)を参照。CIの既定の全テスト実行は維持している。
+
+## Issue #19：開発用成果物の検査と梱包
+
+`python3 scripts/release/inspect_app.py build/MacExplorer.app`で静的検査を実行できる。`zsh scripts/release.sh --app build/MacExplorer.app --output-root build/review-development`は既存出力を上書きせず、新規のdevelopment-only ZIP/checksum/verification.jsonを作り、展開後の内容と署名を再検査する。既存アーカイブ名に`-development-`が追加された。過去の初回調査での「release.sh未実行」は当時の記録で、現行の開発用梱包は禁止していない。Developer ID署名・公証送信は別段階で、今回未実行。[配布準備と所有者の準備事項](RELEASING.md)、[対応環境の検証表](DISTRIBUTION-VALIDATION.md)。

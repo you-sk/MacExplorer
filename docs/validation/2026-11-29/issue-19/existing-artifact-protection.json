@@ -1,0 +1,8 @@
+{
+  "unchangedSHA256": {
+    "checksums.txt": "c9a62b29efbe8d0467077d81e0fb771bd9ef83cf1897de0e5bf0189a2d16aba7",
+    "MacExplorer-0.11.3-macos-universal.zip": "1025b9e77f53eaee00708e87b569f9909bef268a9f00826542a6d3dd074607d3"
+  },
+  "exit": 1,
+  "stderr": "Development packaging failed: /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/releases/0.11.3 already exists; choose a new --output-root\n"
+}
