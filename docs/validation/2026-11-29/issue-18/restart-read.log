@@ -1,0 +1,15 @@
+Another instance of SwiftPM (PID: 68845) is already running using '/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build', waiting until that process has finished execution...Building for debugging...
+[Using on-disk description]
+[2 / 22]
+[3 / 23] ExplorerCore
+[5 / 24] ExplorerCore
+Build complete! (8.60秒)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ViewSettingsTests started.
+◇ Test savedSessionRecreatesExpandedSiblingCollapsedSelectionWidthsAndColumns() started.
+VIEW_RESTART phase=read pid=69146 persistedLayout=verified root=/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-view-restart-81igyci8
+✔ Test savedSessionRecreatesExpandedSiblingCollapsedSelectionWidthsAndColumns() passed after 0.294 seconds.
+✔ Suite ViewSettingsTests passed after 0.294 seconds.
+✔ Test run with 1 test in 1 suite passed after 0.294 seconds.

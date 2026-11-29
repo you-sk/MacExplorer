@@ -50,6 +50,7 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
     var canGoBack: Bool { tab.history.canGoBack }
     var canGoForward: Bool { tab.history.canGoForward }
     var canGoUp: Bool { !tab.isThisMac }
+    var viewPreferences = AppPreferences.shared
     private(set) var showHidden = UserDefaults.standard.bool(forKey: "explorer.showHidden")
     var onCloseWindow: (() -> Void)?
 
@@ -117,6 +118,9 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
     var watcherURL: URL?
     var watcherTabID: UUID?
     var refreshTask: Task<Void, Never>?
+    var columnSettings = ColumnSetting.defaults
+    var columnsCustomized = false
+    var applyingColumnSettings = false
     var suppressSelection = false
     let iconCache = NSCache<NSString, NSImage>()
     let dateFormatter: DateFormatter = {
@@ -131,6 +135,7 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
     }
     convenience init(session: PaneSession) {
         self.init(urls: session.paths.compactMap(BrowserLocation.restored), active: session.active)
+        if let columns = session.columns { columnSettings = ColumnSetting.sanitize(columns); columnsCustomized = true }
         for (index, raw) in session.modes.enumerated() where tabs.indices.contains(index) {
             if let mode = FileViewMode(rawValue: raw) { tabs[index].viewMode = mode }
         }
@@ -142,7 +147,7 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
         self.init(urls: [transferredTab.history.current], active: 0)
         tabs = [transferredTab]; self.showHidden = showHidden
     }
-    var session: PaneSession { PaneSession(paths: tabs.map { BrowserLocation.stored($0.history.current) }, active: activeIndex, modes: tabs.map { $0.viewMode.rawValue }, presentations: tabs.map { TabPresentation(sort: $0.sort, grouping: $0.grouping) }) }
+    var session: PaneSession { PaneSession(paths: tabs.map { BrowserLocation.stored($0.history.current) }, active: activeIndex, modes: tabs.map { $0.viewMode.rawValue }, presentations: tabs.map { TabPresentation(sort: $0.sort, grouping: $0.grouping) }, columns: columnsCustomized ? columnSettings : nil) }
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
     override func loadView() {
@@ -184,12 +189,7 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
 
     override func viewDidAppear() {
         super.viewDidAppear()
-        // Keep metadata columns readable; let only the name column absorb resizing.
-        let metadataWidths = ["modified": CGFloat(185), "kind": CGFloat(100), "size": CGFloat(75)]
-        for column in table.tableColumns {
-            if let width = metadataWidths[column.identifier.rawValue] { column.width = width }
-        }
-        table.tableColumns.first?.width = max(180, tableScroll.contentSize.width - 360)
+        applyColumnSettings()
         table.setFrameSize(NSSize(width: max(tableScroll.contentSize.width, 540), height: table.frame.height))
         updateChrome(); fitContentTable()
         if workspace?.activeBrowser === self { view.window?.makeFirstResponder(activeFileView) }
@@ -337,6 +337,7 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
         table.setDraggingSourceOperationMask(.copy, forLocal: false)
         for (key, title, width) in [("name", "Name", 385.0), ("modified", "Date modified", 185.0), ("kind", "Type", 140.0), ("size", "Size", 85.0), ("location", "Folder", 180.0), ("created", "Date created", 185.0)] {
             let column = NSTableColumn(identifier: NSUserInterfaceItemIdentifier(key))
+            column.maxWidth = 1600
             column.title = L10n.text(title); column.width = width; column.minWidth = key == "name" ? 160 : 60
             column.headerCell.font = .systemFont(ofSize: 11)
             if key != "location" { column.sortDescriptorPrototype = NSSortDescriptor(key: key, ascending: true) }
@@ -344,6 +345,10 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
             if key == "size" { column.headerCell.alignment = .right }
             table.addTableColumn(column)
         }
+        applyColumnSettings()
+        let headerMenu = NSMenu(); headerMenu.autoenablesItems = false
+        headerMenu.delegate = self
+        table.headerView?.menu = headerMenu
         // Set the restored order before installing the delegate: initialization
         // must not report a user sort change and overwrite this tab's settings.
         table.sortDescriptors = [NSSortDescriptor(key: tab.sort.key.rawValue, ascending: tab.sort.ascending)]
@@ -505,13 +510,13 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
     }
     func toggleHidden() {
         guard !tab.isThisMac else { return }
-        AppPreferences.shared.showHidden = !showHidden
+        viewPreferences.showHidden = !showHidden
         applyHiddenPreference()
     }
     func applyHiddenPreference() {
-        guard showHidden != AppPreferences.shared.showHidden else { return }
-        guard isViewLoaded else { showHidden = AppPreferences.shared.showHidden; return }
-        rememberSelection(); showHidden = AppPreferences.shared.showHidden
+        guard showHidden != viewPreferences.showHidden else { return }
+        guard isViewLoaded else { showHidden = viewPreferences.showHidden; return }
+        rememberSelection(); showHidden = viewPreferences.showHidden
         hiddenButton.active = showHidden; workspace?.refreshSidebar(from: self)
         guard !tab.isThisMac else { return }
         if tab.isRecursiveSearch { startSearch() } else { applyView() }
@@ -731,6 +736,11 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
         } else { NSWorkspace.shared.open(item.url) }
     }
     func menuNeedsUpdate(_ menu: NSMenu) {
+        if menu === detailsHeaderView?.menu {
+            menu.removeAllItems()
+            for item in columnMenu().items { menu.addItem(item.copy() as! NSMenuItem) }
+            return
+        }
         if viewMode.usesTable, file(atRow: table.clickedRow) != nil, !table.selectedRowIndexes.contains(table.clickedRow) {
             table.selectRowIndexes(IndexSet(integer: table.clickedRow), byExtendingSelection: false)
         } else if viewMode.usesTable, file(atRow: table.clickedRow) == nil { table.deselectAll(nil) }
@@ -922,7 +932,10 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
     }
     @objc private func operationsChanged() {
         guard isViewLoaded else { return }
-        if viewMode.usesTable, table.numberOfRows > 0 { table.reloadData(forRowIndexes: IndexSet(integersIn: 0..<table.numberOfRows), columnIndexes: IndexSet(integer: 0)) }
+        let nameColumn = table.column(withIdentifier: NSUserInterfaceItemIdentifier("name"))
+        if viewMode.usesTable, table.numberOfRows > 0, nameColumn >= 0 {
+            table.reloadData(forRowIndexes: IndexSet(integersIn: 0..<table.numberOfRows), columnIndexes: IndexSet(integer: nameColumn))
+        }
         if !viewMode.usesTable { configureVisibleIcons() }
         updateStatus()
     }

@@ -1,4 +1,5 @@
 import Foundation
+import ExplorerCore
 
 /// An occurrence in a branch, rather than a row number or transient FolderNode.
 /// The same URL in Favorites and in a volume has independent expansion state.
@@ -17,4 +18,13 @@ struct SidebarState {
     var expanded: Set<SidebarNodeID> = [.favorites, .overview, .network]
     var selectedURL: URL?
     var selectedNode: SidebarNodeID?
+}
+
+@MainActor
+extension FolderSidebar {
+    var session: SidebarSession {
+        SidebarSession(expanded: state.expanded.map { SidebarExpansion(branch: $0.branch, path: $0.path) },
+                       selected: state.selectedNode.map { SidebarExpansion(branch: $0.branch, path: $0.path) },
+                       selectedPath: state.selectedURL.map(BrowserLocation.stored))
+    }
 }

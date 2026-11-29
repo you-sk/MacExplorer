@@ -1,0 +1,111 @@
+Building for debugging...
+[Pre-planning 1 / 184]
+[Planning 1 / 184]
+[Planning deferred tasks]
+[Starting]
+[2 / 4] Explorer-product
+[6 / 8] Explorer-product
+[14 / 16] Explorer-product
+[15 / 16] Explorer-product
+[17 / 17] Explorer-product
+[29 / 58] ExplorerCoreTests-product
+[30 / 62]
+[35 / 66]
+[37 / 66] ExplorerCoreTests-product
+[43 / 65] ExplorerApp
+[43 / 65] ExplorerCoreTests-product
+[49 / 65] ExplorerApp
+[57 / 73] ExplorerApp
+[61 / 72] ExplorerAppTests-product
+[69 / 80] ExplorerAppTests-product
+error: SwiftCompile normal arm64 /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerAppTests/ViewSettingsTests.swift failed with a nonzero exit code. Command line:     cd /Users/yusukewatanabe/Documents/ai_dev/codex
+    builtin-SwiftPerFileCompile ViewSettingsTests.swift
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerAppTests/ViewSettingsTests.swift:37:46: warning: '#require(_:_:)' is redundant because 'node(tree, root)' never equals 'nil' (from macro 'require')
+ 35 |         _ = first.view; first.view.layoutSubtreeIfNeeded(); first.viewDidAppear(); await finish(first)
+ 36 |         let tree = first.sidebar
+ 37 |         tree.outline.expandItem(try #require(node(tree, root))); await finish(first)
+    |                                              `- warning: '#require(_:_:)' is redundant because 'node(tree, root)' never equals 'nil' (from macro 'require')
+ 38 |         tree.outline.expandItem(try #require(node(tree, root.appendingPathComponent("Beta")))); await finish(first)
+ 39 |         tree.outline.selectRowIndexes(IndexSet(integer: tree.outline.row(forItem: try #require(node(tree, root.appendingPathComponent("Alpha"))))), byExtendingSelection: false)
+
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerAppTests/ViewSettingsTests.swift:38:46: warning: '#require(_:_:)' is redundant because 'node(tree, root.appendingPathComponent("Beta"))' never equals 'nil' (from macro 'require')
+ 36 |         let tree = first.sidebar
+ 37 |         tree.outline.expandItem(try #require(node(tree, root))); await finish(first)
+ 38 |         tree.outline.expandItem(try #require(node(tree, root.appendingPathComponent("Beta")))); await finish(first)
+    |                                              `- warning: '#require(_:_:)' is redundant because 'node(tree, root.appendingPathComponent("Beta"))' never equals 'nil' (from macro 'require')
+ 39 |         tree.outline.selectRowIndexes(IndexSet(integer: tree.outline.row(forItem: try #require(node(tree, root.appendingPathComponent("Alpha"))))), byExtendingSelection: false)
+ 40 |         await finish(first)
+
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerAppTests/ViewSettingsTests.swift:39:96: warning: '#require(_:_:)' is redundant because 'node(tree, root.appendingPathComponent("Alpha"))' never equals 'nil' (from macro 'require')
+ 37 |         tree.outline.expandItem(try #require(node(tree, root))); await finish(first)
+ 38 |         tree.outline.expandItem(try #require(node(tree, root.appendingPathComponent("Beta")))); await finish(first)
+ 39 |         tree.outline.selectRowIndexes(IndexSet(integer: tree.outline.row(forItem: try #require(node(tree, root.appendingPathComponent("Alpha"))))), byExtendingSelection: false)
+    |                                                                                                `- warning: '#require(_:_:)' is redundant because 'node(tree, root.appendingPathComponent("Alpha"))' never equals 'nil' (from macro 'require')
+ 40 |         await finish(first)
+ 41 |         tree.outline.collapseItem(try #require(node(tree, root))); await finish(first)
+
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerAppTests/ViewSettingsTests.swift:41:48: warning: '#require(_:_:)' is redundant because 'node(tree, root)' never equals 'nil' (from macro 'require')
+ 39 |         tree.outline.selectRowIndexes(IndexSet(integer: tree.outline.row(forItem: try #require(node(tree, root.appendingPathComponent("Alpha"))))), byExtendingSelection: false)
+ 40 |         await finish(first)
+ 41 |         tree.outline.collapseItem(try #require(node(tree, root))); await finish(first)
+    |                                                `- warning: '#require(_:_:)' is redundant because 'node(tree, root)' never equals 'nil' (from macro 'require')
+ 42 |         let browser = first.left
+ 43 |         let size = try #require(browser.table.tableColumn(withIdentifier: .init("size")))
+
+macro expansion #expect:1:74: warning: '#require(_:_:)' is redundant because 'node(second.sidebar, root)' never equals 'nil' (from macro 'require')
+`- /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerAppTests/ViewSettingsTests.swift:58:98: note: expanded code originates here
+ 56 |         defer { second.shutdown() }
+ 57 |         _ = second.view; second.view.layoutSubtreeIfNeeded(); second.viewDidAppear(); await finish(second)
+ 58 |         #expect(!second.sidebar.outline.isItemExpanded(try #require(node(second.sidebar, root))))
+    |         `- note: in expansion of macro 'expect' here
+    +--- macro expansion #expect ---------------------------------------
+    |1 | Testing.__checkValue(!second.sidebar.outline.isItemExpanded(try #require(node(second.sidebar, root))),expression: .__fromSyntaxNode("!second.sidebar.outline.isItemExpanded(try #require(node(second.sidebar, root)))"),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+    |  |                                                                          `- warning: '#require(_:_:)' is redundant because 'node(second.sidebar, root)' never equals 'nil' (from macro 'require')
+    +-------------------------------------------------------------------
+ 59 |         #expect(second.left.tab.history.current.path == root.appendingPathComponent("Alpha").path)
+ 60 |         #expect(abs(second.sidebar.view.frame.width - 287) < 2)
+
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerAppTests/ViewSettingsTests.swift:64:56: warning: '#require(_:_:)' is redundant because 'node(second.sidebar, root)' never equals 'nil' (from macro 'require')
+ 62 |         #expect(abs((second.left.table.tableColumn(withIdentifier: .init("size"))?.width ?? 0) - 233) < 1)
+ 63 |         #expect(second.left.table.tableColumn(withIdentifier: .init("kind"))?.isHidden == true)
+ 64 |         second.sidebar.outline.expandItem(try #require(node(second.sidebar, root))); await finish(second)
+    |                                                        `- warning: '#require(_:_:)' is redundant because 'node(second.sidebar, root)' never equals 'nil' (from macro 'require')
+ 65 |         #expect(second.sidebar.outline.isItemExpanded(try #require(node(second.sidebar, root.appendingPathComponent("Beta")))))
+ 66 |         #expect(second.left.tab.history.current.path == root.appendingPathComponent("Alpha").path)
+
+macro expansion #expect:1:73: warning: '#require(_:_:)' is redundant because 'node(second.sidebar, root.appendingPathComponent("Beta"))' never equals 'nil' (from macro 'require')
+`- /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerAppTests/ViewSettingsTests.swift:65:128: note: expanded code originates here
+ 63 |         #expect(second.left.table.tableColumn(withIdentifier: .init("kind"))?.isHidden == true)
+ 64 |         second.sidebar.outline.expandItem(try #require(node(second.sidebar, root))); await finish(second)
+ 65 |         #expect(second.sidebar.outline.isItemExpanded(try #require(node(second.sidebar, root.appendingPathComponent("Beta")))))
+    |         `- note: in expansion of macro 'expect' here
+    +--- macro expansion #expect ---------------------------------------
+    |1 | Testing.__checkValue(second.sidebar.outline.isItemExpanded(try #require(node(second.sidebar, root.appendingPathComponent("Beta")))),expression: .__fromSyntaxNode(#"second.sidebar.outline.isItemExpanded(try #require(node(second.sidebar, root.appendingPathComponent("Beta"))))"#),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+    |  |                                                                         `- warning: '#require(_:_:)' is redundant because 'node(second.sidebar, root.appendingPathComponent("Beta"))' never equals 'nil' (from macro 'require')
+    +-------------------------------------------------------------------
+ 66 |         #expect(second.left.tab.history.current.path == root.appendingPathComponent("Alpha").path)
+ 67 |         #expect(try Data(contentsOf: root.appendingPathComponent("file.txt")) == Data("preserve 日本語 %@".utf8))
+
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerAppTests/ViewSettingsTests.swift:94:135: error: ambiguous use of 'nan'
+ 92 |     @Test func displayChangeClampsOffscreenOversizedAndCorruptFrames() {
+ 93 |         let screen = NSRect(x: 0, y: 0, width: 1280, height: 720)
+ 94 |         for frame in [NSRect(x: 6000, y: -4000, width: 3000, height: 2000), NSRect(x: 20, y: 20, width: 200, height: 100), NSRect(x: .nan, y: 0, width: .infinity, height: -1)] {
+    |                                                                                                                                       `- error: ambiguous use of 'nan'
+ 95 |             let result = WindowPlacement.constrain(frame, to: [screen])
+ 96 |             #expect(screen.contains(result)); #expect(result.width >= 900); #expect(result.height >= 520)
+
+CoreFoundation.CGFloat.nan:2:19: note: found this candidate in module 'CoreFoundation'
+1 | struct CGFloat {
+2 | public static var nan: CGFloat { get }}
+  |                   `- note: found this candidate in module 'CoreFoundation'
+3 | 
+
+Swift.Double.nan:2:30: note: found this candidate in module 'Swift'
+1 | struct Double {
+2 | @inlinable public static var nan: Double { get }}
+  |                              `- note: found this candidate in module 'Swift'
+3 | 
+Failed frontend command:
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/out/Intermediates.noindex/Explorer.build/Debug/ExplorerAppTests-p.build/DerivedSources/test_entry_point.swift /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerAppTests/ContextActionsTests.swift /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerAppTests/DailyLocalizationTests.swift /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerAppTests/ExternalApplicationsTests.swift /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerAppTests/FileKeyboardTests.swift /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerAppTests/FileOperationStatusTests.swift /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerAppTests/KeyboardIntegrationTests.swift /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerAppTests/LargeDirectoryUITests.swift /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerAppTests/LocalizationTests.swift /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerAppTests/PathInputTests.swift /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerAppTests/PreferencesTests.swift /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerAppTests/RecoveryPresentationTests.swift /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerAppTests/RecoveryStorageUITests.swift /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerAppTests/SearchHighlightTests.swift /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerAppTests/SearchInteractionTests.swift /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerAppTests/SidebarStateTests.swift /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerAppTests/TabHitTestingTests.swift /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerAppTests/UpdateTests.swift -primary-file /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerAppTests/ViewSettingsTests.swift /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerAppTests/VolumeFailurePresentationTests.swift -emit-dependencies-path /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/out/Intermediates.noindex/Explorer.build/Debug/ExplorerAppTests-p.build/Objects-normal/arm64/ViewSettingsTests.d -emit-const-values-path /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/out/Intermediates.noindex/Explorer.build/Debug/ExplorerAppTests-p.build/Objects-normal/arm64/ViewSettingsTests.swiftconstvalues -emit-reference-dependencies-path /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/out/Intermediates.noindex/Explorer.build/Debug/ExplorerAppTests-p.build/Objects-normal/arm64/ViewSettingsTests.swiftdeps -serialize-diagnostics-path /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/out/Intermediates.noindex/Explorer.build/Debug/ExplorerAppTests-p.build/Objects-normal/arm64/ViewSettingsTests.dia -emit-localized-strings -emit-localized-strings-path /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/out/Intermediates.noindex/Explorer.build/Debug/ExplorerAppTests-p.build/Objects-normal/arm64 -target arm64-apple-macos14.0 -module-can-import-version Testing 2403 0 -module-can-import-version XCTest 25435 0 -disable-cross-import-overlay-search -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/AppKit.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreGraphics.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreImage.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreTransferable.swiftoverlay -swift-module-cross-import Testing /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/Foundation.swiftoverlay -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libPreviewsMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#PreviewsMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftUIMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftUIMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing/libTestingMacros.dylib\#\#TestingMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/out/Intermediates.noindex/Explorer.build/Debug/ExplorerAppTests-p.build/Objects-normal/arm64/ExplorerAppTests-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -I /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/out/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/out/Products/Debug/PackageFrameworks -F /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/out/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -module-cache-path /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -no-color-diagnostics -Xcc -fno-color-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=4 -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D Xcode -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/out/ModuleCache.noindex/Session.modulevalidation -disable-sandbox -Xcc -working-directory -Xcc /Users/yusukewatanabe/Documents/ai_dev/codex -enable-anonymous-context-mangled-names -file-compilation-dir /Users/yusukewatanabe/Documents/ai_dev/codex -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/out/SDKStatCaches.noindex/macosx27.2-26B118-a0facfad118c1a7a18f0aad9463f6549a7ff82d74745d5ef33555b35c4238456.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/out/Products/Debug/include -Xcc -I/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/out/Intermediates.noindex/Explorer.build/Debug/ExplorerAppTests-p.build/DerivedSources-normal/arm64 -Xcc -I/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/out/Intermediates.noindex/Explorer.build/Debug/ExplorerAppTests-p.build/DerivedSources/arm64 -Xcc -I/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/out/Intermediates.noindex/Explorer.build/Debug/ExplorerAppTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name ExplorerAppTests -package-name mac_explorer_like_app -const-gather-protocols-file /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/out/Intermediates.noindex/Explorer.build/Debug/ExplorerAppTests-p.build/Objects-normal/arm64/ExplorerAppTests_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-macos27.2 -target-sdk-version 27.2 -target-sdk-name macosx27.2 -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -parse-as-library -o /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/out/Intermediates.noindex/Explorer.build/Debug/ExplorerAppTests-p.build/Objects-normal/arm64/ViewSettingsTests.o -debug-module-path /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/out/Intermediates.noindex/Explorer.build/Debug/ExplorerAppTests-p.build/Objects-normal/arm64/ExplorerAppTests.swiftmodule -index-unit-output-path /Explorer.build/Debug/ExplorerAppTests-p.build/Objects-normal/arm64/ViewSettingsTests.o -index-store-path /Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/out -index-system-modules
+error: Build failed
+error: fatalError

@@ -1,0 +1,57 @@
+Building for debugging...
+[Constructing description]
+[Planning 1 / 184]
+[Planning deferred tasks]
+[Starting]
+[13 / 35] ExplorerCore
+[16 / 38] ExplorerCore
+[27 / 42] ExplorerCoreTests-product
+[28 / 53]
+[37 / 71] ExplorerApp
+[38 / 71] ExplorerCoreTests-product
+[40 / 71] ExplorerCoreTests-product
+[45 / 71] ExplorerCoreTests-product
+[47 / 72] ExplorerApp
+[50 / 72] ExplorerCoreTests-product
+[52 / 72] ExplorerApp
+[53 / 72] ExplorerCoreTests-product
+[55 / 72] Explorer-product
+[56 / 72] Explorer-product
+[58 / 73] ExplorerApp
+[60 / 76] ExplorerApp
+[65 / 83] ExplorerCoreTests-product
+[67 / 83] Explorer-product
+[67 / 83] ExplorerCoreTests-product
+[69 / 81] Explorer-product
+[69 / 81] ExplorerApp
+[71 / 81] Explorer-product
+[73 / 81] Explorer-product
+[77 / 82] ExplorerAppTests-product
+[86 / 91] ExplorerAppTests-product
+[87 / 91] ExplorerAppTests-product
+[88 / 91] ExplorerAppTests-product
+[90 / 94] ExplorerAppTests-product
+Build complete! (13.01秒)
+Test Suite 'Selected tests' started at 2026-11-29 14:22:03.348.
+Test Suite 'ExplorerCoreTests.xctest' started at 2026-11-29 14:22:03.349.
+Test Suite 'WorkspaceModelTests' started at 2026-11-29 14:22:03.349.
+Test Case '-[ExplorerCoreTests.WorkspaceModelTests testDualPaneSessionRetainsSeparateTabsModesAndActivePane]' started.
+Test Case '-[ExplorerCoreTests.WorkspaceModelTests testDualPaneSessionRetainsSeparateTabsModesAndActivePane]' passed (0.001 seconds).
+Test Case '-[ExplorerCoreTests.WorkspaceModelTests testFavoritesDeduplicateReorderAndPersistAnEmptyList]' started.
+Test Case '-[ExplorerCoreTests.WorkspaceModelTests testFavoritesDeduplicateReorderAndPersistAnEmptyList]' passed (0.000 seconds).
+Test Case '-[ExplorerCoreTests.WorkspaceModelTests testFavoritesSanitizeDuplicateIDsAndPaths]' started.
+Test Case '-[ExplorerCoreTests.WorkspaceModelTests testFavoritesSanitizeDuplicateIDsAndPaths]' passed (0.000 seconds).
+Test Case '-[ExplorerCoreTests.WorkspaceModelTests testSessionSanitizesPathsAndKeepsModesAligned]' started.
+Test Case '-[ExplorerCoreTests.WorkspaceModelTests testSessionSanitizesPathsAndKeepsModesAligned]' passed (0.000 seconds).
+Test Suite 'WorkspaceModelTests' passed at 2026-11-29 14:22:03.352.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Suite 'ExplorerCoreTests.xctest' passed at 2026-11-29 14:22:03.352.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 14:22:03.352.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.002 (0.004) seconds
+Test Suite 'Selected tests' started at 2026-11-29 14:22:03.466.
+Test Suite 'ExplorerAppTests.xctest' started at 2026-11-29 14:22:03.467.
+Test Suite 'ExplorerAppTests.xctest' passed at 2026-11-29 14:22:03.467.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 14:22:03.467.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds

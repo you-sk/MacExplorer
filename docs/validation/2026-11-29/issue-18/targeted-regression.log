@@ -1,0 +1,93 @@
+Building for debugging...
+[Using on-disk description]
+[3 / 14] ExplorerApp
+[7 / 18] Explorer-product
+[11 / 22] ExplorerApp
+[15 / 24] Explorer-product
+[18 / 23] ExplorerAppTests-product
+[20 / 25] ExplorerAppTests-product
+[24 / 27] ExplorerAppTests-product
+[26 / 30] ExplorerAppTests-product
+Build complete! (5.01秒)
+Test Suite 'Selected tests' started at 2026-11-29 14:25:31.644.
+Test Suite 'ExplorerCoreTests.xctest' started at 2026-11-29 14:25:31.645.
+Test Suite 'ViewSettingsTests' started at 2026-11-29 14:25:31.645.
+Test Case '-[ExplorerCoreTests.ViewSettingsTests testColumnsAreBoundedDeduplicatedAndNameCannotDisappear]' started.
+Test Case '-[ExplorerCoreTests.ViewSettingsTests testColumnsAreBoundedDeduplicatedAndNameCannotDisappear]' passed (0.001 seconds).
+Test Case '-[ExplorerCoreTests.ViewSettingsTests testInvalidSelectionAndExpansionDoNotBecomeFilePaths]' started.
+Test Case '-[ExplorerCoreTests.ViewSettingsTests testInvalidSelectionAndExpansionDoNotBecomeFilePaths]' passed (0.000 seconds).
+Test Case '-[ExplorerCoreTests.ViewSettingsTests testLegacyWorkspaceAndMalformedNewFieldsKeepTabsAndModes]' started.
+Test Case '-[ExplorerCoreTests.ViewSettingsTests testLegacyWorkspaceAndMalformedNewFieldsKeepTabsAndModes]' passed (0.000 seconds).
+Test Case '-[ExplorerCoreTests.ViewSettingsTests testRoundTripRetainsIndependentPaneColumnsAndBoundedTreeState]' started.
+Test Case '-[ExplorerCoreTests.ViewSettingsTests testRoundTripRetainsIndependentPaneColumnsAndBoundedTreeState]' passed (0.003 seconds).
+Test Suite 'ViewSettingsTests' passed at 2026-11-29 14:25:31.650.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Suite 'ExplorerCoreTests.xctest' passed at 2026-11-29 14:25:31.650.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 14:25:31.650.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.004 (0.006) seconds
+Test Suite 'Selected tests' started at 2026-11-29 14:25:31.762.
+Test Suite 'ExplorerAppTests.xctest' started at 2026-11-29 14:25:31.763.
+Test Suite 'ExplorerAppTests.xctest' passed at 2026-11-29 14:25:31.763.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 14:25:31.763.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite SidebarStateTests started.
+◇ Suite ViewSettingsTests started.
+◇ Suite SearchInteractionTests started.
+◇ Test rebuildPreservesAnUnselectedExpandedSiblingWithoutNavigation() started.
+◇ Test savedSessionRecreatesExpandedSiblingCollapsedSelectionWidthsAndColumns() started.
+◇ Test scopeSwitchingAndCloseKeepSearchBoundToItsTab() started.
+◇ Test folderLinkRevealsItsOwnResultInsteadOfTheSelectedResult(_:) started.
+◇ Test contentSearchPreservesFileIdentityAndRestoresFolderPresentation() started.
+◇ Test clearCancelsPendingSearchAndRestoresFolderSelection() started.
+◇ Test case passing 1 argument mode → .content to folderLinkRevealsItsOwnResultInsteadOfTheSelectedResult(_:) started.
+◇ Test case passing 1 argument mode → .small to folderLinkRevealsItsOwnResultInsteadOfTheSelectedResult(_:) started.
+◇ Test case passing 1 argument mode → .details to folderLinkRevealsItsOwnResultInsteadOfTheSelectedResult(_:) started.
+2026-11-29 14:25:32.113 swiftpm-testing-helper[67343:1786962] Error received in message reply handler: Connection invalid
+2026-11-29 14:25:32.113 swiftpm-testing-helper[67343:1786971] Connection Invalid error for service com.apple.hiservices-xpcservice.
+✔ Test clearCancelsPendingSearchAndRestoresFolderSelection() passed after 0.456 seconds.
+✔ Test rebuildPreservesAnUnselectedExpandedSiblingWithoutNavigation() passed after 0.541 seconds.
+◇ Test virtualOverviewSelectionSurvivesRebuild() started.
+✔ Test virtualOverviewSelectionSurvivesRebuild() passed after 0.005 seconds.
+◇ Test explicitNavigationRevealsPathThroughCollapsedSectionWithoutNavigatingAgain() started.
+✔ Test savedSessionRecreatesExpandedSiblingCollapsedSelectionWidthsAndColumns() passed after 0.550 seconds.
+◇ Test corruptSessionLegacyFallbackMissingPathAndHiddenPreferenceStaySafe() started.
+✔ Test corruptSessionLegacyFallbackMissingPathAndHiddenPreferenceStaySafe() passed after 0.066 seconds.
+◇ Test independentPanesKeepColumnsAndRatioAcrossViewAppearances() started.
+✔ Test explicitNavigationRevealsPathThroughCollapsedSectionWithoutNavigatingAgain() passed after 0.136 seconds.
+◇ Test collapsingSelectedAncestorKeepsLogicalSelectionAndLatentExpansion() started.
+✔ Test independentPanesKeepColumnsAndRatioAcrossViewAppearances() passed after 0.110 seconds.
+◇ Test sessionSizeLimitAndHeaderMenuProtectTheNameColumn() started.
+✔ Test sessionSizeLimitAndHeaderMenuProtectTheNameColumn() passed after 0.046 seconds.
+◇ Test displayChangeClampsOffscreenOversizedAndCorruptFrames() started.
+✔ Test displayChangeClampsOffscreenOversizedAndCorruptFrames() passed after 0.093 seconds.
+✔ Suite ViewSettingsTests passed after 0.868 seconds.
+sandbox_extension_issue_file failed for /private/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/Explorer-Search-51AADDC1-272B-430A-BE94-F9FD42F7E37E/Nested/report-copy.txt: 1 (Operation not permitted)
+sandbox_extension_issue_file failed for /private/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/Explorer-Search-51AADDC1-272B-430A-BE94-F9FD42F7E37E/report.txt: 1 (Operation not permitted)
+✔ Test folderLinkRevealsItsOwnResultInsteadOfTheSelectedResult(_:) with 3 test cases passed after 0.994 seconds.
+✔ Test contentSearchPreservesFileIdentityAndRestoresFolderPresentation() passed after 1.032 seconds.
+✔ Test collapsingSelectedAncestorKeepsLogicalSelectionAndLatentExpansion() passed after 0.363 seconds.
+◇ Test favoriteReorderAndRemovalDoNotNavigateOrSelectAnAncestor() started.
+✔ Test scopeSwitchingAndCloseKeepSearchBoundToItsTab() passed after 1.059 seconds.
+✔ Suite SearchInteractionTests passed after 1.059 seconds.
+✔ Test favoriteReorderAndRemovalDoNotNavigateOrSelectAnAncestor() passed after 0.023 seconds.
+◇ Test hiddenSettingKeepsSelectedHiddenChainAndUnrelatedExpansionLatent() started.
+✔ Test hiddenSettingKeepsSelectedHiddenChainAndUnrelatedExpansionLatent() passed after 0.012 seconds.
+◇ Test unavailableVolumeRootCanReturnWithoutChangingTheRightFolder() started.
+✔ Test unavailableVolumeRootCanReturnWithoutChangingTheRightFolder() passed after 0.009 seconds.
+◇ Test duplicateURLBranchesRetainIndependentExpansionAndExactSelection() started.
+✔ Test duplicateURLBranchesRetainIndependentExpansionAndExactSelection() passed after 0.011 seconds.
+◇ Test missingSelectedFolderNeverFallsBackToItsParent() started.
+✔ Test missingSelectedFolderNeverFallsBackToItsParent() passed after 0.009 seconds.
+◇ Test delayedOldNavigationCannotReplaceLatestSelection() started.
+✔ Test delayedOldNavigationCannotReplaceLatestSelection() passed after 0.021 seconds.
+◇ Test oldGenerationListingCannotReinsertRemovedChildren() started.
+✔ Test oldGenerationListingCannotReinsertRemovedChildren() passed after 0.024 seconds.
+◇ Test collapseDuringLoadingWinsOverLateExpansion() started.
+✔ Test collapseDuringLoadingWinsOverLateExpansion() passed after 0.019 seconds.
+✔ Suite SidebarStateTests passed after 1.180 seconds.
+✔ Test run with 21 tests in 3 suites passed after 1.180 seconds.

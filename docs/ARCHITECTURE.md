@@ -35,7 +35,7 @@ FolderNode.childrenはnilが未ロード、loading Taskで非同期列挙する�
 
 `FolderSidebar`のrebuild/scheduleRestoreは世代・要求IDで古い結果を除外する。展開イベントは状態だけを更新し、選択イベントだけがonNavigateを送る。祖先折畳で選択子が見えなくなっても右一覧を維持し、ハイライトのみ外す。再展開で子孫状態を復元する。同じURLのsyncは閉じた祖先を開かず、新規URLへのsyncは経路を表示する。`SidebarSources.swift`はルート供給を分離し、テストでは一時データと専用通知センターを注入する。
 
-保持はWorkspace内のメモリ上であり、再起動をまたぐ保存はIssue #18。詳細は[SIDEBAR-STATE.md](SIDEBAR-STATE.md)、実画面と自動テストの範囲は[検証記録](validation/2026-11-28/issue-14/README.md)を参照。
+Issue #18で既存WorkspaceSessionへ独立状態の永続化を追加した（[現仕様](PERSISTENT-VIEW-SETTINGS.md)）。詳細は[SIDEBAR-STATE.md](SIDEBAR-STATE.md)、実画面と自動テストの範囲は[検証記録](validation/2026-11-28/issue-14/README.md)を参照。
 
 ## ファイル操作
 
@@ -70,3 +70,7 @@ Tests/ExplorerCoreTestsはXCTestでファイル操作・履歴・検索・ZIP・
 ## Issue #17：列挙と安全検査のメモリ寿命
 
 `FileSystem.DirectoryReader`が浅い段階列挙を共有し、通常一覧は配列化、DirectorySearchは直接消費してバッチ送信する。ツリーは`listFolders`で非フォルダの詳細読取を避け、キャンセルをdetached workerへ伝播する。FileOperations/RecoveryStorageはチャンクとノード単位でautoreleasepoolを閉じ、照合に必要なsnapshotだけを保持する。変更前の元/既存先snapshotはキャンセル可能、変更後やrollback/Undoは検査を完遂する。[測定手順と限界](PERFORMANCE.md)。
+
+## Issue #18：既存セッションへの表示設定追加
+
+`ViewSettings.swift`が列・ツリーのCodable DTOと上限補正を定義する。WorkspaceSession/PaneSessionのoptionalフィールドとして保存し、型が壊れた追加設定はタブ復元から分離する。FolderSidebarはSidebarStateとの変換だけを行い、状態変更をWorkspaceへ通知する。WorkspaceViewControllerはsplitの保存/初回復元、BrowserColumnsはペインの列幅・順序・可視性とヘッダーメニューを担当する。WindowPlacementは既存AppKit frame autosaveの復元後と画面変更時の補正を扱う。隠し設定はAppPreferencesの既存値を再利用する。[仕様と制限](PERSISTENT-VIEW-SETTINGS.md)。

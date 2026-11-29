@@ -19,11 +19,18 @@ final class WorkspaceViewController: NSViewController, NSSplitViewDelegate {
     private var displayedToolbar: NSView?
     private let restoreRight: Bool
     private var ready = false
+    private var splitRestored = false
+    private var adjustingSplit = false
+    private var savedSidebarWidth: CGFloat
+    private var savedPaneFraction: CGFloat
     private let persistSession: @MainActor (WorkspaceSession) -> Void
 
     init(session: WorkspaceSession, initialBrowser: BrowserViewController? = nil, sidebar: FolderSidebar = FolderSidebar(), persistSession: @escaping @MainActor (WorkspaceSession) -> Void = SessionStore.save) {
         self.sidebar = sidebar; self.persistSession = persistSession
         let session = session.sanitized
+        savedSidebarWidth = session.sidebarWidth ?? 210
+        savedPaneFraction = session.paneFraction ?? 0.5
+        sidebar.restore(session.sidebar)
         left = initialBrowser ?? BrowserViewController(session: session.left)
         right = session.right.map { BrowserViewController(session: $0) }
         activeBrowser = left; dualPane = session.dualPane; restoreRight = session.activeRight
@@ -53,6 +60,7 @@ final class WorkspaceViewController: NSViewController, NSSplitViewDelegate {
             self.activeBrowser.navigate(url)
             if treeFocused { self.view.window?.makeFirstResponder(self.sidebar.outline) }
         }
+        sidebar.onStateChanged = { [weak self] in self?.saveSession() }
         sidebar.onNewTab = { [weak self] in self?.activeBrowser.newTab(url: $0) }
         sidebar.onOtherPane = { [weak self] in self?.openOtherPane($0) }
         outer.addArrangedSubview(sidebar.view); outer.addArrangedSubview(panes)
@@ -74,8 +82,11 @@ final class WorkspaceViewController: NSViewController, NSSplitViewDelegate {
     }
     override func viewDidAppear() {
         super.viewDidAppear(); updateMinimumSize()
-        outer.setPosition(210, ofDividerAt: 0)
-        if dualPane { panes.setPosition(panes.bounds.width / 2, ofDividerAt: 0) }
+        if !splitRestored {
+            outer.setPosition(min(savedSidebarWidth, max(165, outer.bounds.width - (dualPane ? 840 : 620))), ofDividerAt: 0)
+            if dualPane { panes.setPosition(panes.bounds.width * savedPaneFraction, ofDividerAt: 0) }
+            splitRestored = true
+        }
         activate(activeBrowser, force: true); view.window?.makeFirstResponder(activeBrowser.activeFileView)
     }
     func activate(_ browser: BrowserViewController, force: Bool = false) {
@@ -100,6 +111,7 @@ final class WorkspaceViewController: NSViewController, NSSplitViewDelegate {
     }
     func toggleDualPane() {
         guard view.window?.attachedSheet == nil else { return }
+        let fraction = savedPaneFraction
         if dualPane {
             dualPane = false
             if let right { right.rememberSelection(); right.suspend(); right.view.removeFromSuperview(); right.headerView.removeFromSuperview(); right.tabBar?.removeFromSuperview() }
@@ -109,7 +121,7 @@ final class WorkspaceViewController: NSViewController, NSSplitViewDelegate {
             dualPane = true
             let right = right!; if right.parent == nil { addChild(right) }
             panes.addArrangedSubview(right.view); right.loadFolder(clear: true)
-            updateMinimumSize(); view.layoutSubtreeIfNeeded(); panes.setPosition(panes.bounds.width / 2, ofDividerAt: 0)
+            updateMinimumSize(); view.layoutSubtreeIfNeeded(); panes.setPosition(panes.bounds.width * fraction, ofDividerAt: 0)
             activate(activeBrowser, force: true)
         }
         syncHeaders(); updateMinimumSize(); updatePaneLabels(); saveSession(); view.window?.makeFirstResponder(activeBrowser.activeFileView)
@@ -170,11 +182,21 @@ final class WorkspaceViewController: NSViewController, NSSplitViewDelegate {
                                         width: max(0, size.width - leftWidth - panes.dividerThickness), height: size.height)
         }
     }
-    func splitViewDidResizeSubviews(_ notification: Notification) { layoutHeaders() }
+    func splitViewDidResizeSubviews(_ notification: Notification) {
+        layoutHeaders()
+        guard splitRestored, !adjustingSplit, outer.bounds.width > 0 else { return }
+        adjustingSplit = true; defer { adjustingSplit = false }
+        let maximum = min(500, max(165, outer.bounds.width - (dualPane ? 840 : 620)))
+        if sidebar.view.frame.width > maximum { outer.setPosition(maximum, ofDividerAt: 0) }
+        savedSidebarWidth = sidebar.view.frame.width
+        if dualPane, panes.bounds.width > 0 { savedPaneFraction = left.view.frame.width / panes.bounds.width }
+        saveSession()
+    }
     private func updateMinimumSize() {
         guard let window = view.window else { return }
-        let width: CGFloat = dualPane ? 1200 : 900
-        window.minSize = NSSize(width: width, height: 520)
+        let available = window.screen?.visibleFrame.size ?? NSSize(width: 1200, height: 760)
+        let width: CGFloat = min(dualPane ? 1200 : 900, available.width)
+        window.minSize = NSSize(width: width, height: min(520, available.height))
         if window.frame.width < width {
             var frame = window.frame; frame.size.width = width
             if let screen = window.screen { frame.origin.x = min(frame.origin.x, screen.visibleFrame.maxX - width) }
@@ -243,25 +265,27 @@ final class WorkspaceViewController: NSViewController, NSSplitViewDelegate {
     }
     func saveSession() {
         guard ready else { return }
-        persistSession(WorkspaceSession(left: left.session, right: right?.session, dualPane: dualPane, activeRight: activeBrowser === right))
+        persistSession(WorkspaceSession(left: left.session, right: right?.session, dualPane: dualPane, activeRight: activeBrowser === right, sidebar: sidebar.session, sidebarWidth: savedSidebarWidth, paneFraction: savedPaneFraction))
     }
     func shutdown() { sidebar.suspend(); left.suspend(); right?.suspend() }
-    func splitView(_ splitView: NSSplitView, constrainMinCoordinate proposedMinimumPosition: CGFloat, ofSubviewAt dividerIndex: Int) -> CGFloat { splitView === outer ? 165 : 420 }
-    func splitView(_ splitView: NSSplitView, constrainMaxCoordinate proposedMaximumPosition: CGFloat, ofSubviewAt dividerIndex: Int) -> CGFloat { splitView === outer ? min(300, splitView.bounds.width - (dualPane ? 840 : 620)) : splitView.bounds.width - 420 }
+    func splitView(_ splitView: NSSplitView, constrainMinCoordinate proposedMinimumPosition: CGFloat, ofSubviewAt dividerIndex: Int) -> CGFloat { splitView === outer ? 165 : min(420, splitView.bounds.width / 2) }
+    func splitView(_ splitView: NSSplitView, constrainMaxCoordinate proposedMaximumPosition: CGFloat, ofSubviewAt dividerIndex: Int) -> CGFloat { splitView === outer ? max(165, min(500, splitView.bounds.width - (dualPane ? 840 : 620))) : splitView.bounds.width - min(420, splitView.bounds.width / 2) }
     func splitView(_ splitView: NSSplitView, shouldAdjustSizeOfSubview view: NSView) -> Bool { splitView !== outer || view !== sidebar.view }
 }
 
 @MainActor
 enum SessionStore {
     private struct Legacy: Codable { let paths: [String]; let active: Int }
-    static func load() -> WorkspaceSession {
+    static func load(defaults: UserDefaults = .standard) -> WorkspaceSession {
         if DemoData.active { return DemoData.session }
-        if let data = UserDefaults.standard.data(forKey: "explorer.session.v2"), let value = try? JSONDecoder().decode(WorkspaceSession.self, from: data) { return value.sanitized }
-        if let data = UserDefaults.standard.data(forKey: "explorer.session.v1"), let old = try? JSONDecoder().decode(Legacy.self, from: data) { return WorkspaceSession(left: PaneSession(paths: old.paths, active: old.active)) }
+        if let data = defaults.data(forKey: "explorer.session.v2"), data.count <= 1_048_576, let value = try? JSONDecoder().decode(WorkspaceSession.self, from: data) { return value.sanitized }
+        if let data = defaults.data(forKey: "explorer.session.v1"), data.count <= 1_048_576, let old = try? JSONDecoder().decode(Legacy.self, from: data) { return WorkspaceSession(left: PaneSession(paths: old.paths, active: old.active)) }
         return WorkspaceSession(left: PaneSession(paths: []))
     }
-    static func save(_ session: WorkspaceSession) {
+    static func save(_ session: WorkspaceSession) { save(session, defaults: .standard) }
+    static func save(_ session: WorkspaceSession, defaults: UserDefaults) {
         guard !DemoData.active else { return }
-        if let data = try? JSONEncoder().encode(session) { UserDefaults.standard.set(data, forKey: "explorer.session.v2") }
+        let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
+        if let data = try? encoder.encode(session.sanitized), data.count <= 1_048_576, data != defaults.data(forKey: "explorer.session.v2") { defaults.set(data, forKey: "explorer.session.v2") }
     }
 }

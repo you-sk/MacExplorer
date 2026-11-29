@@ -1,0 +1,23 @@
+Building for debugging...
+[Using on-disk description]
+[3 / 13] ExplorerApp
+[7 / 17] Explorer-product
+[15 / 24] Explorer-product
+[18 / 23] ExplorerAppTests-product
+[20 / 25] ExplorerAppTests-product
+[24 / 27] ExplorerAppTests-product
+[26 / 30] ExplorerAppTests-product
+Build complete! (4.60秒)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ViewSettingsTests started.
+◇ Test savedSessionRecreatesExpandedSiblingCollapsedSelectionWidthsAndColumns() started.
+✘ Test savedSessionRecreatesExpandedSiblingCollapsedSelectionWidthsAndColumns() recorded an issue at ViewSettingsTests.swift:164:17: Expectation failed: defaults.synchronize()
+↳ defaults.synchronize() → false
+↳   defaults → <NSUserDefaults: 0x7a98cad2c0>
+✘ Test savedSessionRecreatesExpandedSiblingCollapsedSelectionWidthsAndColumns() failed after 0.023 seconds with 1 issue.
+✘ Suite ViewSettingsTests failed after 0.023 seconds with 1 issue.
+✘ Test run with 1 test in 1 suite failed after 0.024 seconds with 1 issue.
+Note: Some test targets reported failures:
+  - ExplorerAppTests (Swift Testing)

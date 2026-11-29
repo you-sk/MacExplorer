@@ -1,0 +1,23 @@
+lipo -archs build/MacExplorer.app/Contents/MacOS/Explorer
+x86_64 arm64
+exit=0
+codesign --verify --deep --strict build/MacExplorer.app
+exit=0
+plutil -lint Sources/ExplorerApp/Resources/ja.lproj/Localizable.strings Sources/ExplorerApp/Resources/en.lproj/Localizable.strings
+Sources/ExplorerApp/Resources/ja.lproj/Localizable.strings: OK
+Sources/ExplorerApp/Resources/en.lproj/Localizable.strings: OK
+exit=0
+zsh -n scripts/build.sh
+exit=0
+zsh -n scripts/ci-keychain.sh
+exit=0
+zsh -n scripts/demo.sh
+exit=0
+zsh -n scripts/release.sh
+exit=0
+zsh -n scripts/sign-app.sh
+exit=0
+zsh -n scripts/test.sh
+exit=0
+git diff --check
+exit=0

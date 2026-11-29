@@ -61,7 +61,7 @@ extension BrowserViewController: NSCollectionViewDataSource, NSCollectionViewDel
     func updateSortPresentation() {
         let wasSuppressed = suppressSelection; suppressSelection = true
         table.sortDescriptors = [NSSortDescriptor(key: tab.sort.key.rawValue, ascending: tab.sort.ascending)]
-        table.tableColumn(withIdentifier: NSUserInterfaceItemIdentifier("created"))?.isHidden = viewMode == .content || (tab.sort.key != .created && tab.grouping.key != .created)
+        table.tableColumn(withIdentifier: NSUserInterfaceItemIdentifier("created"))?.isHidden = viewMode == .content || (!(columnSettings.first { $0.id == "created" }?.visible ?? false) && tab.sort.key != .created && tab.grouping.key != .created)
         suppressSelection = wasSuppressed
         for item in sortPicker.menu?.items ?? [] {
             if item.action == #selector(changeIconSort(_:)) { item.state = (item.representedObject as? String) == tab.sort.key.rawValue ? .on : .off }
@@ -79,7 +79,7 @@ extension BrowserViewController: NSCollectionViewDataSource, NSCollectionViewDel
         guard !tab.isThisMac, view.window?.attachedSheet == nil, viewMode != mode else { return }
         rememberSelection(); cancelVisibleThumbnails()
         if tab.hasSearchQuery { tab.searchViewMode = mode }
-        else { tab.viewMode = mode; AppPreferences.shared.viewMode = mode }
+        else { tab.viewMode = mode; viewPreferences.viewMode = mode }
         applyPresentationMode(); applyView(); saveSession(); view.window?.makeFirstResponder(activeFileView)
     }
     func applyPresentationMode() {
@@ -87,9 +87,11 @@ extension BrowserViewController: NSCollectionViewDataSource, NSCollectionViewDel
         tableScroll.isHidden = tab.isThisMac || !viewMode.usesTable; collectionScroll.isHidden = tab.isThisMac || viewMode.usesTable
         sortPicker.isEnabled = !tab.isThisMac; viewPicker.isEnabled = !tab.isThisMac; hiddenButton?.isEnabled = !tab.isThisMac
         table.tableColumn(withIdentifier: NSUserInterfaceItemIdentifier("location"))?.isHidden = !tab.isRecursiveSearch
-        if tab.isRecursiveSearch {
+        if tab.isRecursiveSearch && !columnsCustomized {
             let index = table.column(withIdentifier: NSUserInterfaceItemIdentifier("location"))
-            if index != 1 { table.moveColumn(index, toColumn: 1) }
+            if index != 1 {
+                applyingColumnSettings = true; table.moveColumn(index, toColumn: 1); applyingColumnSettings = false
+            }
         }
         var size: NSSize
         switch viewMode {
