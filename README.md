@@ -57,7 +57,7 @@ open build/MacExplorer.app
 
 ### 強制終了後の回収
 
-操作前のデータを専用領域に保全し、未完了の記録があれば起動時に案内します。「ファイル → 保全ファイルの回収…」から新しいフォルダへ書き出し、内容を確認して必要なものを戻せます。現在のファイルを自動上書きしません。保全には追加の空き容量と処理時間が必要です。書き出し後も保全元は残るため、確認後に整理してください。[対象・制約・検証方法](docs/CRASH-RECOVERY.md)も参照してください。
+操作前のデータを専用領域に保全し、未完了の記録があれば起動時に案内します。「ファイル → 保全ファイルの回収…」から新しいフォルダへ書き出し、内容を確認して必要なものを戻せます。現在のファイルを自動上書きしません。保全には追加の空き容量と処理時間が必要です。保全記録ごとの元・先・日時・状態・論理サイズを確認できます。書き出しを内容照合した記録だけ、確認後にゴミ箱へ移動できます。自動削除やゴミ箱を空にする処理は行いません。[保全領域の確認と整理](docs/RECOVERY-STORAGE.md)を参照してください。[対象・制約・検証方法](docs/CRASH-RECOVERY.md)も参照してください。
 
 ### 配布・ライセンス
 
@@ -122,7 +122,7 @@ Right-click a folder, sidebar location, or drive to open a terminal there; right
 
 ## Interrupted operations
 
-The app keeps private safety copies before supported file operations. On restart, it offers to export retained copies into a new folder; **File → Recovery Files…** opens the same review. Export never overwrites original locations. Safety copies require additional disk space and processing time and remain after failed operations until you review and remove them. This covers process termination, with limits described in the [recovery guide (Japanese)](docs/CRASH-RECOVERY.md).
+The app keeps private safety copies before supported file operations. On restart, it offers to export retained copies into a new folder; **File → Recovery Files…** opens the same review. Export never overwrites original locations. The review lists each record’s locations, date, state, and logical size. After a verified export, you can explicitly move that record to Trash; the app does not automatically delete records or empty Trash. Safety copies require additional disk space and processing time. See the [storage management guide (Japanese)](docs/RECOVERY-STORAGE.md). This covers process termination, with limits described in the [recovery guide (Japanese)](docs/CRASH-RECOVERY.md).
 
 ## Handy shortcuts
 

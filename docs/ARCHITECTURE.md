@@ -58,3 +58,11 @@ Tests/ExplorerCoreTestsはXCTestでファイル操作・履歴・検索・ZIP・
 `FolderOutlineView`は修飾なしの上下左右/EnterのみSidebarへ送り、Workspaceはツリー選択後のフォーカスを維持する。Tab/Shift+Tabは閲覧面間、Ctrl+Tabはタブ間で処理する。厳密な修飾照合でVOのControl+Optionを除外。入力中とシート中はファイル操作メニューも無効にする。
 
 安全判断は既存Engineを維持。FileOperationControllerのengine/Pasteboard/通知、WorkspaceのSidebar/セッション保存関数、Browserの操作Controllerを注入可能にし、キー統合試験からユーザーのファイル・一般クリップボード・保存セッションを分離する。既定の本番構成は共有Engine・一般Pasteboard・標準通知・SessionStoreのまま。[仕様](KEYBOARD.md)と[試験環境の制約](validation/2026-11-28/issue-15/runner-notes.md)を参照。
+
+## Issue #16：保全領域の確認と整理
+
+`RecoveryStorage.swift`は記録ごとの読み取り専用検査、論理使用量、選択した1記録の新規フォルダ書き出しと照合、証跡付きTrash移動を担当する。`ExportReceipt`は元/書き出し側のSHA-256を含む構造・identity snapshotと照合済みmetadataを保持し、外部から生成できず永続化しない。古い一括RecoveryJournal.export APIは互換性のため維持し、manifest読取を共通化した。
+
+`RecoveryStorageController.swift`は親ウインドウのシートとして一覧・詳細・容量・状態・書き出し/確認付き整理を表示する。`RecoveryStoragePresentation.swift`は英日文言、状態名、キャンセル既定の確認ダイアログ。`RecoveryUI`は起動時/メニューからシートを保持し、DemoDataでは専用rootへ分離する。エラー行の旧確認を無効化し、長いエラー全文はスクロールできる詳細にも表示する。
+
+`FileOperationController.begin/endRecoveryWork`は既存のbusy状態を用いてアプリ内の通常操作と排他し、検査中のEscを取り消し成功とは扱わない。OS同期I/Oの中断機能は追加しない。失敗時は元・出力・Trashを削除/上書きせず場所を報告する。[仕様](RECOVERY-STORAGE.md)・[検証](validation/2026-11-29/issue-16/README.md)を参照。

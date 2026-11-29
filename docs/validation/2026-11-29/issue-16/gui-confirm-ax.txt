@@ -1,0 +1,28 @@
+The following is a diff from the previous accessibility tree for Window: "Unknown" with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 1-52
++60 シート Description: 通知, Secondary Actions: Raise
++	61 text この保全記録をゴミ箱へ移動しますか？ 保全記録: 11111111-1111-4111-8111-111111111111
+
+操作: 移動
+
+保全日時: 2026年11月29日 9:50:37
+
+記録された状態: 保全コピーを作成済み
+
+元の場所:
+/private/tmp/macexplorer-issue16-3jhxe48w/Original.txt
+
+コピー先: /private/tmp/macexplorer-issue16-3jhxe48w/Destination.txt
+
+論理サイズ: 354 バイト
+
+保全先: /private/tmp/macexplorer-issue16-3jhxe48w/Recovery/11111111-1111-4111-8111-111111111111
+
+元と転送先の利用可否は未検査です。書き出しでは元の場所への復元は行いません。
+
+照合済みの書き出し先: /private/tmp/macexplorer-issue16-3jhxe48w/Exports/MacExplorer Recovered-6194CEA3-596B-4297-AAAC-AC3BE10AA214
+
+選択した保全記録だけをゴミ箱へ移動します。元のファイルと照合済みの書き出し先はそのまま残します。ゴミ箱を自分で空にするまでは空き容量は増えません。自動削除は行いません。
++	62 ボタン キャンセル, ID: action-button-1
++	63 ボタン ゴミ箱に入れる, ID: action-button-2
+The focused UI element is 60 シート Description: 通知, Secondary Actions: Raise

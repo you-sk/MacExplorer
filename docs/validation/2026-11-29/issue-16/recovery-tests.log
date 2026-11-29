@@ -1,0 +1,75 @@
+Building for debugging...
+[Using on-disk description]
+[3 / 24] ExplorerCore
+[5 / 25] ExplorerCore
+Build complete! (0.83秒)
+Test Suite 'Selected tests' started at 2026-11-29 10:10:34.336.
+Test Suite 'ExplorerCoreTests.xctest' started at 2026-11-29 10:10:34.337.
+Test Suite 'RecoveryFailureTests' started at 2026-11-29 10:10:34.337.
+Test Case '-[ExplorerCoreTests.RecoveryFailureTests testCancellationWithSafetyCopiesRemainsCancellationAfterSafeRollback]' started.
+Test Case '-[ExplorerCoreTests.RecoveryFailureTests testCancellationWithSafetyCopiesRemainsCancellationAfterSafeRollback]' passed (0.049 seconds).
+Test Case '-[ExplorerCoreTests.RecoveryFailureTests testExportPermissionDeniedPreservesCopiesAndProvidesBothLocations]' started.
+Test Case '-[ExplorerCoreTests.RecoveryFailureTests testExportPermissionDeniedPreservesCopiesAndProvidesBothLocations]' passed (0.103 seconds).
+Test Case '-[ExplorerCoreTests.RecoveryFailureTests testMalformedMissingAndUnsafeRecordsNeverRemoveSavedOrExternalData]' started.
+Test Case '-[ExplorerCoreTests.RecoveryFailureTests testMalformedMissingAndUnsafeRecordsNeverRemoveSavedOrExternalData]' passed (0.035 seconds).
+Test Case '-[ExplorerCoreTests.RecoveryFailureTests testSafetyDirectoryPermissionDeniedStopsBeforeMoveOrTrash]' started.
+Test Case '-[ExplorerCoreTests.RecoveryFailureTests testSafetyDirectoryPermissionDeniedStopsBeforeMoveOrTrash]' passed (0.010 seconds).
+Test Suite 'RecoveryFailureTests' passed at 2026-11-29 10:10:34.535.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.197 (0.197) seconds
+Test Suite 'RecoveryStorageTests' started at 2026-11-29 10:10:34.535.
+Test Case '-[ExplorerCoreTests.RecoveryStorageTests testChangesAfterTrashAreKeptAndReportedAlongsideTheExport]' started.
+Test Case '-[ExplorerCoreTests.RecoveryStorageTests testChangesAfterTrashAreKeptAndReportedAlongsideTheExport]' passed (0.009 seconds).
+Test Case '-[ExplorerCoreTests.RecoveryStorageTests testExportInsideRecoveryOrUnrelatedRecordIsRejected]' started.
+Test Case '-[ExplorerCoreTests.RecoveryStorageTests testExportInsideRecoveryOrUnrelatedRecordIsRejected]' passed (0.006 seconds).
+Test Case '-[ExplorerCoreTests.RecoveryStorageTests testFinderMetadataIsMeasuredButNotTreatedAsABrokenRecoveryRecord]' started.
+Test Case '-[ExplorerCoreTests.RecoveryStorageTests testFinderMetadataIsMeasuredButNotTreatedAsABrokenRecoveryRecord]' passed (0.002 seconds).
+Test Case '-[ExplorerCoreTests.RecoveryStorageTests testInventoryShowsHealthyAndMalformedRecordsIndependentlyAndCountsAllBytes]' started.
+Test Case '-[ExplorerCoreTests.RecoveryStorageTests testInventoryShowsHealthyAndMalformedRecordsIndependentlyAndCountsAllBytes]' passed (0.006 seconds).
+Test Case '-[ExplorerCoreTests.RecoveryStorageTests testMalformedUnsafeEmptyUnknownAndLinkedManifestsStayInReview]' started.
+Test Case '-[ExplorerCoreTests.RecoveryStorageTests testMalformedUnsafeEmptyUnknownAndLinkedManifestsStayInReview]' passed (0.038 seconds).
+Test Case '-[ExplorerCoreTests.RecoveryStorageTests testMissingExportOrSavedPayloadBlocksRetirementWithoutTouchingOtherData]' started.
+Test Case '-[ExplorerCoreTests.RecoveryStorageTests testMissingExportOrSavedPayloadBlocksRetirementWithoutTouchingOtherData]' passed (0.016 seconds).
+Test Case '-[ExplorerCoreTests.RecoveryStorageTests testMissingStorageIsAbsentWhilePermissionFailureIsNotAnEmptySuccess]' started.
+Test Case '-[ExplorerCoreTests.RecoveryStorageTests testMissingStorageIsAbsentWhilePermissionFailureIsNotAnEmptySuccess]' passed (0.005 seconds).
+Test Case '-[ExplorerCoreTests.RecoveryStorageTests testOutOfSpaceOrCorruptExportNeverCreatesACleanupReceipt]' started.
+Test Case '-[ExplorerCoreTests.RecoveryStorageTests testOutOfSpaceOrCorruptExportNeverCreatesACleanupReceipt]' passed (0.015 seconds).
+Test Case '-[ExplorerCoreTests.RecoveryStorageTests testReceiptMetadataAndUsageReflectTheVersionActuallyExported]' started.
+Test Case '-[ExplorerCoreTests.RecoveryStorageTests testReceiptMetadataAndUsageReflectTheVersionActuallyExported]' passed (0.009 seconds).
+Test Case '-[ExplorerCoreTests.RecoveryStorageTests testSameSizeExternalUpdatesWithRestoredModificationDateBlockRetirement]' started.
+Test Case '-[ExplorerCoreTests.RecoveryStorageTests testSameSizeExternalUpdatesWithRestoredModificationDateBlockRetirement]' passed (0.017 seconds).
+Test Case '-[ExplorerCoreTests.RecoveryStorageTests testSourceChangeDuringExportIsDetectedAndBothVersionsRemainAvailable]' started.
+Test Case '-[ExplorerCoreTests.RecoveryStorageTests testSourceChangeDuringExportIsDetectedAndBothVersionsRemainAvailable]' passed (0.008 seconds).
+Test Case '-[ExplorerCoreTests.RecoveryStorageTests testSymlinksAreCopiedAsLinksWithoutCountingOrTouchingTheirExternalTargets]' started.
+Test Case '-[ExplorerCoreTests.RecoveryStorageTests testSymlinksAreCopiedAsLinksWithoutCountingOrTouchingTheirExternalTargets]' passed (0.011 seconds).
+Test Case '-[ExplorerCoreTests.RecoveryStorageTests testTrashRefusalKeepsOriginalAndExportAndDoesNotReportSuccess]' started.
+Test Case '-[ExplorerCoreTests.RecoveryStorageTests testTrashRefusalKeepsOriginalAndExportAndDoesNotReportSuccess]' passed (0.009 seconds).
+Test Case '-[ExplorerCoreTests.RecoveryStorageTests testVerifiedExportIncludesPartialDataAndRetirementIsOnlyAMoveToOwnedTrash]' started.
+Test Case '-[ExplorerCoreTests.RecoveryStorageTests testVerifiedExportIncludesPartialDataAndRetirementIsOnlyAMoveToOwnedTrash]' passed (0.011 seconds).
+Test Suite 'RecoveryStorageTests' passed at 2026-11-29 10:10:34.699.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.163 (0.164) seconds
+Test Suite 'ExplorerCoreTests.xctest' passed at 2026-11-29 10:10:34.699.
+	 Executed 18 tests, with 0 failures (0 unexpected) in 0.359 (0.361) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 10:10:34.699.
+	 Executed 18 tests, with 0 failures (0 unexpected) in 0.359 (0.362) seconds
+Test Suite 'Selected tests' started at 2026-11-29 10:10:34.812.
+Test Suite 'ExplorerAppTests.xctest' started at 2026-11-29 10:10:34.813.
+Test Suite 'ExplorerAppTests.xctest' passed at 2026-11-29 10:10:34.813.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 10:10:34.813.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite RecoveryStorageUITests started.
+◇ Test inspectionExportAndConfirmedOrganizationUpdateButtonsWithoutChangingOriginals() started.
+2026-11-29 10:10:35.151 swiftpm-testing-helper[60678:1619509] Connection Invalid error for service com.apple.hiservices-xpcservice.
+2026-11-29 10:10:35.151 swiftpm-testing-helper[60678:1619504] Error received in message reply handler: Connection invalid
+✔ Test inspectionExportAndConfirmedOrganizationUpdateButtonsWithoutChangingOriginals() passed after 0.309 seconds.
+◇ Test externalUpdatesInvalidateReceiptAndFailureCannotLookLikeCompletion() started.
+✔ Test externalUpdatesInvalidateReceiptAndFailureCannotLookLikeCompletion() passed after 0.074 seconds.
+◇ Test busyLeaseBlocksOtherOperationsAndMalformedRowsCannotBeExported() started.
+✔ Test busyLeaseBlocksOtherOperationsAndMalformedRowsCannotBeExported() passed after 0.040 seconds.
+◇ Test longLiteralPathsRemainCopyableInABoundedConfirmation() started.
+✔ Test longLiteralPathsRemainCopyableInABoundedConfirmation() passed after 0.039 seconds.
+✔ Suite RecoveryStorageUITests passed after 0.465 seconds.
+✔ Test run with 4 tests in 1 suite passed after 0.465 seconds.

@@ -1,0 +1,9 @@
+Original.txt 18207169880f1497eff40b410a5a52fb45011377fe95c2cb53afe6546bb32cdd
+Recovery/22222222-2222-4222-8222-222222222222/source-0 8c1d2eb2b86202c64d7708e13768fd71b33140f082d747eeef6ba2c0ebc532ae
+Recovery/22222222-2222-4222-8222-222222222222/operation.json 9260175862c5a911b58c8376c33d237d22da126eb8bd6ee52847276b16e72a31
+Recovery/11111111-1111-4111-8111-111111111111/source-0 8c1d2eb2b86202c64d7708e13768fd71b33140f082d747eeef6ba2c0ebc532ae
+Recovery/11111111-1111-4111-8111-111111111111/unrecorded-partial be20a399943037189f12b33f77136aab19f4a6aa1b22e47587d552f598a8d2ab
+Recovery/11111111-1111-4111-8111-111111111111/operation.json 0aefd7a9ff12e4256aad384f80c24bf47231167e2f9c51b202de31ec3f3ae36a
+Recovery/33333333-3333-4333-8333-333333333333/operation.json 0aa00b852ca483eb38887a2cc26a184c2d4e0b16b9406ca8b67f996333599f63
+All original fixture files, malformed/missing records and exported payload/metadata match their expected SHA-256 values.
+Shell access to Trash was denied by macOS privacy protection. No permission/security settings were changed. The app verified the Trash contents itself; Finder Put Back returned only the selected test record, then its hashes were checked above.

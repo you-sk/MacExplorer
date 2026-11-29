@@ -1,0 +1,84 @@
+Window: "保全領域", App: Issue16 Recovery.
+0 シート Secondary Actions: Raise
+	1 テキスト 3件の記録 · 測定した論理サイズ 697 バイト
+	2 スクロール領域 Secondary Actions: Scroll Up, Scroll Down
+		3 ひょう 保全記録の一覧
+			4 row (selected)
+				5 セル (selected)
+					6 テキスト 移動
+				7 セル (selected)
+					8 テキスト 2026年11月29日 9:50
+				9 セル (selected)
+					10 テキスト 保全あり・元の場所へは未復元
+				11 セル (selected)
+					12 テキスト 354 バイト
+			13 row (selectable)
+				14 セル
+					15 テキスト 読めない記録
+				16 セル
+					17 テキスト 不明
+				18 セル
+					19 テキスト 要確認
+				20 セル
+					21 テキスト 36 バイト
+			22 row (selectable)
+				23 セル
+					24 テキスト 移動
+				25 セル
+					26 テキスト 2026年11月29日 9:50
+				27 セル
+					28 テキスト 要確認
+				29 セル
+					30 テキスト 307 バイト
+			31 container
+				32 並べ替えボタン 操作
+				33 並べ替えボタン 保全日時
+				34 並べ替えボタン 状態
+				35 並べ替えボタン 論理サイズ
+		36 スクロールバー (disabled, settable, float) 0
+	37 テキスト 容量には保全ファイルと記録情報を含み、シンボリックリンクの参照先は数えません。論理サイズであり、実際に解放される容量ではありません。保全先が変わった場合は再読み込みしてください。
+	38 スクロール領域 Secondary Actions: Scroll Up, Scroll Down
+		39 テキスト入力領域 Description: 選択した保全記録の詳細, Value: 保全記録: 11111111-1111-4111-8111-111111111111
+
+操作: 移動
+
+保全日時: 2026年11月29日 9:50:37
+
+記録された状態: 保全コピーを作成済み
+
+元の場所:
+/private/tmp/macexplorer-issue16-3jhxe48w/Original.txt
+
+コピー先: /private/tmp/macexplorer-issue16-3jhxe48w/Destination.txt
+
+論理サイズ: 354 バイト
+
+保全先: /private/tmp/macexplorer-issue16-3jhxe48w/Recovery/11111111-1111-4111-8111-111111111111
+
+元と転送先の利用可否は未検査です。書き出しでは元の場所への復元は行いません。
+
+整理する前に記録を書き出して照合してください。自動削除は行いません。
+		40 スクロールバー (settable, float) 0
+			41 値インジケータ (settable, float) 0
+			42 上向き矢印ボタン
+			43 下向き矢印ボタン
+			44 上向きページボタン
+			45 下向きページボタン
+	46 テキスト 整理する前に記録を書き出して照合してください。自動削除は行いません。
+	47 ボタン 選択した記録を書き出す…
+	48 ボタン (disabled) 照合済みの記録をゴミ箱へ…
+	49 ボタン 保全先を表示
+	50 ボタン 再読み込み
+	51 ボタン Close
+52 menu bar
+	53 Issue16 Recovery
+	54 ファイル
+	55 編集
+	56 表示
+	57 移動
+	58 ウインドウ
+
+Selected:
+	4 row (selected)
+
+Note: Pay special attention to the content selected by the user. If the user asks a question or refers to the content they are looking at on-screen, they might be referring to the selected content (but they might be referring to something else that's visible, too).

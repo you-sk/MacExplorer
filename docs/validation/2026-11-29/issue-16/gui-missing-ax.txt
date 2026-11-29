@@ -1,0 +1,45 @@
+The following is a diff from the previous accessibility tree for Window: "保全領域" with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+~			13 row (selectable)
+~				14 セル
+~				16 セル
+~				18 セル
+~				20 セル
+~			22 row (selected)
+~				23 セル (selected)
+~				25 セル (selected)
+~				27 セル (selected)
+~				29 セル (selected)
+~		39 テキスト入力領域 Description: 選択した保全記録の詳細, Value: 保全記録: 33333333-3333-4333-8333-333333333333
+
+操作: 移動
+
+保全日時: 2026年11月29日 9:50:37
+
+記録された状態: 保全コピーを作成済み
+
+元の場所:
+/private/tmp/macexplorer-issue16-3jhxe48w/Original.txt
+
+コピー先: /private/tmp/macexplorer-issue16-3jhxe48w/Destination.txt
+
+論理サイズ: 307 バイト
+
+保全先: /private/tmp/macexplorer-issue16-3jhxe48w/Recovery/33333333-3333-4333-8333-333333333333
+
+元と転送先の利用可否は未検査です。書き出しでは元の場所への復元は行いません。
+
+保全された項目が見つからないか、読み取れません。
+システムの詳細：操作を完了できませんでした。ファイルまたはディレクトリがありません
+保全された項目: /private/tmp/macexplorer-issue16-3jhxe48w/Recovery/33333333-3333-4333-8333-333333333333/source-0
+
+整理する前に記録を書き出して照合してください。自動削除は行いません。
+~		40 スクロールバー (settable, float) 0
++			59 値インジケータ (settable, float) 0
++			60 上向き矢印ボタン
++			61 下向き矢印ボタン
++			62 上向きページボタン
++			63 下向きページボタン
+Selected:
+	22 row (selected)
+
+Note: Pay special attention to the content selected by the user. If the user asks a question or refers to the content they are looking at on-screen, they might be referring to the selected content (but they might be referring to something else that's visible, too).

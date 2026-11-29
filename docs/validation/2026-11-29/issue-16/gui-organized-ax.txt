@@ -1,0 +1,45 @@
+The following is a diff from the previous accessibility tree for Window: "保全領域" with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 63
+~60 シート Secondary Actions: Raise
+~	61 テキスト 2件の記録 · 測定した論理サイズ 343 バイト
+~	62 スクロール領域 Secondary Actions: Scroll Up, Scroll Down
++		63 ひょう 保全記録の一覧
++			64 row (selectable)
++				65 セル
++					66 テキスト 読めない記録
++				67 セル
++					68 テキスト 不明
++				69 セル
++					70 テキスト 要確認
++				71 セル
++					72 テキスト 36 バイト
++			73 row (selectable)
++				74 セル
++					75 テキスト 移動
++				76 セル
++					77 テキスト 2026年11月29日 9:50
++				78 セル
++					79 テキスト 要確認
++				80 セル
++					81 テキスト 307 バイト
++			82 container
++				83 並べ替えボタン 操作
++				84 並べ替えボタン 保全日時
++				85 並べ替えボタン 状態
++				86 並べ替えボタン 論理サイズ
++		87 スクロールバー (disabled, settable, float) 0
++	88 テキスト 容量には保全ファイルと記録情報を含み、シンボリックリンクの参照先は数えません。論理サイズであり、実際に解放される容量ではありません。保全先が変わった場合は再読み込みしてください。
++	89 スクロール領域 Secondary Actions: Scroll Up, Scroll Down
++		90 テキスト入力領域 Description: 選択した保全記録の詳細, Value: 確認する保全記録を選択してください。
+
+保全記録をゴミ箱へ移動しました。照合済みの書き出し先は残しています。
+/Users/yusukewatanabe/.Trash/11111111-1111-4111-8111-111111111111
++		91 スクロールバー (disabled, settable, float) 0
++	92 テキスト 保全記録をゴミ箱へ移動しました。照合済みの書き出し先は残しています。
+/Users/yusukewatanabe/.Trash/11111111-1111-4111-8111-111111111111
++	93 ボタン (disabled) 選択した記録を書き出す…
++	94 ボタン (disabled) 照合済みの記録をゴミ箱へ…
++	95 ボタン 保全先を表示
++	96 ボタン 再読み込み
++	97 ボタン Close
+The focused UI element is 63 ひょう 保全記録の一覧
