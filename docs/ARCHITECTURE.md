@@ -66,3 +66,7 @@ Tests/ExplorerCoreTestsはXCTestでファイル操作・履歴・検索・ZIP・
 `RecoveryStorageController.swift`は親ウインドウのシートとして一覧・詳細・容量・状態・書き出し/確認付き整理を表示する。`RecoveryStoragePresentation.swift`は英日文言、状態名、キャンセル既定の確認ダイアログ。`RecoveryUI`は起動時/メニューからシートを保持し、DemoDataでは専用rootへ分離する。エラー行の旧確認を無効化し、長いエラー全文はスクロールできる詳細にも表示する。
 
 `FileOperationController.begin/endRecoveryWork`は既存のbusy状態を用いてアプリ内の通常操作と排他し、検査中のEscを取り消し成功とは扱わない。OS同期I/Oの中断機能は追加しない。失敗時は元・出力・Trashを削除/上書きせず場所を報告する。[仕様](RECOVERY-STORAGE.md)・[検証](validation/2026-11-29/issue-16/README.md)を参照。
+
+## Issue #17：列挙と安全検査のメモリ寿命
+
+`FileSystem.DirectoryReader`が浅い段階列挙を共有し、通常一覧は配列化、DirectorySearchは直接消費してバッチ送信する。ツリーは`listFolders`で非フォルダの詳細読取を避け、キャンセルをdetached workerへ伝播する。FileOperations/RecoveryStorageはチャンクとノード単位でautoreleasepoolを閉じ、照合に必要なsnapshotだけを保持する。変更前の元/既存先snapshotはキャンセル可能、変更後やrollback/Undoは検査を完遂する。[測定手順と限界](PERFORMANCE.md)。

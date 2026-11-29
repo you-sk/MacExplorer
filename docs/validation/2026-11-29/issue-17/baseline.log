@@ -1,0 +1,39 @@
+Building for debugging...
+[Pre-planning 1 / 184]
+[Planning 1 / 184]
+[Planning deferred tasks]
+[Starting]
+[5 / 26] Explorer_ExplorerApp
+[9 / 20] ExplorerCoreTests-product
+[10 / 24]
+[11 / 24]
+[13 / 24] ExplorerCoreTests-product
+[17 / 23] ExplorerCoreTests-product
+[19 / 23] ExplorerCoreTests-product
+Build complete! (2.44秒)
+Test Suite 'Selected tests' started at 2026-11-29 13:19:19.248.
+Test Suite 'ExplorerCoreTests.xctest' started at 2026-11-29 13:19:19.249.
+Test Suite 'LargeDirectoryTests' started at 2026-11-29 13:19:19.249.
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testBoundedPerformanceSample]' started.
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testBoundedPerformanceSample]' passed (2.511 seconds).
+Test Suite 'LargeDirectoryTests' passed at 2026-11-29 13:19:21.761.
+	 Executed 1 test, with 0 failures (0 unexpected) in 2.511 (2.512) seconds
+Test Suite 'ExplorerCoreTests.xctest' passed at 2026-11-29 13:19:21.761.
+	 Executed 1 test, with 0 failures (0 unexpected) in 2.511 (2.512) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 13:19:21.761.
+	 Executed 1 test, with 0 failures (0 unexpected) in 2.511 (2.512) seconds
+PERFORMANCE fixtureEntries=4100 payloadBytes=67108864 root=/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-performance-ABF4C53D-BB17-4ED0-B714-7EFDBFB8CF5E
+PERFORMANCE phase=list seconds=0.308759709 seconds peakRSSBytes=108593152 previousPeakRSSBytes=101040128
+PERFORMANCE phase=tree seconds=0.180541833 seconds peakRSSBytes=110264320 previousPeakRSSBytes=108675072
+PERFORMANCE phase=search seconds=0.389342666 seconds peakRSSBytes=113049600 previousPeakRSSBytes=110264320
+PERFORMANCE phase=search-first-100 seconds=0.176647333 seconds peakRSSBytes=113049600 previousPeakRSSBytes=113049600
+PERFORMANCE firstResults=0.176664 seconds
+PERFORMANCE phase=checked-transfer seconds=0.469748667 seconds peakRSSBytes=787333120 previousPeakRSSBytes=113049600
+PERFORMANCE mainActorHeartbeats=75 sha256=e1661cf5aac673b640e08b5fc32606dd946d5dab5c92ec92e1eff43c69a689fe
+PERFORMANCE phase=transfer-cancellation wait=0.076110167 seconds cancelled=true
+Test Suite 'Selected tests' started at 2026-11-29 13:19:21.896.
+Test Suite 'ExplorerAppTests.xctest' started at 2026-11-29 13:19:21.897.
+Test Suite 'ExplorerAppTests.xctest' passed at 2026-11-29 13:19:21.897.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 13:19:21.897.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds

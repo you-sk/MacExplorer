@@ -23,26 +23,26 @@ public enum DirectorySearch {
         var lastUpdate = ContinuousClock.now, limited = false
         scan: while let folder = folders.popLast() {
             try Task.checkCancellation()
-            let items: [FileItem]
-            do { items = try FileSystem.list(folder) }
-            catch is CancellationError { throw CancellationError() }
+            do {
+                let reader = try FileSystem.DirectoryReader(folder)
+                while let item = try reader.next() {
+                    try Task.checkCancellation()
+                    guard showHidden || !item.isHidden else { continue }
+                    scanned += 1
+                    if item.name.localizedStandardContains(query) {
+                        batch.append(item); found += 1
+                        if found >= resultLimit { limited = true; break scan }
+                    }
+                    if item.isNavigable && !item.isSymbolicLink { folders.append(item.url) }
+                    if batch.count >= 100 || lastUpdate.duration(to: .now) >= .milliseconds(200) {
+                        await onUpdate(SearchUpdate(matches: batch, scanned: scanned, unreadableFolders: unreadable, reachedLimit: false))
+                        batch.removeAll(keepingCapacity: true); lastUpdate = .now
+                    }
+                }
+            } catch is CancellationError { throw CancellationError() }
             catch {
                 if folder == searchRoot { throw error }
-                unreadable += 1; continue
-            }
-            for item in items {
-                try Task.checkCancellation()
-                guard showHidden || !item.isHidden else { continue }
-                scanned += 1
-                if item.name.localizedStandardContains(query) {
-                    batch.append(item); found += 1
-                    if found >= resultLimit { limited = true; break scan }
-                }
-                if item.isNavigable && !item.isSymbolicLink { folders.append(item.url) }
-                if batch.count >= 100 || lastUpdate.duration(to: .now) >= .milliseconds(200) {
-                    await onUpdate(SearchUpdate(matches: batch, scanned: scanned, unreadableFolders: unreadable, reachedLimit: false))
-                    batch.removeAll(keepingCapacity: true); lastUpdate = .now
-                }
+                unreadable += 1
             }
         }
         try Task.checkCancellation()

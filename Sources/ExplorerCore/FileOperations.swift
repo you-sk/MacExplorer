@@ -198,7 +198,7 @@ public actor FileOperationEngine {
                     continue
                 }
                 try protectRoot(source)
-                let original = try snapshot(source)
+                let original = try snapshot(source, cancellable: true)
                 try requireVolume(sourceVolume)
                 guard original.nodes[""]?.device == sourceVolume.device,
                       sourceVolume.uuid == nil || original.volumeUUID == sourceVolume.uuid else {
@@ -254,7 +254,7 @@ public actor FileOperationEngine {
                 }
                 var replacing: Snapshot?
                 if exists(destination) {
-                    let existing = try snapshot(destination)
+                    let existing = try snapshot(destination, cancellable: true)
                     let resolution: ConflictResolution
                     if let policy { resolution = ConflictResolution(policy) }
                     else { resolution = await resolve(FileConflict(source: source, destination: destination, destinationIsDirectory: existing.isDirectory)) }
@@ -304,7 +304,7 @@ public actor FileOperationEngine {
             let originals = try sources.map { try snapshot($0) }
             var replacing: Snapshot?
             if exists(destination) {
-                let existing = try snapshot(destination)
+                let existing = try snapshot(destination, cancellable: true)
                 let resolution = await resolve(FileConflict(source: sources[0], destination: destination, destinationIsDirectory: existing.isDirectory))
                 try Task.checkCancellation()
                 switch resolution.choice {
@@ -755,17 +755,22 @@ public actor FileOperationEngine {
                          permissions: (attributes[.posixPermissions] as? NSNumber)?.uint16Value ?? 0,
                          link: type == FileAttributeType.typeSymbolicLink.rawValue ? try fm.destinationOfSymbolicLink(atPath: url.path) : nil)
     }
-    private func snapshot(_ url: URL) throws -> Snapshot {
+    // Only read-only preflight is cancellable. Recovery/rollback verification must
+    // finish even when the task is cancelled; it must never skip safety checks.
+    private func snapshot(_ url: URL, cancellable: Bool = false) throws -> Snapshot {
         var nodes: [String: NodeStamp] = [:]
         func visit(_ item: URL, relative: String) throws {
-            var stamp = try snapshotNode(item)
-            if stamp.type == FileAttributeType.typeRegular.rawValue {
-                stamp.contentDigest = try digest(of: item, matching: stamp)
-            }
-            nodes[relative] = stamp
-            if stamp.type == FileAttributeType.typeDirectory.rawValue {
-                for child in try fm.contentsOfDirectory(at: item, includingPropertiesForKeys: nil) {
-                    try visit(child, relative: relative + "/" + child.lastPathComponent)
+            try autoreleasepool {
+                if cancellable { try Task.checkCancellation() }
+                var stamp = try snapshotNode(item)
+                if stamp.type == FileAttributeType.typeRegular.rawValue {
+                    stamp.contentDigest = try digest(of: item, matching: stamp, cancellable: cancellable)
+                }
+                nodes[relative] = stamp
+                if stamp.type == FileAttributeType.typeDirectory.rawValue {
+                    for child in try fm.contentsOfDirectory(at: item, includingPropertiesForKeys: nil) {
+                        try visit(child, relative: relative + "/" + child.lastPathComponent)
+                    }
                 }
             }
         }
@@ -773,7 +778,7 @@ public actor FileOperationEngine {
         let anchor = nodes[""]?.type == FileAttributeType.typeSymbolicLink.rawValue ? url.deletingLastPathComponent() : url
         return Snapshot(nodes: nodes, volumeUUID: freshVolumeUUID(anchor))
     }
-    private func digest(of url: URL, matching stamp: NodeStamp) throws -> SHA256.Digest {
+    private func digest(of url: URL, matching stamp: NodeStamp, cancellable: Bool) throws -> SHA256.Digest {
         let fd = url.withUnsafeFileSystemRepresentation { path in
             Darwin.open(path!, O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC)
         }
@@ -788,8 +793,14 @@ public actor FileOperationEngine {
             throw changedError(url)
         }
         var hash = SHA256()
-        while let chunk = try file.read(upToCount: 1024 * 1024), !chunk.isEmpty {
-            hash.update(data: chunk)
+        while true {
+            if cancellable { try Task.checkCancellation() }
+            let read = try autoreleasepool {
+                guard let chunk = try file.read(upToCount: 1024 * 1024), !chunk.isEmpty else { return false }
+                hash.update(data: chunk)
+                return true
+            }
+            if !read { break }
         }
         var after = stat()
         guard fstat(fd, &after) == 0,

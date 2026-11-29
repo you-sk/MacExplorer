@@ -66,7 +66,14 @@ public enum RecoveryStorage {
             guard fstat(fd, &opened) == 0, opened.st_ino == info.st_ino, opened.st_dev == info.st_dev,
                   opened.st_mode & S_IFMT == S_IFREG else { throw changed(url) }
             var digest = SHA256()
-            while let data = try handle.read(upToCount: 1024 * 1024), !data.isEmpty { digest.update(data: data) }
+            while true {
+                let read = try autoreleasepool {
+                    guard let data = try handle.read(upToCount: 1024 * 1024), !data.isEmpty else { return false }
+                    digest.update(data: data)
+                    return true
+                }
+                if !read { break }
+            }
             var finished = stat()
             guard fstat(fd, &finished) == 0, opened.st_ctimespec.tv_sec == finished.st_ctimespec.tv_sec,
                   opened.st_ctimespec.tv_nsec == finished.st_ctimespec.tv_nsec,
@@ -82,15 +89,17 @@ public enum RecoveryStorage {
         var nodes: [String: Node] = [:]
         let device = try node(url, hash: false).device
         func visit(_ current: URL, path: String, depth: Int) throws {
-            guard nodes.count < 100_000, depth <= 128 else { throw FileOperationError("The recovery record is too large to inspect safely.") }
-            let value = try node(current, hash: hash)
-            guard value.device == device else { throw FileOperationError("A recovery record crosses a volume boundary. Saved files were kept.") }
-            nodes[path] = value
-            if value.kind == S_IFDIR {
-                for child in try FileManager().contentsOfDirectory(at: current, includingPropertiesForKeys: nil) {
-                    try visit(child, path: path + "/" + child.lastPathComponent, depth: depth + 1)
+            try autoreleasepool {
+                guard nodes.count < 100_000, depth <= 128 else { throw FileOperationError("The recovery record is too large to inspect safely.") }
+                let value = try node(current, hash: hash)
+                guard value.device == device else { throw FileOperationError("A recovery record crosses a volume boundary. Saved files were kept.") }
+                nodes[path] = value
+                if value.kind == S_IFDIR {
+                    for child in try FileManager().contentsOfDirectory(at: current, includingPropertiesForKeys: nil) {
+                        try visit(child, path: path + "/" + child.lastPathComponent, depth: depth + 1)
+                    }
+                    guard try node(current, hash: false) == value else { throw changed(current) }
                 }
-                guard try node(current, hash: false) == value else { throw changed(current) }
             }
         }
         try visit(url, path: "", depth: 0)

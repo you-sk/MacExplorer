@@ -1,0 +1,67 @@
+Building for debugging...
+[Using on-disk description]
+[2 / 21] ExplorerCore
+[5 / 24] ExplorerCore
+[8 / 24] ExplorerCore
+[12 / 22] ExplorerCoreTests-product
+[13 / 26] Explorer-product
+[17 / 27]
+[21 / 29] ExplorerCoreTests-product
+[24 / 32] ExplorerCoreTests-product
+[31 / 37] ExplorerCoreTests-product
+[33 / 37] ExplorerAppTests-product
+Build complete! (3.26秒)
+Test Suite 'Selected tests' started at 2026-11-29 13:23:24.016.
+Test Suite 'ExplorerCoreTests.xctest' started at 2026-11-29 13:23:24.017.
+Test Suite 'DirectorySearchTests' started at 2026-11-29 13:23:24.017.
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testBlankQueryDoesNotTraverseAndUnicodeMatches]' started.
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testBlankQueryDoesNotTraverseAndUnicodeMatches]' passed (0.099 seconds).
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testCancellationStopsFurtherBatches]' started.
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testCancellationStopsFurtherBatches]' passed (0.049 seconds).
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testDirectorySymlinkDoesNotCreateDuplicateResultsOrCycles]' started.
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testDirectorySymlinkDoesNotCreateDuplicateResultsOrCycles]' passed (0.003 seconds).
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testHiddenFoldersAndPackagesAreNotTraversedByDefault]' started.
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testHiddenFoldersAndPackagesAreNotTraversedByDefault]' passed (0.004 seconds).
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testMissingRootReportsFailureRatherThanEmptySuccess]' started.
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testMissingRootReportsFailureRatherThanEmptySuccess]' passed (0.001 seconds).
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testProgressBatchesAndResultLimit]' started.
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testProgressBatchesAndResultLimit]' passed (0.049 seconds).
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testRecursiveNamesLocationsAndDuplicateNames]' started.
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testRecursiveNamesLocationsAndDuplicateNames]' passed (0.005 seconds).
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testSearchRootMayBeASymlinkAndLocationsRemainRelative]' started.
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testSearchRootMayBeASymlinkAndLocationsRemainRelative]' passed (0.002 seconds).
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testUnreadableSubfolderIsReportedWhileOtherResultsContinue]' started.
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testUnreadableSubfolderIsReportedWhileOtherResultsContinue]' passed (0.003 seconds).
+Test Suite 'DirectorySearchTests' passed at 2026-11-29 13:23:24.232.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.215 (0.216) seconds
+Test Suite 'LargeDirectoryTests' started at 2026-11-29 13:23:24.232.
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testBoundedPerformanceSample]' started.
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerCoreTests/LargeDirectoryTests.swift:47: -[ExplorerCoreTests.LargeDirectoryTests testBoundedPerformanceSample] : Test skipped - Opt in to bounded 4100-entry / 64 MiB performance fixture
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testBoundedPerformanceSample]' skipped (0.001 seconds).
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testIncrementalListingCancellationAndReadErrorsAreNotEmptySuccess]' started.
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testIncrementalListingCancellationAndReadErrorsAreNotEmptySuccess]' passed (0.017 seconds).
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testShallowFolderListingPreservesHiddenPackagesLinksAndColors]' started.
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testShallowFolderListingPreservesHiddenPackagesLinksAndColors]' passed (0.004 seconds).
+Test Suite 'LargeDirectoryTests' passed at 2026-11-29 13:23:24.254.
+	 Executed 3 tests, with 1 test skipped and 0 failures (0 unexpected) in 0.022 (0.022) seconds
+Test Suite 'ExplorerCoreTests.xctest' passed at 2026-11-29 13:23:24.254.
+	 Executed 12 tests, with 1 test skipped and 0 failures (0 unexpected) in 0.236 (0.238) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 13:23:24.254.
+	 Executed 12 tests, with 1 test skipped and 0 failures (0 unexpected) in 0.236 (0.238) seconds
+Test Suite 'Selected tests' started at 2026-11-29 13:23:24.369.
+Test Suite 'ExplorerAppTests.xctest' started at 2026-11-29 13:23:24.370.
+Test Suite 'ExplorerAppTests.xctest' passed at 2026-11-29 13:23:24.370.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 13:23:24.370.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite LargeDirectoryUITests started.
+◇ Test listingAndDefaultTreeLoaderYieldAndStaleNavigationDoesNotWin() started.
+2026-11-29 13:23:24.785 swiftpm-testing-helper[63487:1738315] Connection Invalid error for service com.apple.hiservices-xpcservice.
+2026-11-29 13:23:24.785 swiftpm-testing-helper[63487:1738310] Error received in message reply handler: Connection invalid
+PERFORMANCE_UI entries=1240 treeFolders=40 seconds=0.504031833 seconds mainActorBeats=94
+✔ Test listingAndDefaultTreeLoaderYieldAndStaleNavigationDoesNotWin() passed after 0.844 seconds.
+✔ Suite LargeDirectoryUITests passed after 0.844 seconds.
+✔ Test run with 1 test in 1 suite passed after 0.844 seconds.

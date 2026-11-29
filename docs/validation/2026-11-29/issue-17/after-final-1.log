@@ -1,0 +1,49 @@
+Building for debugging...
+[Using on-disk description]
+[1 / 7] ExplorerCoreTests-product
+[2 / 7] ExplorerCoreTests-product
+[3 / 11]
+[4 / 11]
+[6 / 11] ExplorerCoreTests-product
+[10 / 13] ExplorerCoreTests-product
+[12 / 16] ExplorerCoreTests-product
+Build complete! (2.19秒)
+Test Suite 'Selected tests' started at 2026-11-29 13:27:07.175.
+Test Suite 'ExplorerCoreTests.xctest' started at 2026-11-29 13:27:07.176.
+Test Suite 'LargeDirectoryTests' started at 2026-11-29 13:27:07.176.
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testBoundedPerformanceSample]' started.
+PERFORMANCE fixtureEntries=4100 payloadBytes=67108864 root=/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-performance-44D9FFB6-87CB-4F9B-A113-375BE2FE174D
+PERFORMANCE phase=list seconds=0.318824209 seconds peakRSSBytes=41861120 previousPeakRSSBytes=34963456 mainActorBeats=51 maxHeartbeatGap=0.006361709 seconds
+PERFORMANCE phase=tree seconds=0.146471417 seconds peakRSSBytes=42237952 previousPeakRSSBytes=41943040 mainActorBeats=24 maxHeartbeatGap=0.006354167 seconds
+PERFORMANCE phase=search seconds=0.430188208 seconds peakRSSBytes=44662784 previousPeakRSSBytes=42237952 mainActorBeats=69 maxHeartbeatGap=0.006366375 seconds
+PERFORMANCE phase=search-first-100 seconds=0.012157834 seconds peakRSSBytes=44662784 previousPeakRSSBytes=44662784 mainActorBeats=2 maxHeartbeatGap=0.006101125 seconds
+PERFORMANCE firstResults=0.012180625 seconds
+PERFORMANCE phase=list-cancellation wait=7.8209e-05 seconds
+PERFORMANCE phase=tree-cancellation wait=0.00251025 seconds
+PERFORMANCE phase=search-cancellation wait=0.000197708 seconds
+PERFORMANCE phase=checked-transfer seconds=0.391635708 seconds peakRSSBytes=45088768 previousPeakRSSBytes=44695552 mainActorBeats=62 maxHeartbeatGap=0.006418208 seconds
+PERFORMANCE mainActorHeartbeats=62 sha256=e1661cf5aac673b640e08b5fc32606dd946d5dab5c92ec92e1eff43c69a689fe
+PERFORMANCE phase=transfer-cancellation wait=0.000158083 seconds cancelled=true
+PERFORMANCE phase=checked-tree-transfer seconds=19.227218125 seconds peakRSSBytes=53428224 previousPeakRSSBytes=45121536 mainActorBeats=3036 maxHeartbeatGap=0.03373825 seconds
+PERFORMANCE verifiedTreeFiles=4000 sourceAndDestination=preserved
+PERFORMANCE phase=recovery-inventory seconds=0.000838833 seconds peakRSSBytes=54149120 previousPeakRSSBytes=54099968 mainActorBeats=1 maxHeartbeatGap=0.000831167 seconds
+PERFORMANCE phase=verified-recovery-export seconds=0.136157958 seconds peakRSSBytes=54198272 previousPeakRSSBytes=54149120 mainActorBeats=22 maxHeartbeatGap=0.00640375 seconds
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testBoundedPerformanceSample]' passed (22.028 seconds).
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testCancelledTaskStillVerifiesRollbackAndPreservesBothOriginals]' started.
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testCancelledTaskStillVerifiesRollbackAndPreservesBothOriginals]' passed (0.034 seconds).
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testIncrementalListingCancellationAndReadErrorsAreNotEmptySuccess]' started.
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testIncrementalListingCancellationAndReadErrorsAreNotEmptySuccess]' passed (0.017 seconds).
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testShallowFolderListingPreservesHiddenPackagesLinksAndColors]' started.
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testShallowFolderListingPreservesHiddenPackagesLinksAndColors]' passed (0.007 seconds).
+Test Suite 'LargeDirectoryTests' passed at 2026-11-29 13:27:29.261.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 22.085 (22.086) seconds
+Test Suite 'ExplorerCoreTests.xctest' passed at 2026-11-29 13:27:29.261.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 22.085 (22.086) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 13:27:29.261.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 22.085 (22.087) seconds
+Test Suite 'Selected tests' started at 2026-11-29 13:27:29.373.
+Test Suite 'ExplorerAppTests.xctest' started at 2026-11-29 13:27:29.374.
+Test Suite 'ExplorerAppTests.xctest' passed at 2026-11-29 13:27:29.374.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 13:27:29.374.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds

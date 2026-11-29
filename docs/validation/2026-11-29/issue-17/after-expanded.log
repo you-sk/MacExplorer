@@ -1,0 +1,38 @@
+Building for debugging...
+[Using on-disk description]
+Build complete! (0.46秒)
+Test Suite 'Selected tests' started at 2026-11-29 13:22:10.163.
+Test Suite 'ExplorerCoreTests.xctest' started at 2026-11-29 13:22:10.164.
+Test Suite 'LargeDirectoryTests' started at 2026-11-29 13:22:10.164.
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testBoundedPerformanceSample]' started.
+PERFORMANCE fixtureEntries=4100 payloadBytes=67108864 root=/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-performance-69179783-815D-4F64-9754-7D01F766FEF8
+PERFORMANCE phase=list seconds=0.326873708 seconds peakRSSBytes=108118016 previousPeakRSSBytes=101171200 mainActorBeats=52 maxHeartbeatGap=0.006367333 seconds
+PERFORMANCE phase=tree seconds=0.141582375 seconds peakRSSBytes=108445696 previousPeakRSSBytes=108199936 mainActorBeats=23 maxHeartbeatGap=0.0063565 seconds
+PERFORMANCE phase=search seconds=0.421925709 seconds peakRSSBytes=110903296 previousPeakRSSBytes=108445696 mainActorBeats=68 maxHeartbeatGap=0.006364625 seconds
+PERFORMANCE phase=search-first-100 seconds=0.011692708 seconds peakRSSBytes=110903296 previousPeakRSSBytes=110903296 mainActorBeats=3 maxHeartbeatGap=0.006314459 seconds
+PERFORMANCE firstResults=0.011705291 seconds
+PERFORMANCE phase=list-cancellation wait=0.000663083 seconds
+PERFORMANCE phase=tree-cancellation wait=0.002439875 seconds
+PERFORMANCE phase=search-cancellation wait=0.000207125 seconds
+PERFORMANCE phase=checked-transfer seconds=0.392792333 seconds peakRSSBytes=111362048 previousPeakRSSBytes=110936064 mainActorBeats=63 maxHeartbeatGap=0.006429792 seconds
+PERFORMANCE mainActorHeartbeats=63 sha256=e1661cf5aac673b640e08b5fc32606dd946d5dab5c92ec92e1eff43c69a689fe
+PERFORMANCE phase=transfer-cancellation wait=0.000140459 seconds cancelled=true
+PERFORMANCE phase=checked-tree-transfer seconds=19.407052875 seconds peakRSSBytes=264994816 previousPeakRSSBytes=178782208 mainActorBeats=3060 maxHeartbeatGap=0.034613167 seconds
+PERFORMANCE verifiedTreeFiles=4000 sourceAndDestination=preserved
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testBoundedPerformanceSample]' passed (22.038 seconds).
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testIncrementalListingCancellationAndReadErrorsAreNotEmptySuccess]' started.
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testIncrementalListingCancellationAndReadErrorsAreNotEmptySuccess]' passed (0.017 seconds).
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testShallowFolderListingPreservesHiddenPackagesLinksAndColors]' started.
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testShallowFolderListingPreservesHiddenPackagesLinksAndColors]' passed (0.005 seconds).
+Test Suite 'LargeDirectoryTests' passed at 2026-11-29 13:22:32.224.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 22.060 (22.061) seconds
+Test Suite 'ExplorerCoreTests.xctest' passed at 2026-11-29 13:22:32.224.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 22.060 (22.061) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 13:22:32.224.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 22.060 (22.061) seconds
+Test Suite 'Selected tests' started at 2026-11-29 13:22:32.340.
+Test Suite 'ExplorerAppTests.xctest' started at 2026-11-29 13:22:32.341.
+Test Suite 'ExplorerAppTests.xctest' passed at 2026-11-29 13:22:32.341.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 13:22:32.341.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds

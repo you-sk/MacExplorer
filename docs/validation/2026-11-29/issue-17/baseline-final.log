@@ -1,0 +1,39 @@
+Building for debugging...
+[Using on-disk description]
+[4 / 8] ExplorerCoreTests-product
+[6 / 10] ExplorerCoreTests-product
+[11 / 13] ExplorerCoreTests-product
+Build complete! (1.65秒)
+Test Suite 'Selected tests' started at 2026-11-29 13:26:25.823.
+Test Suite 'ExplorerCoreTests.xctest' started at 2026-11-29 13:26:25.824.
+Test Suite 'LargeDirectoryTests' started at 2026-11-29 13:26:25.824.
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testBoundedPerformanceSample]' started.
+PERFORMANCE fixtureEntries=4100 payloadBytes=67108864 root=/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-performance-6D4F020C-14F9-4C3C-BDC3-E8005C71135C
+PERFORMANCE phase=list seconds=0.302059042 seconds peakRSSBytes=42434560 previousPeakRSSBytes=34816000 mainActorBeats=49 maxHeartbeatGap=0.006391167 seconds
+PERFORMANCE phase=tree seconds=0.182349791 seconds peakRSSBytes=44236800 previousPeakRSSBytes=42516480 mainActorBeats=30 maxHeartbeatGap=0.0063335 seconds
+PERFORMANCE phase=search seconds=0.394475458 seconds peakRSSBytes=46989312 previousPeakRSSBytes=44236800 mainActorBeats=63 maxHeartbeatGap=0.006371041 seconds
+PERFORMANCE phase=search-first-100 seconds=0.17870075 seconds peakRSSBytes=47005696 previousPeakRSSBytes=46989312 mainActorBeats=29 maxHeartbeatGap=0.006321458 seconds
+PERFORMANCE firstResults=0.178733916 seconds
+PERFORMANCE phase=list-cancellation wait=0.114928708 seconds
+PERFORMANCE phase=tree-cancellation wait=0.114128833 seconds
+PERFORMANCE phase=search-cancellation wait=0.116389875 seconds
+PERFORMANCE phase=checked-transfer seconds=0.518390291 seconds peakRSSBytes=787513344 previousPeakRSSBytes=47054848 mainActorBeats=74 maxHeartbeatGap=0.035069625 seconds
+PERFORMANCE mainActorHeartbeats=74 sha256=e1661cf5aac673b640e08b5fc32606dd946d5dab5c92ec92e1eff43c69a689fe
+PERFORMANCE phase=transfer-cancellation wait=0.075352542 seconds cancelled=true
+PERFORMANCE phase=checked-tree-transfer seconds=19.314421542 seconds peakRSSBytes=872218624 previousPeakRSSBytes=787562496 mainActorBeats=3070 maxHeartbeatGap=0.006482 seconds
+PERFORMANCE verifiedTreeFiles=4000 sourceAndDestination=preserved
+PERFORMANCE phase=recovery-inventory seconds=0.001013 seconds peakRSSBytes=872349696 previousPeakRSSBytes=872300544 mainActorBeats=1 maxHeartbeatGap=0.001005083 seconds
+PERFORMANCE phase=verified-recovery-export seconds=0.157366708 seconds peakRSSBytes=872415232 previousPeakRSSBytes=872349696 mainActorBeats=26 maxHeartbeatGap=0.006435958 seconds
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testBoundedPerformanceSample]' passed (22.854 seconds).
+Test Suite 'LargeDirectoryTests' passed at 2026-11-29 13:26:48.679.
+	 Executed 1 test, with 0 failures (0 unexpected) in 22.854 (22.855) seconds
+Test Suite 'ExplorerCoreTests.xctest' passed at 2026-11-29 13:26:48.679.
+	 Executed 1 test, with 0 failures (0 unexpected) in 22.854 (22.855) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 13:26:48.679.
+	 Executed 1 test, with 0 failures (0 unexpected) in 22.854 (22.855) seconds
+Test Suite 'Selected tests' started at 2026-11-29 13:26:48.801.
+Test Suite 'ExplorerAppTests.xctest' started at 2026-11-29 13:26:48.802.
+Test Suite 'ExplorerAppTests.xctest' passed at 2026-11-29 13:26:48.802.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 13:26:48.802.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds

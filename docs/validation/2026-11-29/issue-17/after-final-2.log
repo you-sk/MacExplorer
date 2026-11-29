@@ -1,0 +1,42 @@
+Building for debugging...
+[Using on-disk description]
+Build complete! (0.47秒)
+Test Suite 'Selected tests' started at 2026-11-29 13:27:31.183.
+Test Suite 'ExplorerCoreTests.xctest' started at 2026-11-29 13:27:31.184.
+Test Suite 'LargeDirectoryTests' started at 2026-11-29 13:27:31.184.
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testBoundedPerformanceSample]' started.
+PERFORMANCE fixtureEntries=4100 payloadBytes=67108864 root=/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-performance-C3EBBBC1-B211-481A-9D6D-59CA13973978
+PERFORMANCE phase=list seconds=0.311042042 seconds peakRSSBytes=41893888 previousPeakRSSBytes=34930688 mainActorBeats=50 maxHeartbeatGap=0.006397916 seconds
+PERFORMANCE phase=tree seconds=0.147296792 seconds peakRSSBytes=42352640 previousPeakRSSBytes=41975808 mainActorBeats=24 maxHeartbeatGap=0.006380584 seconds
+PERFORMANCE phase=search seconds=0.436671375 seconds peakRSSBytes=44777472 previousPeakRSSBytes=42352640 mainActorBeats=70 maxHeartbeatGap=0.006394542 seconds
+PERFORMANCE phase=search-first-100 seconds=0.01147625 seconds peakRSSBytes=44777472 previousPeakRSSBytes=44777472 mainActorBeats=2 maxHeartbeatGap=0.00604425 seconds
+PERFORMANCE firstResults=0.011498375 seconds
+PERFORMANCE phase=list-cancellation wait=0.000114167 seconds
+PERFORMANCE phase=tree-cancellation wait=0.0017895 seconds
+PERFORMANCE phase=search-cancellation wait=0.00056625 seconds
+PERFORMANCE phase=checked-transfer seconds=0.39261425 seconds peakRSSBytes=45268992 previousPeakRSSBytes=44810240 mainActorBeats=62 maxHeartbeatGap=0.006409459 seconds
+PERFORMANCE mainActorHeartbeats=62 sha256=e1661cf5aac673b640e08b5fc32606dd946d5dab5c92ec92e1eff43c69a689fe
+PERFORMANCE phase=transfer-cancellation wait=0.000411667 seconds cancelled=true
+PERFORMANCE phase=checked-tree-transfer seconds=18.930647916 seconds peakRSSBytes=53477376 previousPeakRSSBytes=45318144 mainActorBeats=2999 maxHeartbeatGap=0.042505375 seconds
+PERFORMANCE verifiedTreeFiles=4000 sourceAndDestination=preserved
+PERFORMANCE phase=recovery-inventory seconds=0.000865917 seconds peakRSSBytes=54181888 previousPeakRSSBytes=54132736 mainActorBeats=1 maxHeartbeatGap=0.000858375 seconds
+PERFORMANCE phase=verified-recovery-export seconds=0.135965292 seconds peakRSSBytes=54231040 previousPeakRSSBytes=54181888 mainActorBeats=22 maxHeartbeatGap=0.006406333 seconds
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testBoundedPerformanceSample]' passed (21.769 seconds).
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testCancelledTaskStillVerifiesRollbackAndPreservesBothOriginals]' started.
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testCancelledTaskStillVerifiesRollbackAndPreservesBothOriginals]' passed (0.038 seconds).
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testIncrementalListingCancellationAndReadErrorsAreNotEmptySuccess]' started.
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testIncrementalListingCancellationAndReadErrorsAreNotEmptySuccess]' passed (0.018 seconds).
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testShallowFolderListingPreservesHiddenPackagesLinksAndColors]' started.
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testShallowFolderListingPreservesHiddenPackagesLinksAndColors]' passed (0.007 seconds).
+Test Suite 'LargeDirectoryTests' passed at 2026-11-29 13:27:53.017.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 21.832 (21.833) seconds
+Test Suite 'ExplorerCoreTests.xctest' passed at 2026-11-29 13:27:53.017.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 21.832 (21.833) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 13:27:53.017.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 21.832 (21.833) seconds
+Test Suite 'Selected tests' started at 2026-11-29 13:27:53.135.
+Test Suite 'ExplorerAppTests.xctest' started at 2026-11-29 13:27:53.136.
+Test Suite 'ExplorerAppTests.xctest' passed at 2026-11-29 13:27:53.136.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 13:27:53.136.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds

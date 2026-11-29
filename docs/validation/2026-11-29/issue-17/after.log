@@ -1,0 +1,59 @@
+Building for debugging...
+[Using on-disk description]
+[2 / 21] ExplorerCore
+[7 / 26] ExplorerCore
+[14 / 33] ExplorerCore
+[14 / 33] ExplorerApp
+[22 / 51] ExplorerApp
+[23 / 51] ExplorerCore
+[25 / 51] ExplorerApp
+[27 / 51] Explorer-product
+[30 / 51] ExplorerApp
+[31 / 51] Explorer-product
+[32 / 53] ExplorerApp
+[37 / 55] ExplorerApp
+[39 / 55] ExplorerCore
+[40 / 54] ExplorerApp
+[41 / 55] ExplorerCoreTests-product
+[42 / 66]
+[43 / 66] Explorer-product
+[44 / 67]
+[51 / 67] ExplorerCoreTests-product
+[53 / 67] ExplorerCoreTests-product
+[54 / 67] ExplorerCoreTests-product
+[59 / 70] ExplorerCoreTests-product
+[60 / 72] ExplorerCoreTests-product
+[64 / 71] ExplorerCoreTests-product
+[65 / 74] ExplorerAppTests-product
+[73 / 83] ExplorerAppTests-product
+[73 / 83] ExplorerCoreTests-product
+[74 / 83]
+[78 / 84] ExplorerAppTests-product
+[80 / 84] ExplorerAppTests-product
+Build complete! (9.61秒)
+Test Suite 'Selected tests' started at 2026-11-29 13:20:34.616.
+Test Suite 'ExplorerCoreTests.xctest' started at 2026-11-29 13:20:34.617.
+Test Suite 'LargeDirectoryTests' started at 2026-11-29 13:20:34.617.
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testBoundedPerformanceSample]' started.
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testBoundedPerformanceSample]' passed (2.210 seconds).
+Test Suite 'LargeDirectoryTests' passed at 2026-11-29 13:20:36.827.
+	 Executed 1 test, with 0 failures (0 unexpected) in 2.210 (2.210) seconds
+Test Suite 'ExplorerCoreTests.xctest' passed at 2026-11-29 13:20:36.827.
+	 Executed 1 test, with 0 failures (0 unexpected) in 2.210 (2.210) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 13:20:36.828.
+	 Executed 1 test, with 0 failures (0 unexpected) in 2.210 (2.211) seconds
+PERFORMANCE fixtureEntries=4100 payloadBytes=67108864 root=/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-performance-A7294971-F51D-43EE-8A1C-7C5AAA2C4F26
+PERFORMANCE phase=list seconds=0.322149375 seconds peakRSSBytes=107855872 previousPeakRSSBytes=101072896
+PERFORMANCE phase=tree seconds=0.143772583 seconds peakRSSBytes=108052480 previousPeakRSSBytes=107937792
+PERFORMANCE phase=search seconds=0.428032917 seconds peakRSSBytes=110526464 previousPeakRSSBytes=108052480
+PERFORMANCE phase=search-first-100 seconds=0.011181333 seconds peakRSSBytes=110526464 previousPeakRSSBytes=110526464
+PERFORMANCE firstResults=0.011188833 seconds
+PERFORMANCE phase=checked-transfer seconds=0.400759917 seconds peakRSSBytes=112148480 previousPeakRSSBytes=110526464
+PERFORMANCE mainActorHeartbeats=64 sha256=e1661cf5aac673b640e08b5fc32606dd946d5dab5c92ec92e1eff43c69a689fe
+PERFORMANCE phase=transfer-cancellation wait=0.000583459 seconds cancelled=true
+Test Suite 'Selected tests' started at 2026-11-29 13:20:36.943.
+Test Suite 'ExplorerAppTests.xctest' started at 2026-11-29 13:20:36.944.
+Test Suite 'ExplorerAppTests.xctest' passed at 2026-11-29 13:20:36.944.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 13:20:36.944.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds

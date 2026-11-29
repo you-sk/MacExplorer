@@ -1,0 +1,10 @@
+{
+  "base": "6808c20abfd2dd91799bb16c1eccb2956f6f7033",
+  "sourceSHA256": {
+    "Sources/ExplorerCore/FileSystem.swift": "6d6d607b1ea73177c35aebe9b3358e163989232e5ea65082602ac011bbab12e5",
+    "Sources/ExplorerCore/DirectorySearch.swift": "ea292703349e66bd03f5bd9df18cb95fd7c5ae17e6d11e1835df759b7e29ff4d",
+    "Sources/ExplorerCore/FileOperations.swift": "633c39f8ef44a46893484a678faebfcf78a84d76a852438e7b7afb6e27e1f00c",
+    "Sources/ExplorerCore/RecoveryStorage.swift": "0320d194e3480f8b9d905d8429b91f2a41b06ec653546ac6f85118ecd80a7926"
+  },
+  "benchmarkSHA256": "b9ac400f1ddcb1bee379e21b334cc8ed55280f1681a9177812746d0a20947e24"
+}

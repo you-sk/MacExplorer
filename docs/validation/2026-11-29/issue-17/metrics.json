@@ -1,0 +1,334 @@
+{
+  "baseline-final.log": {
+    "list": {
+      "phase": "list",
+      "seconds": "0.302059042",
+      "peakRSSBytes": "42434560",
+      "previousPeakRSSBytes": "34816000",
+      "mainActorBeats": "49",
+      "maxHeartbeatGap": "0.006391167"
+    },
+    "tree": {
+      "phase": "tree",
+      "seconds": "0.182349791",
+      "peakRSSBytes": "44236800",
+      "previousPeakRSSBytes": "42516480",
+      "mainActorBeats": "30",
+      "maxHeartbeatGap": "0.0063335"
+    },
+    "search": {
+      "phase": "search",
+      "seconds": "0.394475458",
+      "peakRSSBytes": "46989312",
+      "previousPeakRSSBytes": "44236800",
+      "mainActorBeats": "63",
+      "maxHeartbeatGap": "0.006371041"
+    },
+    "search-first-100": {
+      "phase": "search-first-100",
+      "seconds": "0.17870075",
+      "peakRSSBytes": "47005696",
+      "previousPeakRSSBytes": "46989312",
+      "mainActorBeats": "29",
+      "maxHeartbeatGap": "0.006321458"
+    },
+    "list-cancellation": {
+      "phase": "list-cancellation",
+      "wait": "0.114928708"
+    },
+    "tree-cancellation": {
+      "phase": "tree-cancellation",
+      "wait": "0.114128833"
+    },
+    "search-cancellation": {
+      "phase": "search-cancellation",
+      "wait": "0.116389875"
+    },
+    "checked-transfer": {
+      "phase": "checked-transfer",
+      "seconds": "0.518390291",
+      "peakRSSBytes": "787513344",
+      "previousPeakRSSBytes": "47054848",
+      "mainActorBeats": "74",
+      "maxHeartbeatGap": "0.035069625"
+    },
+    "transfer-cancellation": {
+      "phase": "transfer-cancellation",
+      "wait": "0.075352542",
+      "cancelled": "true"
+    },
+    "checked-tree-transfer": {
+      "phase": "checked-tree-transfer",
+      "seconds": "19.314421542",
+      "peakRSSBytes": "872218624",
+      "previousPeakRSSBytes": "787562496",
+      "mainActorBeats": "3070",
+      "maxHeartbeatGap": "0.006482"
+    },
+    "recovery-inventory": {
+      "phase": "recovery-inventory",
+      "seconds": "0.001013",
+      "peakRSSBytes": "872349696",
+      "previousPeakRSSBytes": "872300544",
+      "mainActorBeats": "1",
+      "maxHeartbeatGap": "0.001005083"
+    },
+    "verified-recovery-export": {
+      "phase": "verified-recovery-export",
+      "seconds": "0.157366708",
+      "peakRSSBytes": "872415232",
+      "previousPeakRSSBytes": "872349696",
+      "mainActorBeats": "26",
+      "maxHeartbeatGap": "0.006435958"
+    }
+  },
+  "after-final-1.log": {
+    "list": {
+      "phase": "list",
+      "seconds": "0.318824209",
+      "peakRSSBytes": "41861120",
+      "previousPeakRSSBytes": "34963456",
+      "mainActorBeats": "51",
+      "maxHeartbeatGap": "0.006361709"
+    },
+    "tree": {
+      "phase": "tree",
+      "seconds": "0.146471417",
+      "peakRSSBytes": "42237952",
+      "previousPeakRSSBytes": "41943040",
+      "mainActorBeats": "24",
+      "maxHeartbeatGap": "0.006354167"
+    },
+    "search": {
+      "phase": "search",
+      "seconds": "0.430188208",
+      "peakRSSBytes": "44662784",
+      "previousPeakRSSBytes": "42237952",
+      "mainActorBeats": "69",
+      "maxHeartbeatGap": "0.006366375"
+    },
+    "search-first-100": {
+      "phase": "search-first-100",
+      "seconds": "0.012157834",
+      "peakRSSBytes": "44662784",
+      "previousPeakRSSBytes": "44662784",
+      "mainActorBeats": "2",
+      "maxHeartbeatGap": "0.006101125"
+    },
+    "list-cancellation": {
+      "phase": "list-cancellation",
+      "wait": "7.8209e-05"
+    },
+    "tree-cancellation": {
+      "phase": "tree-cancellation",
+      "wait": "0.00251025"
+    },
+    "search-cancellation": {
+      "phase": "search-cancellation",
+      "wait": "0.000197708"
+    },
+    "checked-transfer": {
+      "phase": "checked-transfer",
+      "seconds": "0.391635708",
+      "peakRSSBytes": "45088768",
+      "previousPeakRSSBytes": "44695552",
+      "mainActorBeats": "62",
+      "maxHeartbeatGap": "0.006418208"
+    },
+    "transfer-cancellation": {
+      "phase": "transfer-cancellation",
+      "wait": "0.000158083",
+      "cancelled": "true"
+    },
+    "checked-tree-transfer": {
+      "phase": "checked-tree-transfer",
+      "seconds": "19.227218125",
+      "peakRSSBytes": "53428224",
+      "previousPeakRSSBytes": "45121536",
+      "mainActorBeats": "3036",
+      "maxHeartbeatGap": "0.03373825"
+    },
+    "recovery-inventory": {
+      "phase": "recovery-inventory",
+      "seconds": "0.000838833",
+      "peakRSSBytes": "54149120",
+      "previousPeakRSSBytes": "54099968",
+      "mainActorBeats": "1",
+      "maxHeartbeatGap": "0.000831167"
+    },
+    "verified-recovery-export": {
+      "phase": "verified-recovery-export",
+      "seconds": "0.136157958",
+      "peakRSSBytes": "54198272",
+      "previousPeakRSSBytes": "54149120",
+      "mainActorBeats": "22",
+      "maxHeartbeatGap": "0.00640375"
+    }
+  },
+  "after-final-2.log": {
+    "list": {
+      "phase": "list",
+      "seconds": "0.311042042",
+      "peakRSSBytes": "41893888",
+      "previousPeakRSSBytes": "34930688",
+      "mainActorBeats": "50",
+      "maxHeartbeatGap": "0.006397916"
+    },
+    "tree": {
+      "phase": "tree",
+      "seconds": "0.147296792",
+      "peakRSSBytes": "42352640",
+      "previousPeakRSSBytes": "41975808",
+      "mainActorBeats": "24",
+      "maxHeartbeatGap": "0.006380584"
+    },
+    "search": {
+      "phase": "search",
+      "seconds": "0.436671375",
+      "peakRSSBytes": "44777472",
+      "previousPeakRSSBytes": "42352640",
+      "mainActorBeats": "70",
+      "maxHeartbeatGap": "0.006394542"
+    },
+    "search-first-100": {
+      "phase": "search-first-100",
+      "seconds": "0.01147625",
+      "peakRSSBytes": "44777472",
+      "previousPeakRSSBytes": "44777472",
+      "mainActorBeats": "2",
+      "maxHeartbeatGap": "0.00604425"
+    },
+    "list-cancellation": {
+      "phase": "list-cancellation",
+      "wait": "0.000114167"
+    },
+    "tree-cancellation": {
+      "phase": "tree-cancellation",
+      "wait": "0.0017895"
+    },
+    "search-cancellation": {
+      "phase": "search-cancellation",
+      "wait": "0.00056625"
+    },
+    "checked-transfer": {
+      "phase": "checked-transfer",
+      "seconds": "0.39261425",
+      "peakRSSBytes": "45268992",
+      "previousPeakRSSBytes": "44810240",
+      "mainActorBeats": "62",
+      "maxHeartbeatGap": "0.006409459"
+    },
+    "transfer-cancellation": {
+      "phase": "transfer-cancellation",
+      "wait": "0.000411667",
+      "cancelled": "true"
+    },
+    "checked-tree-transfer": {
+      "phase": "checked-tree-transfer",
+      "seconds": "18.930647916",
+      "peakRSSBytes": "53477376",
+      "previousPeakRSSBytes": "45318144",
+      "mainActorBeats": "2999",
+      "maxHeartbeatGap": "0.042505375"
+    },
+    "recovery-inventory": {
+      "phase": "recovery-inventory",
+      "seconds": "0.000865917",
+      "peakRSSBytes": "54181888",
+      "previousPeakRSSBytes": "54132736",
+      "mainActorBeats": "1",
+      "maxHeartbeatGap": "0.000858375"
+    },
+    "verified-recovery-export": {
+      "phase": "verified-recovery-export",
+      "seconds": "0.135965292",
+      "peakRSSBytes": "54231040",
+      "previousPeakRSSBytes": "54181888",
+      "mainActorBeats": "22",
+      "maxHeartbeatGap": "0.006406333"
+    }
+  },
+  "after-final-3.log": {
+    "list": {
+      "phase": "list",
+      "seconds": "0.311385667",
+      "peakRSSBytes": "41811968",
+      "previousPeakRSSBytes": "34930688",
+      "mainActorBeats": "50",
+      "maxHeartbeatGap": "0.006358291"
+    },
+    "tree": {
+      "phase": "tree",
+      "seconds": "0.143652625",
+      "peakRSSBytes": "42156032",
+      "previousPeakRSSBytes": "41893888",
+      "mainActorBeats": "23",
+      "maxHeartbeatGap": "0.006331833"
+    },
+    "search": {
+      "phase": "search",
+      "seconds": "0.42448575",
+      "peakRSSBytes": "44662784",
+      "previousPeakRSSBytes": "42156032",
+      "mainActorBeats": "68",
+      "maxHeartbeatGap": "0.006398"
+    },
+    "search-first-100": {
+      "phase": "search-first-100",
+      "seconds": "0.011664667",
+      "peakRSSBytes": "44662784",
+      "previousPeakRSSBytes": "44662784",
+      "mainActorBeats": "2",
+      "maxHeartbeatGap": "0.006054333"
+    },
+    "list-cancellation": {
+      "phase": "list-cancellation",
+      "wait": "6.7708e-05"
+    },
+    "tree-cancellation": {
+      "phase": "tree-cancellation",
+      "wait": "0.002136292"
+    },
+    "search-cancellation": {
+      "phase": "search-cancellation",
+      "wait": "0.000417"
+    },
+    "checked-transfer": {
+      "phase": "checked-transfer",
+      "seconds": "0.387858708",
+      "peakRSSBytes": "45105152",
+      "previousPeakRSSBytes": "44711936",
+      "mainActorBeats": "62",
+      "maxHeartbeatGap": "0.006427708"
+    },
+    "transfer-cancellation": {
+      "phase": "transfer-cancellation",
+      "wait": "0.000162833",
+      "cancelled": "true"
+    },
+    "checked-tree-transfer": {
+      "phase": "checked-tree-transfer",
+      "seconds": "18.964100208",
+      "peakRSSBytes": "53329920",
+      "previousPeakRSSBytes": "45137920",
+      "mainActorBeats": "2992",
+      "maxHeartbeatGap": "0.034968084"
+    },
+    "recovery-inventory": {
+      "phase": "recovery-inventory",
+      "seconds": "0.000911125",
+      "peakRSSBytes": "54034432",
+      "previousPeakRSSBytes": "53985280",
+      "mainActorBeats": "1",
+      "maxHeartbeatGap": "0.000902625"
+    },
+    "verified-recovery-export": {
+      "phase": "verified-recovery-export",
+      "seconds": "0.136422334",
+      "peakRSSBytes": "54083584",
+      "previousPeakRSSBytes": "54034432",
+      "mainActorBeats": "22",
+      "maxHeartbeatGap": "0.006437417"
+    }
+  }
+}
