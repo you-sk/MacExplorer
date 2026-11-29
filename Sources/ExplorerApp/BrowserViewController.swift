@@ -609,7 +609,7 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
         updateKeyboardHints()
         if operations.busy {
             progress.startAnimation(nil); status.stringValue = operations.statusText
-            detail.stringValue = L10n.text("Escape to cancel"); return
+            detail.stringValue = L10n.text(operations.recoveryBusy ? "Wait for recovery verification to finish." : "Escape to cancel"); return
         }
         if tab.isThisMac {
             if StorageStore.shared.refreshing { progress.startAnimation(nil) } else { progress.stopAnimation(nil) }
@@ -854,7 +854,7 @@ final class BrowserViewController: NSViewController, NSTableViewDataSource, NSTa
         }
     }
     func canPerformFileAction(_ action: FileAction) -> Bool {
-        if action == .cancel { return operations.busy || !operations.cutPaths.isEmpty }
+        if action == .cancel { return !operations.recoveryBusy && (operations.busy || !operations.cutPaths.isEmpty) }
         if action == .properties { return tab.isThisMac ? thisMacView.selectedLocation != nil : !selectedItems.isEmpty || folderDestination != nil }
         guard !operations.busy else { return false }
         switch action {

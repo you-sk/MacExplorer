@@ -1,0 +1,23 @@
+$ git diff --check
+$ codesign --verify --deep --strict --verbose=2 build/MacExplorer.app
+--prepared:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/.
+--prepared:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/Autoupdate
+--validated:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/Autoupdate
+--prepared:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/Updater.app
+--validated:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/Updater.app
+--prepared:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/XPCServices/Downloader.xpc
+--validated:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/XPCServices/Downloader.xpc
+--prepared:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/XPCServices/Installer.xpc
+--validated:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/XPCServices/Installer.xpc
+--validated:/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/build/MacExplorer.app/Contents/Frameworks/Sparkle.framework/Versions/Current/.
+build/MacExplorer.app: valid on disk
+build/MacExplorer.app: satisfies its Designated Requirement
+$ lipo -archs build/MacExplorer.app/Contents/MacOS/Explorer
+x86_64 arm64
+Sources/ExplorerApp/Resources/en.lproj/Localizable.strings: OK
+Sources/ExplorerApp/Resources/ja.lproj/Localizable.strings: OK
+Verified export: MacExplorer Recovered-6194CEA3-596B-4297-AAAC-AC3BE10AA214 {'source-0': '8c1d2eb2b86202c64d7708e13768fd71b33140f082d747eeef6ba2c0ebc532ae', 'unrecorded-partial': 'be20a399943037189f12b33f77136aab19f4a6aa1b22e47587d552f598a8d2ab', 'operation.json': '0aefd7a9ff12e4256aad384f80c24bf47231167e2f9c51b202de31ec3f3ae36a'}
+Verified export: MacExplorer Recovered-9D337CEB-6505-43D8-8622-45FC09293541 {'source-0': '8c1d2eb2b86202c64d7708e13768fd71b33140f082d747eeef6ba2c0ebc532ae', 'unrecorded-partial': 'be20a399943037189f12b33f77136aab19f4a6aa1b22e47587d552f598a8d2ab', 'operation.json': '0aefd7a9ff12e4256aad384f80c24bf47231167e2f9c51b202de31ec3f3ae36a'}
+Original/current data, saved old copies, malformed/missing records and both exports preserved. Destination not created.
+Finder-created auxiliary metadata: ['.DS_Store', 'Recovery/.DS_Store']
+Removed only the owned temporary fixture and test app. No other Trash item was moved or removed; Trash was not emptied.

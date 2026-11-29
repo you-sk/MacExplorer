@@ -34,6 +34,7 @@ final class FileOperationController {
     private var cutURLs: [URL] = []
     private var clipboardTimer: Timer?
     private(set) var busy = false
+    private(set) var recoveryBusy = false
     private(set) var statusText = ""
     private(set) var undoTitle: String?
     var canPaste: Bool { !busy && !clipboardURLs.isEmpty }
@@ -70,6 +71,14 @@ final class FileOperationController {
         statusText = cut ? L10n.format("%ld cut · Paste to move", urls.count) : L10n.format("%ld copied", urls.count)
         notify()
     }
+    func beginRecoveryWork() -> Bool {
+        guard !busy else { return false }
+        busy = true; recoveryBusy = true; statusText = L10n.text("Checking recovery files…"); notify(); return true
+    }
+    func endRecoveryWork(status: String) {
+        guard recoveryBusy else { return }
+        recoveryBusy = false; busy = false; statusText = status; notify()
+    }
     func recoveryExportFinished(succeeded: Bool) {
         statusText = L10n.text(succeeded ? "Recovery files exported" : "Recovery export failed")
         notify()
@@ -96,6 +105,7 @@ final class FileOperationController {
         return urls.filter { !consumed.contains(itemPath($0)) }
     }
     func cancel() {
+        guard !recoveryBusy else { return }
         guard busy else { clearCut(); return }
         task?.cancel(); statusText = L10n.text("Cancelling after the current item…"); notify()
     }

@@ -1,0 +1,98 @@
+Window: "11111111-1111-4111-8111-111111111111", App: Finder.
+0 標準ウインドウ 11111111-1111-4111-8111-111111111111, ID: FinderWindow, Secondary Actions: Raise
+	1 グループを分割
+		2 スクロール領域 Secondary Actions: Scroll Up, Scroll Down
+			3 アウトライン サイドバー
+				4 row (selectable) 最近の項目
+				5 row (selectable) 共有
+				6 row (selectable, expanded) Value: よく使う項目, Secondary Actions: Collapse
+				7 row (selectable) アプリケーション
+				8 row (selectable) デスクトップ
+				9 row (selectable) 書類
+				10 row (selectable) ダウンロード
+				11 row (selectable, expanded) Value: 場所, Secondary Actions: Collapse
+				12 row (selectable) iCloud Drive
+				13 row (selectable) OneDrive
+				14 row (selectable) yusukewatanabe
+				15 row (selectable) YusukeのMacBook Air
+				16 row (selectable) AirDrop
+				17 row (selectable) ネットワーク
+				18 row (selectable) ゴミ箱
+			19 スクロールバー (settable, float) 0
+				20 値インジケータ (settable, float) 0
+				21 上向き矢印ボタン
+				22 下向き矢印ボタン
+				23 上向きページボタン
+				24 下向きページボタン
+		25 スプリッタ (disabled, settable, float) 225
+		26 スクロール領域
+			27 アウトライン Description: リスト表示, ID: ListView
+				28 row (selectable)
+					29 セル Secondary Actions: Finder項目を開く
+						30 イメージ
+						31 テキストフィールド (settable) Value: operation.json, Secondary Actions: Finder項目を開く, URL: file:///private/tmp/macexplorer-issue16-3jhxe48w/Recovery/11111111-1111-4111-8111-111111111111/operation.json
+					32 セル
+						33 テキスト 今日 9:50
+					34 セル
+						35 テキスト 308 バイト
+					36 セル
+						37 テキスト JSON Document
+				38 row (selectable)
+					39 セル Secondary Actions: Finder項目を開く
+						40 イメージ
+						41 テキストフィールド (settable) Value: source-0, Secondary Actions: Finder項目を開く, URL: file:///private/tmp/macexplorer-issue16-3jhxe48w/Recovery/11111111-1111-4111-8111-111111111111/source-0
+					42 セル
+						43 テキスト 今日 9:50
+					44 セル
+						45 テキスト 28 バイト
+					46 セル
+						47 テキスト 書類
+				48 row (selectable)
+					49 セル Secondary Actions: Finder項目を開く
+						50 イメージ
+						51 テキストフィールド (settable) Value: unrecorded-partial, Secondary Actions: Finder項目を開く, URL: file:///private/tmp/macexplorer-issue16-3jhxe48w/Recovery/11111111-1111-4111-8111-111111111111/unrecorded-partial
+					52 セル
+						53 テキスト 今日 9:50
+					54 セル
+						55 テキスト 18 バイト
+					56 セル
+						57 テキスト 書類
+				58 container ListViewHeader
+					59 ボタン Description: 名前, Value: AXAscendingSortDirection, ID: name
+					60 ボタン Description: 変更日, ID: dateModified
+					61 ボタン Description: サイズ, ID: size
+					62 ボタン Description: 種類, ID: kind
+		63 不明 Details: ステータスバー, ID: statusBar
+			64 テキスト Value: 3項目、239.28 GB空き, ID: statusBarText
+		65 リスト パス
+			66 text URL: file:///, Value: Macintosh HD private tmp macexplorer-issue16-3jhxe48w Recovery 11111111-1111-4111-8111-111111111111, Secondary Actions: 開く
+	67 ツールバー
+		68 container 戻る/進む
+			69 ボタン 戻る
+			70 ボタン (disabled) 進む
+		71 ポップアップボタン Description: リスト表示, Value: リスト
+		72 メニューボタン Description: グループ, Help: 項目のグループ分けを変更します（表示順序を変更するには、Optionキーを押したままにします）, Secondary Actions: 前に移動, 次に移動, ツールバーから削除
+		73 ボタン (disabled) Description: 共有, Help: 選択した項目を共有します, Secondary Actions: 前に移動, 次に移動, ツールバーから削除
+		74 ボタン (disabled) Description: タグを編集, Help: タグを編集します, Secondary Actions: 前に移動, 次に移動, ツールバーから削除
+		75 メニューボタン Description: アクション, Help: 選択した項目に対して処理を実行します, Secondary Actions: 前に移動, 次に移動, ツールバーから削除
+		76 ボタン 検索
+	77 タブグループ タブバー, Description: タブバー、2個のタブ。
+		78 タブ ゴミ箱, Value: off
+			79 ボタン タブを閉じる, Description: 閉じる
+		80 タブ 11111111-1111-4111-8111-111111111111, Value: on
+			81 ボタン タブを閉じる, Description: 閉じる
+		82 ボタン 新規タブ
+	83 閉じるボタン
+	84 フルスクリーンボタン Help: このボタンにはウインドウを拡大する操作もあります, Secondary Actions: ウインドウを拡大
+	85 しまうボタン
+	86 テキスト 11111111-1111-4111-8111-111111111111
+87 menu bar
+	88 Finder
+	89 ファイル
+	90 編集
+	91 表示
+	92 移動
+	93 ウインドウ
+	94 ヘルプ
+
+The focused UI element is 27 アウトライン Description: リスト表示, ID: ListView

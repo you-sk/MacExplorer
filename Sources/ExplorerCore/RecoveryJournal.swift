@@ -24,28 +24,30 @@ public enum RecoveryJournal {
         guard fm.fileExists(atPath: root.path) else { return [] }
         return try fm.contentsOfDirectory(at: root, includingPropertiesForKeys: nil)
             .filter { UUID(uuidString: $0.lastPathComponent) != nil }
-            .map { folder -> Entry in
-                do {
-                    let manifest = folder.appendingPathComponent("operation.json")
-                    guard fm.fileExists(atPath: manifest.path) else {
-                        throw FileOperationError("A recovery record is missing. Review the recovery storage.")
-                    }
-                    let entry: Entry
-                    do { entry = try JSONDecoder().decode(Entry.self, from: Data(contentsOf: manifest)) }
-                    catch let error as DecodingError {
-                        throw FileOperationError(.init("A recovery record could not be read. Saved files were kept.",
-                                                      causes: [.capture(error)]))
-                    }
-                    guard entry.id.uuidString == folder.lastPathComponent else {
-                        throw FileOperationError("A recovery record has an unexpected identity.")
-                    }
-                    return entry
-                } catch {
-                    throw FileOperationError(.init("Recovery files need review.", causes: [.capture(error)],
-                                                  locations: [.init("Recovery files", folder.path)]))
-                }
-            }
+            .map { try readEntry(in: $0) }
             .sorted { $0.created < $1.created }
+    }
+    static func readEntry(in folder: URL) throws -> Entry {
+        let fm = FileManager.default
+        do {
+            let manifest = folder.appendingPathComponent("operation.json")
+            guard fm.fileExists(atPath: manifest.path) else {
+                throw FileOperationError("A recovery record is missing. Review the recovery storage.")
+            }
+            let entry: Entry
+            do { entry = try JSONDecoder().decode(Entry.self, from: Data(contentsOf: manifest)) }
+            catch let error as DecodingError {
+                throw FileOperationError(.init("A recovery record could not be read. Saved files were kept.",
+                                              causes: [.capture(error)]))
+            }
+            guard entry.id.uuidString == folder.lastPathComponent else {
+                throw FileOperationError("A recovery record has an unexpected identity.")
+            }
+            return entry
+        } catch {
+            throw FileOperationError(.init("Recovery files need review.", causes: [.capture(error)],
+                                          locations: [.init("Recovery files", folder.path)]))
+        }
     }
     /// Export safety copies into a newly created folder. Original locations are never modified.
     public static func export(from root: URL, to parent: URL) throws -> URL {
