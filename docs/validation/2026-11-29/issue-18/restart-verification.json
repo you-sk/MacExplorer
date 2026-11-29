@@ -1,0 +1,22 @@
+{
+  "writer": {
+    "phase": "write",
+    "pid": "68869",
+    "status": "verified",
+    "suite": "Explorer.ViewRestart.explorer-view-restart-81igyci8"
+  },
+  "reader": {
+    "phase": "read",
+    "pid": "69146",
+    "status": "verified",
+    "suite": "Explorer.ViewRestart.explorer-view-restart-81igyci8"
+  },
+  "sha256": {
+    "file.txt": "910bff60749c9da47d683dbbc8b3830c5a9db8537fc4c23c311ff22d44c87c8f",
+    "Alpha/.hidden": "287f173189fb2507b7839a5a6182c40f27fe4996629f1f551e6480e97a32ee06"
+  },
+  "originalsUnchanged": true,
+  "privateSettingsRemoved": true,
+  "defaultsReadShowsEmptyDomain": true,
+  "fixtureRemoved": true
+}

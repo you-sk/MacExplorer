@@ -22,6 +22,7 @@ final class FolderNode: NSObject {
 @MainActor
 final class FolderSidebar: NSViewController, NSOutlineViewDataSource, NSOutlineViewDelegate, NSMenuDelegate {
     let outline = FolderOutlineView()
+    var onStateChanged: (() -> Void)?
     var onNavigate: ((URL) -> Void)?
     var onNewTab: ((URL) -> Void)?
     var onOtherPane: ((URL) -> Void)?
@@ -134,6 +135,14 @@ final class FolderSidebar: NSViewController, NSOutlineViewDataSource, NSOutlineV
         scheduleRestore()
     }
 
+    func restore(_ session: SidebarSession?) {
+        guard let session = session?.sanitized else { return }
+        state.expanded = Set(session.expanded.map { SidebarNodeID(branch: $0.branch, path: $0.path) })
+        state.selectedNode = session.selected.map { SidebarNodeID(branch: $0.branch, path: $0.path) }
+        state.selectedURL = session.selectedPath.flatMap(BrowserLocation.restored)
+        needsReveal = false
+    }
+
     func suspend() {
         generation = UUID(); syncTask?.cancel(); cancelLoads(roots)
     }
@@ -181,6 +190,7 @@ final class FolderSidebar: NSViewController, NSOutlineViewDataSource, NSOutlineV
                 guard self.current(generation, request) else { return }
             }
             self.restoreSelection()
+            self.onStateChanged?()
             if scrollToSelection, self.outline.selectedRow >= 0 { self.outline.scrollRowToVisible(self.outline.selectedRow) }
         }
     }
@@ -318,13 +328,13 @@ final class FolderSidebar: NSViewController, NSOutlineViewDataSource, NSOutlineV
     }
     func outlineViewItemDidExpand(_ notification: Notification) {
         guard !syncing, let node = notification.userInfo?["NSObject"] as? FolderNode else { return }
-        state.expanded.insert(node.identity); scheduleRestore()
+        state.expanded.insert(node.identity); onStateChanged?(); scheduleRestore()
     }
     func outlineViewItemWillCollapse(_ notification: Notification) {
         guard !syncing, let node = notification.userInfo?["NSObject"] as? FolderNode else { return }
         // AppKit also collapses descendants when their ancestor is closed.
         // Keep their remembered state so reopening the ancestor restores them.
-        if collapsing == 0 { state.expanded.remove(node.identity) }
+        if collapsing == 0 { state.expanded.remove(node.identity); onStateChanged?() }
         collapsing += 1; needsReveal = false; syncTask?.cancel()
     }
     func outlineViewItemDidCollapse(_ notification: Notification) {

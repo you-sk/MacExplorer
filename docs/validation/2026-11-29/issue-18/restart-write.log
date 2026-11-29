@@ -1,0 +1,13 @@
+Building for debugging...
+[Using on-disk description]
+[1 / 1]
+Build complete! (6.31秒)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ViewSettingsTests started.
+◇ Test savedSessionRecreatesExpandedSiblingCollapsedSelectionWidthsAndColumns() started.
+VIEW_RESTART phase=write pid=68869 persistedLayout=verified root=/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-view-restart-81igyci8
+✔ Test savedSessionRecreatesExpandedSiblingCollapsedSelectionWidthsAndColumns() passed after 0.159 seconds.
+✔ Suite ViewSettingsTests passed after 0.159 seconds.
+✔ Test run with 1 test in 1 suite passed after 0.159 seconds.

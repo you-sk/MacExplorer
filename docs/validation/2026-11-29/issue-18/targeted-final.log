@@ -1,0 +1,55 @@
+Building for debugging...
+[Using on-disk description]
+[2 / 4] Explorer-product
+[5 / 7] Explorer-product
+[12 / 15] Explorer-product
+[13 / 15] Explorer-product
+[15 / 15] Explorer-product
+[19 / 39] ExplorerApp
+[22 / 42] ExplorerApp
+[29 / 50] ExplorerApp
+[31 / 50] ExplorerApp
+[34 / 50] ExplorerApp
+[37 / 48] ExplorerAppTests-product
+[45 / 56] ExplorerAppTests-product
+[49 / 55] ExplorerAppTests-product
+[50 / 55] ExplorerAppTests-product
+[51 / 55] ExplorerAppTests-product
+Build complete! (8.64秒)
+Test Suite 'Selected tests' started at 2026-11-29 14:24:27.258.
+Test Suite 'ExplorerCoreTests.xctest' started at 2026-11-29 14:24:27.259.
+Test Suite 'ViewSettingsTests' started at 2026-11-29 14:24:27.259.
+Test Case '-[ExplorerCoreTests.ViewSettingsTests testColumnsAreBoundedDeduplicatedAndNameCannotDisappear]' started.
+Test Case '-[ExplorerCoreTests.ViewSettingsTests testColumnsAreBoundedDeduplicatedAndNameCannotDisappear]' passed (0.001 seconds).
+Test Case '-[ExplorerCoreTests.ViewSettingsTests testInvalidSelectionAndExpansionDoNotBecomeFilePaths]' started.
+Test Case '-[ExplorerCoreTests.ViewSettingsTests testInvalidSelectionAndExpansionDoNotBecomeFilePaths]' passed (0.000 seconds).
+Test Case '-[ExplorerCoreTests.ViewSettingsTests testLegacyWorkspaceAndMalformedNewFieldsKeepTabsAndModes]' started.
+Test Case '-[ExplorerCoreTests.ViewSettingsTests testLegacyWorkspaceAndMalformedNewFieldsKeepTabsAndModes]' passed (0.001 seconds).
+Test Case '-[ExplorerCoreTests.ViewSettingsTests testRoundTripRetainsIndependentPaneColumnsAndBoundedTreeState]' started.
+Test Case '-[ExplorerCoreTests.ViewSettingsTests testRoundTripRetainsIndependentPaneColumnsAndBoundedTreeState]' passed (0.003 seconds).
+Test Suite 'ViewSettingsTests' passed at 2026-11-29 14:24:27.264.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.005 (0.005) seconds
+Test Suite 'ExplorerCoreTests.xctest' passed at 2026-11-29 14:24:27.264.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.005 (0.005) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 14:24:27.264.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.005 (0.006) seconds
+Test Suite 'Selected tests' started at 2026-11-29 14:24:27.378.
+Test Suite 'ExplorerAppTests.xctest' started at 2026-11-29 14:24:27.379.
+Test Suite 'ExplorerAppTests.xctest' passed at 2026-11-29 14:24:27.379.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 14:24:27.379.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite ViewSettingsTests started.
+◇ Test savedSessionRecreatesExpandedSiblingCollapsedSelectionWidthsAndColumns() started.
+2026-11-29 14:24:27.739 swiftpm-testing-helper[67148:1785847] Error received in message reply handler: Connection invalid
+2026-11-29 14:24:27.739 swiftpm-testing-helper[67148:1785850] Connection Invalid error for service com.apple.hiservices-xpcservice.
+✔ Test savedSessionRecreatesExpandedSiblingCollapsedSelectionWidthsAndColumns() passed after 0.345 seconds.
+◇ Test corruptSessionLegacyFallbackMissingPathAndHiddenPreferenceStaySafe() started.
+✔ Test corruptSessionLegacyFallbackMissingPathAndHiddenPreferenceStaySafe() passed after 0.064 seconds.
+◇ Test displayChangeClampsOffscreenOversizedAndCorruptFrames() started.
+✔ Test displayChangeClampsOffscreenOversizedAndCorruptFrames() passed after 0.003 seconds.
+✔ Suite ViewSettingsTests passed after 0.412 seconds.
+✔ Test run with 3 tests in 1 suite passed after 0.412 seconds.

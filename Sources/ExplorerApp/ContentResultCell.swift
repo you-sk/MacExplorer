@@ -75,6 +75,8 @@ final class ContentResultCell: NSTableCellView {
 
 extension BrowserViewController {
     func configureTablePresentation() {
+        let previous = applyingColumnSettings; applyingColumnSettings = true
+        defer { applyingColumnSettings = previous }
         let content = viewMode == .content
         if content != tableShowsContent {
             if content { detailColumnWidths = Dictionary(uniqueKeysWithValues: table.tableColumns.map { ($0.identifier.rawValue, $0.width) }) }
@@ -95,9 +97,9 @@ extension BrowserViewController {
         for column in table.tableColumns {
             switch column.identifier.rawValue {
             case "name": column.isHidden = false
-            case "location": column.isHidden = content || !tab.isRecursiveSearch
-            case "created": column.isHidden = content || (tab.sort.key != .created && tab.grouping.key != .created)
-            default: column.isHidden = content
+            case "location": column.isHidden = content || !tab.isRecursiveSearch || !(columnSettings.first { $0.id == "location" }?.visible ?? true)
+            case "created": column.isHidden = content || (!(columnSettings.first { $0.id == "created" }?.visible ?? false) && tab.sort.key != .created && tab.grouping.key != .created)
+            default: column.isHidden = content || !(columnSettings.first { $0.id == column.identifier.rawValue }?.visible ?? true)
             }
         }
         table.setAccessibilityLabel(L10n.text(content ? (tab.hasSearchQuery ? "Search results, Content view" : "Files, Content view") : "Files in current folder"))

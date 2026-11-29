@@ -444,7 +444,10 @@ final class ExplorerWindowController: NSWindowController, NSWindowDelegate {
         window.delegate = self
         window.isReleasedWhenClosed = false
         window.setFrameAutosaveName("Explorer.mainWindow")
-        window.center()
+        if !window.setFrameUsingName("Explorer.mainWindow") { window.center() }
+        fitVisibleScreen()
+        NotificationCenter.default.addObserver(self, selector: #selector(screenConfigurationChanged),
+            name: NSApplication.didChangeScreenParametersNotification, object: nil)
         updateTitlebarLayout()
     }
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
@@ -468,12 +471,27 @@ final class ExplorerWindowController: NSWindowController, NSWindowDelegate {
     }
     func windowDidUpdate(_ notification: Notification) { scheduleTitlebarLayout() }
     func windowDidResize(_ notification: Notification) { scheduleTitlebarLayout() }
+    func windowDidChangeScreen(_ notification: Notification) {
+        // Do not snap an ordinary window back while the user drags it between displays.
+        guard let window, let screen = window.screen,
+              window.frame.width > screen.visibleFrame.width || window.frame.height > screen.visibleFrame.height else { return }
+        fitVisibleScreen()
+    }
+    @objc private func screenConfigurationChanged() { fitVisibleScreen() }
+    private func fitVisibleScreen() {
+        guard let window, !window.styleMask.contains(.fullScreen) else { return }
+        let frame = WindowPlacement.constrain(window.frame, to: NSScreen.screens.map(\.visibleFrame))
+        window.minSize = NSSize(width: min(workspace.dualPane ? 1200 : 900, frame.width), height: min(520, frame.height))
+        if frame != window.frame { window.setFrame(frame, display: true) }
+    }
+
     func windowWillEnterFullScreen(_ notification: Notification) {
         // Keep tabs visible when macOS retracts its fullscreen titlebar.
         workspace.embedTitlebarForFullScreen(); titlebarAccessory.isHidden = true
         window?.toolbar?.isVisible = false
     }
     func windowDidExitFullScreen(_ notification: Notification) {
+        fitVisibleScreen()
         window?.toolbar?.isVisible = true
         titlebarAccessory.isHidden = false; workspace.installTitlebar(in: titlebarAccessory.view)
         scheduleTitlebarLayout()
