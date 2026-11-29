@@ -40,7 +40,8 @@ final class FolderSidebar: NSViewController, NSOutlineViewDataSource, NSOutlineV
     private let notifications: NotificationCenter
     init(sources: SidebarSources = .system, notifications: NotificationCenter = .default,
          listFolders: @escaping @Sendable (URL) async throws -> [FileItem] = { url in
-             try await Task.detached(priority: .utility) { try FileSystem.list(url).filter(\.isNavigable) }.value
+             let worker = Task.detached(priority: .utility) { try FileSystem.listFolders(url) }
+             return try await withTaskCancellationHandler { try await worker.value } onCancel: { worker.cancel() }
          }) {
         self.sources = sources; self.notifications = notifications; self.listFolders = listFolders
         super.init(nibName: nil, bundle: nil)

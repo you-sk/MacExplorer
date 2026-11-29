@@ -1,0 +1,32 @@
+Building for debugging...
+[Using on-disk description]
+[2 / 7] ExplorerCoreTests-product
+[3 / 11]
+[4 / 11]
+[6 / 11] ExplorerCoreTests-product
+[10 / 13] ExplorerCoreTests-product
+[12 / 16] ExplorerCoreTests-product
+Build complete! (2.12秒)
+Test Suite 'Selected tests' started at 2026-11-29 13:28:35.713.
+Test Suite 'ExplorerCoreTests.xctest' started at 2026-11-29 13:28:35.714.
+Test Suite 'LargeDirectoryTests' started at 2026-11-29 13:28:35.714.
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testWideDirectoryAndSearchLimitSample]' started.
+PERFORMANCE wideEntries=20256 payloadBytes=20000 root=/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-performance-3A907389-6EE7-40DC-9617-B802101A5FA0
+PERFORMANCE phase=wide-list seconds=2.08663425 seconds peakRSSBytes=80576512 previousPeakRSSBytes=58884096 mainActorBeats=333 maxHeartbeatGap=0.006390709 seconds
+PERFORMANCE phase=wide-sort seconds=0.184710667 seconds peakRSSBytes=87146496 previousPeakRSSBytes=80658432 mainActorBeats=30 maxHeartbeatGap=0.006363209 seconds
+PERFORMANCE phase=wide-tree seconds=1.40169825 seconds peakRSSBytes=87539712 previousPeakRSSBytes=87146496 mainActorBeats=219 maxHeartbeatGap=0.016716333 seconds
+PERFORMANCE phase=wide-search-limit seconds=2.082135958 seconds peakRSSBytes=87998464 previousPeakRSSBytes=87539712 mainActorBeats=331 maxHeartbeatGap=0.006389167 seconds
+PERFORMANCE wideSearchLimit=20000 reached=true source=preserved
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testWideDirectoryAndSearchLimitSample]' passed (9.456 seconds).
+Test Suite 'LargeDirectoryTests' passed at 2026-11-29 13:28:45.170.
+	 Executed 1 test, with 0 failures (0 unexpected) in 9.456 (9.456) seconds
+Test Suite 'ExplorerCoreTests.xctest' passed at 2026-11-29 13:28:45.170.
+	 Executed 1 test, with 0 failures (0 unexpected) in 9.456 (9.456) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 13:28:45.170.
+	 Executed 1 test, with 0 failures (0 unexpected) in 9.456 (9.457) seconds
+Test Suite 'Selected tests' started at 2026-11-29 13:28:45.283.
+Test Suite 'ExplorerAppTests.xctest' started at 2026-11-29 13:28:45.284.
+Test Suite 'ExplorerAppTests.xctest' passed at 2026-11-29 13:28:45.284.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 13:28:45.284.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds

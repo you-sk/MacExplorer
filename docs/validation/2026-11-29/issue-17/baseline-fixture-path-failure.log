@@ -1,0 +1,93 @@
+Building for debugging...
+[Pre-planning 1 / 184]
+[Planning 1 / 184]
+[Planning deferred tasks]
+[Starting]
+[42 / 119]
+[65 / 119]
+[66 / 120] ExplorerCore
+[75 / 166]
+[78 / 166]
+[84 / 166]
+[86 / 166]
+[90 / 166]
+[92 / 166]
+[95 / 166]
+[99 / 166]
+[101 / 166]
+[102 / 166]
+[112 / 166] ExplorerCore
+[113 / 166] ExplorerCore
+[124 / 168] ExplorerCore
+[129 / 169] ExplorerCoreTests-product
+[140 / 240]
+[147 / 240]
+[154 / 240]
+[157 / 240]
+[161 / 240]
+[163 / 240]
+[164 / 240]
+[170 / 240]
+[173 / 240]
+[182 / 240] ExplorerCoreTests-product
+[186 / 240] ExplorerApp
+[197 / 240] ExplorerCoreTests-product
+[200 / 240] ExplorerCoreTests-product
+[201 / 240] ExplorerCoreTests-product
+[202 / 240] ExplorerApp
+[205 / 240] Explorer-product
+[206 / 240] Explorer-product
+[207 / 240] Explorer-product
+[208 / 240] ExplorerAppTests-product
+[209 / 240] ExplorerAppTests-product
+[211 / 240] Explorer-product
+[212 / 240] Explorer-product
+[213 / 240] ExplorerCoreTests-product
+[216 / 240] ExplorerAppTests-product
+[216 / 240] Explorer-product
+[217 / 240] ExplorerApp
+[220 / 240] ExplorerCoreTests-product
+[222 / 240] Explorer-product
+[224 / 240] Explorer-product
+[230 / 241] ExplorerAppTests-product
+[233 / 253]
+[242 / 253] ExplorerAppTests-product
+[247 / 253] ExplorerAppTests-product
+[249 / 253] ExplorerAppTests-product
+Build complete! (23.67秒)
+Test Suite 'Selected tests' started at 2026-11-29 13:25:25.231.
+Test Suite 'ExplorerCoreTests.xctest' started at 2026-11-29 13:25:25.232.
+Test Suite 'LargeDirectoryTests' started at 2026-11-29 13:25:25.232.
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testBoundedPerformanceSample]' started.
+PERFORMANCE fixtureEntries=4100 payloadBytes=67108864 root=/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-performance-5EC3CECA-C4F4-4321-876B-2C3BEDBEB491
+PERFORMANCE phase=list seconds=0.294162458 seconds peakRSSBytes=42467328 previousPeakRSSBytes=34816000 mainActorBeats=40 maxHeartbeatGap=0.007609875 seconds
+PERFORMANCE phase=tree seconds=0.175376875 seconds peakRSSBytes=44253184 previousPeakRSSBytes=42549248 mainActorBeats=25 maxHeartbeatGap=0.00759375 seconds
+PERFORMANCE phase=search seconds=0.381879458 seconds peakRSSBytes=46891008 previousPeakRSSBytes=44253184 mainActorBeats=52 maxHeartbeatGap=0.007641791 seconds
+PERFORMANCE phase=search-first-100 seconds=0.175587125 seconds peakRSSBytes=46907392 previousPeakRSSBytes=46891008 mainActorBeats=24 maxHeartbeatGap=0.00757975 seconds
+PERFORMANCE firstResults=0.175613791 seconds
+PERFORMANCE phase=list-cancellation wait=0.111421333 seconds
+PERFORMANCE phase=tree-cancellation wait=0.115333708 seconds
+PERFORMANCE phase=search-cancellation wait=0.116985875 seconds
+PERFORMANCE phase=checked-transfer seconds=0.468609084 seconds peakRSSBytes=787447808 previousPeakRSSBytes=46989312 mainActorBeats=61 maxHeartbeatGap=0.025731333 seconds
+PERFORMANCE mainActorHeartbeats=61 sha256=e1661cf5aac673b640e08b5fc32606dd946d5dab5c92ec92e1eff43c69a689fe
+PERFORMANCE phase=transfer-cancellation wait=0.072837958 seconds cancelled=true
+PERFORMANCE phase=checked-tree-transfer seconds=19.48900575 seconds peakRSSBytes=872185856 previousPeakRSSBytes=787480576 mainActorBeats=3019 maxHeartbeatGap=0.017978416 seconds
+PERFORMANCE verifiedTreeFiles=4000 sourceAndDestination=preserved
+PERFORMANCE phase=recovery-inventory seconds=0.000868708 seconds peakRSSBytes=872300544 previousPeakRSSBytes=872251392 mainActorBeats=1 maxHeartbeatGap=0.000861458 seconds
+PERFORMANCE phase=verified-recovery-export seconds=0.15726325 seconds peakRSSBytes=872349696 previousPeakRSSBytes=872300544 mainActorBeats=25 maxHeartbeatGap=0.006404834 seconds
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build/issue17-baseline/Tests/ExplorerCoreTests/LargeDirectoryTests.swift:137: error: -[ExplorerCoreTests.LargeDirectoryTests testBoundedPerformanceSample] : XCTAssertEqual failed: threw error "Error Domain=NSCocoaErrorDomain Code=4 "ファイル“source-0”は存在しません。" UserInfo={NSFilePath=/var/folders/85/thsgm4x931lftl3xqcgpf2xm0000gn/T/explorer-performance-5EC3CECA-C4F4-4321-876B-2C3BEDBEB491/Exports/MacExplorer Recovered-78AB28FC-94A1-4555-804C-6112A8FA6773/source-0, NSUnderlyingError=0x7a1738c090 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}"
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testBoundedPerformanceSample]' failed (23.015 seconds).
+Test Suite 'LargeDirectoryTests' failed at 2026-11-29 13:25:48.247.
+	 Executed 1 test, with 1 failure (1 unexpected) in 23.015 (23.016) seconds
+Test Suite 'ExplorerCoreTests.xctest' failed at 2026-11-29 13:25:48.247.
+	 Executed 1 test, with 1 failure (1 unexpected) in 23.015 (23.016) seconds
+Test Suite 'Selected tests' failed at 2026-11-29 13:25:48.247.
+	 Executed 1 test, with 1 failure (1 unexpected) in 23.015 (23.016) seconds
+Test Suite 'Selected tests' started at 2026-11-29 13:25:48.371.
+Test Suite 'ExplorerAppTests.xctest' started at 2026-11-29 13:25:48.371.
+Test Suite 'ExplorerAppTests.xctest' passed at 2026-11-29 13:25:48.372.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 13:25:48.372.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Note: Some test targets reported failures:
+  - ExplorerCoreTests (XCTest)

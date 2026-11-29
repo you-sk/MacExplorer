@@ -1,0 +1,66 @@
+Another instance of SwiftPM (PID: 62845) is already running using '/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/.build', waiting until that process has finished execution...Building for debugging...
+[Constructing description]
+[Planning 1 / 184]
+[Planning deferred tasks]
+[Starting]
+[9 / 20] ExplorerAppTests-product
+[11 / 22] ExplorerAppTests-product
+[17 / 21] ExplorerAppTests-product
+Build complete! (2.14秒)
+Test Suite 'Selected tests' started at 2026-11-29 13:22:36.156.
+Test Suite 'ExplorerCoreTests.xctest' started at 2026-11-29 13:22:36.157.
+Test Suite 'DirectorySearchTests' started at 2026-11-29 13:22:36.157.
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testBlankQueryDoesNotTraverseAndUnicodeMatches]' started.
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testBlankQueryDoesNotTraverseAndUnicodeMatches]' passed (0.099 seconds).
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testCancellationStopsFurtherBatches]' started.
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testCancellationStopsFurtherBatches]' passed (0.049 seconds).
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testDirectorySymlinkDoesNotCreateDuplicateResultsOrCycles]' started.
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testDirectorySymlinkDoesNotCreateDuplicateResultsOrCycles]' passed (0.003 seconds).
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testHiddenFoldersAndPackagesAreNotTraversedByDefault]' started.
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testHiddenFoldersAndPackagesAreNotTraversedByDefault]' passed (0.004 seconds).
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testMissingRootReportsFailureRatherThanEmptySuccess]' started.
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testMissingRootReportsFailureRatherThanEmptySuccess]' passed (0.001 seconds).
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testProgressBatchesAndResultLimit]' started.
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testProgressBatchesAndResultLimit]' passed (0.050 seconds).
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testRecursiveNamesLocationsAndDuplicateNames]' started.
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testRecursiveNamesLocationsAndDuplicateNames]' passed (0.004 seconds).
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testSearchRootMayBeASymlinkAndLocationsRemainRelative]' started.
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testSearchRootMayBeASymlinkAndLocationsRemainRelative]' passed (0.002 seconds).
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testUnreadableSubfolderIsReportedWhileOtherResultsContinue]' started.
+Test Case '-[ExplorerCoreTests.DirectorySearchTests testUnreadableSubfolderIsReportedWhileOtherResultsContinue]' passed (0.003 seconds).
+Test Suite 'DirectorySearchTests' passed at 2026-11-29 13:22:36.373.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.216 (0.217) seconds
+Test Suite 'LargeDirectoryTests' started at 2026-11-29 13:22:36.374.
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testBoundedPerformanceSample]' started.
+/Users/yusukewatanabe/Documents/ai_dev/codex/mac-explorer-like-app/Tests/ExplorerCoreTests/LargeDirectoryTests.swift:41: -[ExplorerCoreTests.LargeDirectoryTests testBoundedPerformanceSample] : Test skipped - Opt in to bounded 4100-entry / 64 MiB performance fixture
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testBoundedPerformanceSample]' skipped (0.001 seconds).
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testIncrementalListingCancellationAndReadErrorsAreNotEmptySuccess]' started.
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testIncrementalListingCancellationAndReadErrorsAreNotEmptySuccess]' passed (0.017 seconds).
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testShallowFolderListingPreservesHiddenPackagesLinksAndColors]' started.
+Test Case '-[ExplorerCoreTests.LargeDirectoryTests testShallowFolderListingPreservesHiddenPackagesLinksAndColors]' passed (0.004 seconds).
+Test Suite 'LargeDirectoryTests' passed at 2026-11-29 13:22:36.396.
+	 Executed 3 tests, with 1 test skipped and 0 failures (0 unexpected) in 0.022 (0.022) seconds
+Test Suite 'ExplorerCoreTests.xctest' passed at 2026-11-29 13:22:36.396.
+	 Executed 12 tests, with 1 test skipped and 0 failures (0 unexpected) in 0.237 (0.239) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 13:22:36.396.
+	 Executed 12 tests, with 1 test skipped and 0 failures (0 unexpected) in 0.237 (0.240) seconds
+Test Suite 'Selected tests' started at 2026-11-29 13:22:36.508.
+Test Suite 'ExplorerAppTests.xctest' started at 2026-11-29 13:22:36.509.
+Test Suite 'ExplorerAppTests.xctest' passed at 2026-11-29 13:22:36.509.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-11-29 13:22:36.509.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite LargeDirectoryUITests started.
+◇ Test listingAndDefaultTreeLoaderYieldAndStaleNavigationDoesNotWin() started.
+2026-11-29 13:22:37.053 swiftpm-testing-helper[63120:1737059] Connection Invalid error for service com.apple.hiservices-xpcservice.
+2026-11-29 13:22:37.054 swiftpm-testing-helper[63120:1737052] Error received in message reply handler: Connection invalid
+✘ Test listingAndDefaultTreeLoaderYieldAndStaleNavigationDoesNotWin() recorded an issue at LargeDirectoryUITests.swift:29:24: Expectation failed: (0..<sidebar.outline.numberOfRows).compactMap { sidebar.outline.item(atRow: $0) as? FolderNode }.first { $0.url == root }
+↳ (0..<sidebar.outline.numberOfRows).compactMap { sidebar.outline.item(atRow: $0) as? FolderNode }.first { $0.url == root } → nil
+✘ Test listingAndDefaultTreeLoaderYieldAndStaleNavigationDoesNotWin() failed after 0.481 seconds with 1 issue.
+✘ Suite LargeDirectoryUITests failed after 0.481 seconds with 1 issue.
+✘ Test run with 1 test in 1 suite failed after 0.481 seconds with 1 issue.
+Note: Some test targets reported failures:
+  - ExplorerAppTests (Swift Testing)

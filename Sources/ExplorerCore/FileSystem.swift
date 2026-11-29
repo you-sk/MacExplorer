@@ -68,35 +68,77 @@ public struct FileSort: Sendable, Equatable, Codable {
 public enum FileSystem {
     /// Blocking work: call from a detached task, never the main actor.
     public static func list(_ directory: URL) throws -> [FileItem] {
-        try Task.checkCancellation()
-        let manager = FileManager()
-        let keys: Set<URLResourceKey> = [.isDirectoryKey, .isPackageKey, .isHiddenKey,
-            .isSymbolicLinkKey, .contentModificationDateKey, .creationDateKey, .fileSizeKey, .labelNumberKey]
-        let urls = try manager.contentsOfDirectory(at: directory, includingPropertiesForKeys: Array(keys))
+        let reader = try DirectoryReader(directory)
         var result: [FileItem] = []
-        result.reserveCapacity(urls.count)
-        for url in urls {
-            try Task.checkCancellation()
-            // A child may disappear or deny metadata access during enumeration. Keep its name visible.
-            let values = try? url.resourceValues(forKeys: keys)
-            var directory = values?.isDirectory ?? false
-            if values?.isSymbolicLink == true {
-                // URL.resolvingSymlinksInPath canonicalizes /private/tmp back to /tmp
-                // on macOS, so URL metadata can still describe the link itself.
-                var targetIsDirectory = ObjCBool(false)
-                if manager.fileExists(atPath: url.path, isDirectory: &targetIsDirectory) {
-                    directory = targetIsDirectory.boolValue
-                }
-            }
-            result.append(FileItem(url: url, name: url.lastPathComponent,
-                isDirectory: directory, isPackage: values?.isPackage ?? false,
-                isHidden: values?.isHidden == true || url.lastPathComponent.hasPrefix("."),
-                isSymbolicLink: values?.isSymbolicLink ?? false,
-                modified: values?.contentModificationDate, created: values?.creationDate,
-                size: directory ? nil : values?.fileSize.map(Int64.init),
-                finderColors: FinderColors.summary(at: url, legacyLabel: values?.labelNumber ?? 0)))
-        }
+        while let item = try reader.next() { result.append(item) }
         return result
+    }
+
+    /// Tree loading avoids reading Finder tags and dates for regular files.
+    public static func listFolders(_ directory: URL) throws -> [FileItem] {
+        let reader = try DirectoryReader(directory, foldersOnly: true)
+        var result: [FileItem] = []
+        while let item = try reader.next() { result.append(item) }
+        return result
+    }
+
+    /// Shallow, incremental enumeration. Search can yield batches without first
+    /// retaining an entire directory. Never descend here, including into links.
+    final class DirectoryReader {
+        private final class Failure { var error: Error? }
+        private let failure = Failure()
+        private let enumerator: FileManager.DirectoryEnumerator
+        private let manager = FileManager()
+        private let foldersOnly: Bool
+        private let keys: Set<URLResourceKey> = [.isDirectoryKey, .isPackageKey, .isHiddenKey,
+            .isSymbolicLinkKey, .contentModificationDateKey, .creationDateKey, .fileSizeKey, .labelNumberKey]
+
+        init(_ directory: URL, foldersOnly: Bool = false) throws {
+            try Task.checkCancellation()
+            try FileSystem.validateDirectory(directory)
+            self.foldersOnly = foldersOnly
+            let failure = self.failure
+            guard let enumerator = FileManager().enumerator(at: directory,
+                includingPropertiesForKeys: foldersOnly ? [.isDirectoryKey, .isPackageKey, .isSymbolicLinkKey] : Array(keys), options: [.skipsSubdirectoryDescendants],
+                errorHandler: { _, error in failure.error = error; return false }) else {
+                throw NSError(domain: NSCocoaErrorDomain, code: NSFileReadUnknownError,
+                              userInfo: [NSFilePathErrorKey: directory.path])
+            }
+            self.enumerator = enumerator
+        }
+
+        func next() throws -> FileItem? {
+            while true {
+                try Task.checkCancellation()
+                let next: (finished: Bool, item: FileItem?) = autoreleasepool {
+                    guard let url = enumerator.nextObject() as? URL else { return (true, nil) }
+                    // Keep unreadable/disappearing children's names visible, as in list().
+                    let classification: Set<URLResourceKey> = [.isDirectoryKey, .isPackageKey, .isSymbolicLinkKey]
+                    var values = try? url.resourceValues(forKeys: foldersOnly ? classification : keys)
+                    var directory = values?.isDirectory ?? false
+                    if values?.isSymbolicLink == true {
+                        var targetIsDirectory = ObjCBool(false)
+                        if manager.fileExists(atPath: url.path, isDirectory: &targetIsDirectory) {
+                            directory = targetIsDirectory.boolValue
+                        }
+                    }
+                    if foldersOnly && (!directory || values?.isPackage == true) {
+                        return (false, nil)
+                    }
+                    if foldersOnly { values = try? url.resourceValues(forKeys: keys) }
+                    return (false, FileItem(url: url, name: url.lastPathComponent,
+                        isDirectory: directory, isPackage: values?.isPackage ?? false,
+                        isHidden: values?.isHidden == true || url.lastPathComponent.hasPrefix("."),
+                        isSymbolicLink: values?.isSymbolicLink ?? false,
+                        modified: values?.contentModificationDate, created: values?.creationDate,
+                        size: directory ? nil : values?.fileSize.map(Int64.init),
+                        finderColors: FinderColors.summary(at: url, legacyLabel: values?.labelNumber ?? 0)))
+                }
+                if let error = failure.error { throw error }
+                if next.finished { return nil }
+                if let item = next.item { return item }
+            }
+        }
     }
 
     public static func validateDirectory(_ url: URL) throws {
